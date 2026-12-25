@@ -179,6 +179,9 @@ def solve_stateful_automaton(
     max_career_years: int = 35,
     include_ch1: bool = True,
     include_ch2: bool = True,
+    tbl_multi: dict[int, list[tuple[int, int]]] | None = None,
+    king_overrides: dict[str, set[int]] | None = None,
+    odeh_oracle: ephemeris.ZhangOdehOracle | None = None,
 ) -> dict[str, Any]:
     """Solve the stateful per-year calendar automaton in Z3 Optimize.
 
@@ -187,15 +190,36 @@ def solve_stateful_automaton(
       - m1(y) = k0(y) + suishou[y]
       - L[y] = m1(y - 1) - m1(y) in {12, 13} (HARD)
       - 13th-month vessels (牧簋, 吳虎鼎) satisfied in year y => L[y] == 13 (HARD)
+    Optional extensions (100% backward-compatible):
+      - tbl_multi: supports multiple accession calendars per king (e.g. Shaughnessy Dual-Yuan).
+      - king_overrides: per-vessel hard king-set overrides for archaeological context audits.
+      - odeh_oracle: Zhang (2023) Odeh (2004) crescent-visibility + sunrise calendar.
     """
-    active_kings = {k for k, ae in tbl.items() if ae is not None}
-    y_max = max(ae[0] for ae in tbl.values() if ae is not None)
-    y_min = min(ae[1] for ae in tbl.values() if ae is not None)
+    if tbl_multi is None:
+        eff_tbl: dict[int, list[tuple[int, int]]] = {
+            k: ([ae] if ae is not None else []) for k, ae in tbl.items()
+        }
+    else:
+        eff_tbl = {k: list(v) for k, v in tbl_multi.items()}
+
+    active_kings = {k for k, spans in eff_tbl.items() if spans}
+    y_max = max(a for spans in eff_tbl.values() for a, _ in spans)
+    y_min = min(e for spans in eff_tbl.values() for _, e in spans)
     years = list(range(y_min, y_max + 1))
 
     # Precompute k0(y) for y in [y_min-1 .. y_max]
-    k0_map = {y: oracle.get_month_lunation_idx(y, 1, is_intercalary=False) for y in range(y_min - 1, y_max + 1)}
-    n_luns = len(oracle.lunations)
+    if odeh_oracle is not None:
+        k0_map = {
+            y: odeh_oracle.get_month_lunation_idx(y, 1, is_intercalary=False)
+            for y in range(y_min - 1, y_max + 1)
+        }
+        n_luns = len(odeh_oracle.lunations)
+    else:
+        k0_map = {
+            y: oracle.get_month_lunation_idx(y, 1, is_intercalary=False)
+            for y in range(y_min - 1, y_max + 1)
+        }
+        n_luns = len(oracle.lunations)
 
     opt = z3.Optimize()
     ss: dict[int, Any] = {}
@@ -226,37 +250,57 @@ def solve_stateful_automaton(
         for y in range(y_min, y_max - 1):
             opt.add_soft(z3.Not(z3.And(is_leap[y], is_leap[y + 1], is_leap[y + 2])), weight=5)
 
+    def _allowed_v(v: solver.VesselRecord) -> list[int]:
+        if king_overrides is not None and v.vessel_id in king_overrides:
+            return sorted(king_overrides[v.vessel_id] & active_kings)
+        return sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings)
+
     # Channel 1: N=48 non-初吉 bronzes
     ch1_sv: dict[str, Any] = {}
     ch1_kv: dict[str, Any] = {}
+    ch1_cv: dict[str, Any] = {}
     ch1_bv: dict[str, Any] = {}
+    v_allowed_ch1: dict[str, list[int]] = {}
     if include_ch1:
-        v_allowed_ch1 = {
-            v.vessel_id: sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings)
-            for v in non_chuji
-        }
+        v_allowed_ch1 = {v.vessel_id: _allowed_v(v) for v in non_chuji}
         for v in non_chuji:
             vid = v.vessel_id
             al = v_allowed_ch1[vid]
             kv = z3.Int(f"k1_{vid}")
+            cv = z3.Int(f"c1_{vid}")
             bv = z3.Int(f"b1_{vid}")
             sv = z3.Bool(f"s1_{vid}")
-            ch1_kv[vid], ch1_bv[vid], ch1_sv[vid] = kv, bv, sv
-            opt.add(z3.Or([kv == k for k in al]))
+            ch1_kv[vid], ch1_cv[vid], ch1_bv[vid], ch1_sv[vid] = kv, cv, bv, sv
+            if not al:
+                opt.add(z3.Not(sv))
+                continue
+            dom_clauses = [
+                z3.And(kv == k, cv == c_idx)
+                for k in al
+                for c_idx in range(len(eff_tbl[k]))
+            ]
+            opt.add(z3.Or(dom_clauses))
             feas_clauses = []
             for k in al:
-                acc, end = tbl[k]
-                yr = acc - (v.year_int - 1)
-                opt.add(z3.Implies(kv == k, bv == yr))
-                if yr < end or yr < y_min or yr > y_max:
-                    continue
-                for off in (-1, 0, 1):
-                    l_idx = k0_map[yr] + off + (v.month_int - 1)
-                    if 0 <= l_idx < n_luns and v.ganzhi_day in fidx._lun_ex0[l_idx][v.yuexiang_norm]:
-                        cond = z3.And(kv == k, ss[yr] == off)
-                        if v.month_int == 13 or v.is_intercalary:
-                            cond = z3.And(cond, is_leap[yr])
-                        feas_clauses.append(cond)
+                for c_idx, (acc, end) in enumerate(eff_tbl[k]):
+                    yr = acc - (v.year_int - 1)
+                    opt.add(z3.Implies(z3.And(kv == k, cv == c_idx), bv == yr))
+                    if yr < end or yr < y_min or yr > y_max:
+                        continue
+                    for off in (-1, 0, 1):
+                        l_idx = k0_map[yr] + off + (v.month_int - 1)
+                        if not (0 <= l_idx < n_luns):
+                            continue
+                        gz_set = (
+                            odeh_oracle.phase_gz[l_idx][v.yuexiang_norm]
+                            if odeh_oracle is not None
+                            else fidx._lun_ex0[l_idx][v.yuexiang_norm]
+                        )
+                        if v.ganzhi_day in gz_set:
+                            cond = z3.And(kv == k, cv == c_idx, ss[yr] == off)
+                            if v.month_int == 13 or v.is_intercalary:
+                                cond = z3.And(cond, is_leap[yr])
+                            feas_clauses.append(cond)
             if feas_clauses:
                 opt.add(z3.Implies(sv, z3.Or(feas_clauses)))
             else:
@@ -269,6 +313,8 @@ def solve_stateful_automaton(
             if e.same_reign_hard and e.vessel_a in vid_set and e.vessel_b in vid_set:
                 if set(v_allowed_ch1[e.vessel_a]) & set(v_allowed_ch1[e.vessel_b]):
                     opt.add(ch1_kv[e.vessel_a] == ch1_kv[e.vessel_b])
+                    if e.vessel_a.startswith("EC2023_71") and e.vessel_b.startswith("EC2023_71"):
+                        opt.add(ch1_cv[e.vessel_a] == ch1_cv[e.vessel_b])
         ent_map: dict[str, list[str]] = defaultdict(list)
         for v in non_chuji:
             for p in v.prosopography:
@@ -284,27 +330,46 @@ def solve_stateful_automaton(
     # Channel 2: N=14 yuexiang-free (year, month, ganzhi) bronzes
     ch2_sv: dict[str, Any] = {}
     ch2_kv: dict[str, Any] = {}
+    ch2_cv: dict[str, Any] = {}
+    ch2_bv: dict[str, Any] = {}
     if include_ch2:
         for b in three_part:
             vid = b.vessel_id
-            al = [k for k in b.allowed_kings if k in active_kings]
+            if king_overrides is not None and vid in king_overrides:
+                al = sorted(king_overrides[vid] & active_kings)
+            else:
+                al = [k for k in b.allowed_kings if k in active_kings]
             sv = z3.Bool(f"s2_{vid}")
             kv = z3.Int(f"k2_{vid}")
-            ch2_sv[vid], ch2_kv[vid] = sv, kv
+            cv = z3.Int(f"c2_{vid}")
+            bv = z3.Int(f"b2_{vid}")
+            ch2_sv[vid], ch2_kv[vid], ch2_cv[vid], ch2_bv[vid] = sv, kv, cv, bv
             if not al:
                 opt.add(z3.Not(sv))
                 continue
-            opt.add(z3.Or([kv == k for k in al]))
+            opt.add(z3.Or([
+                z3.And(kv == k, cv == c_idx)
+                for k in al
+                for c_idx in range(len(eff_tbl[k]))
+            ]))
             feas_clauses = []
             for k in al:
-                acc, end = tbl[k]
-                yr = acc - (b.year_int - 1)
-                if yr < end or yr < y_min or yr > y_max:
-                    continue
-                for off in (-1, 0, 1):
-                    l_idx = k0_map[yr] + off + (b.month_int - 1)
-                    if 0 <= l_idx < n_luns and _lunation_contains_ganzhi(oracle.lunations[l_idx], b.ganzhi_day):
-                        feas_clauses.append(z3.And(kv == k, ss[yr] == off))
+                for c_idx, (acc, end) in enumerate(eff_tbl[k]):
+                    yr = acc - (b.year_int - 1)
+                    opt.add(z3.Implies(z3.And(kv == k, cv == c_idx), bv == yr))
+                    if yr < end or yr < y_min or yr > y_max:
+                        continue
+                    for off in (-1, 0, 1):
+                        l_idx = k0_map[yr] + off + (b.month_int - 1)
+                        if not (0 <= l_idx < n_luns):
+                            continue
+                        in_mo = (
+                            b.ganzhi_day in odeh_oracle.month_gz[l_idx]
+                            if odeh_oracle is not None
+                            else _lunation_contains_ganzhi(oracle.lunations[l_idx], b.ganzhi_day)
+                        )
+                        if in_mo:
+                            feas_clauses.append(z3.And(kv == k, cv == c_idx, ss[yr] == off))
             if feas_clauses:
                 opt.add(z3.Implies(sv, z3.Or(feas_clauses)))
             else:
@@ -316,30 +381,39 @@ def solve_stateful_automaton(
     if chuji_mode in ("included", "excluded", "free"):
         for v in chuji_vessels:
             vid = v.vessel_id
-            al = sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings)
+            al = _allowed_v(v)
             sv = z3.Bool(f"s3_{vid}")
             kv = z3.Int(f"k3_{vid}")
+            cv = z3.Int(f"c3_{vid}")
             ch3_sv[vid] = sv
             if not al:
                 opt.add(z3.Not(sv))
                 continue
-            opt.add(z3.Or([kv == k for k in al]))
+            opt.add(z3.Or([
+                z3.And(kv == k, cv == c_idx)
+                for k in al
+                for c_idx in range(len(eff_tbl[k]))
+            ]))
             feas_clauses = []
             for k in al:
-                acc, end = tbl[k]
-                yr = acc - (v.year_int - 1)
-                if yr < end or yr < y_min or yr > y_max:
-                    continue
-                for off in (-1, 0, 1):
-                    l_idx = k0_map[yr] + off + (v.month_int - 1)
-                    if not (0 <= l_idx < n_luns):
+                for c_idx, (acc, end) in enumerate(eff_tbl[k]):
+                    yr = acc - (v.year_int - 1)
+                    if yr < end or yr < y_min or yr > y_max:
                         continue
-                    in_mo = _lunation_contains_ganzhi(oracle.lunations[l_idx], v.ganzhi_day)
-                    if chuji_mode == "free" or (chuji_mode == "included" and in_mo) or (chuji_mode == "excluded" and not in_mo):
-                        cond = z3.And(kv == k, ss[yr] == off)
-                        if v.month_int == 13 or v.is_intercalary:
-                            cond = z3.And(cond, is_leap[yr])
-                        feas_clauses.append(cond)
+                    for off in (-1, 0, 1):
+                        l_idx = k0_map[yr] + off + (v.month_int - 1)
+                        if not (0 <= l_idx < n_luns):
+                            continue
+                        in_mo = (
+                            v.ganzhi_day in odeh_oracle.month_gz[l_idx]
+                            if odeh_oracle is not None
+                            else _lunation_contains_ganzhi(oracle.lunations[l_idx], v.ganzhi_day)
+                        )
+                        if chuji_mode == "free" or (chuji_mode == "included" and in_mo) or (chuji_mode == "excluded" and not in_mo):
+                            cond = z3.And(kv == k, cv == c_idx, ss[yr] == off)
+                            if v.month_int == 13 or v.is_intercalary:
+                                cond = z3.And(cond, is_leap[yr])
+                            feas_clauses.append(cond)
             if feas_clauses:
                 opt.add(z3.Implies(sv, z3.Or(feas_clauses)))
             else:
@@ -373,20 +447,57 @@ def solve_stateful_automaton(
     ch2_sat = sum(1 for b in three_part if b.vessel_id in ch2_sv and z3.is_true(m.eval(ch2_sv[b.vessel_id], model_completion=True)))
     ch3_sat = sum(1 for v in chuji_vessels if v.vessel_id in ch3_sv and z3.is_true(m.eval(ch3_sv[v.vessel_id], model_completion=True)))
 
+    assignments_ch1: dict[str, dict[str, Any]] = {}
+    if include_ch1:
+        for v in non_chuji:
+            vid = v.vessel_id
+            sat_v = z3.is_true(m.eval(ch1_sv[vid], model_completion=True))
+            k_val = m.eval(ch1_kv[vid], model_completion=True).as_long() if v_allowed_ch1[vid] else None
+            c_val = m.eval(ch1_cv[vid], model_completion=True).as_long() if v_allowed_ch1[vid] else None
+            yr_val = m.eval(ch1_bv[vid], model_completion=True).as_long() if v_allowed_ch1[vid] else None
+            assignments_ch1[vid] = {
+                "sat": sat_v,
+                "king_idx": k_val,
+                "cal_idx": c_val,
+                "bce_year": yr_val,
+                "suishou": ss_sol.get(yr_val) if yr_val is not None else None,
+            }
+
+    assignments_ch2: dict[str, dict[str, Any]] = {}
+    if include_ch2:
+        for b in three_part:
+            vid = b.vessel_id
+            sat_b = z3.is_true(m.eval(ch2_sv[vid], model_completion=True))
+            k_val = m.eval(ch2_kv[vid], model_completion=True).as_long()
+            c_val = m.eval(ch2_cv[vid], model_completion=True).as_long()
+            yr_val = m.eval(ch2_bv[vid], model_completion=True).as_long()
+            assignments_ch2[vid] = {
+                "sat": sat_b,
+                "king_idx": k_val,
+                "cal_idx": c_val,
+                "bce_year": yr_val,
+                "suishou": ss_sol.get(yr_val),
+            }
+
     # Compute exact Log-Bayes-Factor on solved suishou[y] calendar for Channels 1 & 2 (eps=0.05)
     eps = 0.05
     ch1_log_bf = 0.0
     if include_ch1:
         for v in non_chuji:
             hit_gzs: set[str] = set()
-            for k in sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings):
-                acc, end = tbl[k]
-                yr = acc - (v.year_int - 1)
-                if yr < end or yr < y_min or yr > y_max:
-                    continue
-                l_idx = k0_map[yr] + ss_sol[yr] + (v.month_int - 1)
-                if 0 <= l_idx < n_luns:
-                    hit_gzs.update(fidx._lun_ex0[l_idx][v.yuexiang_norm])
+            for k in v_allowed_ch1[v.vessel_id]:
+                for acc, end in eff_tbl[k]:
+                    yr = acc - (v.year_int - 1)
+                    if yr < end or yr < y_min or yr > y_max:
+                        continue
+                    l_idx = k0_map[yr] + ss_sol[yr] + (v.month_int - 1)
+                    if 0 <= l_idx < n_luns:
+                        gz_set = (
+                            odeh_oracle.phase_gz[l_idx][v.yuexiang_norm]
+                            if odeh_oracle is not None
+                            else fidx._lun_ex0[l_idx][v.yuexiang_norm]
+                        )
+                        hit_gzs.update(gz_set)
             p_i = len(hit_gzs) / 60.0
             sat_v = z3.is_true(m.eval(ch1_sv[v.vessel_id], model_completion=True))
             if sat_v:
@@ -399,16 +510,24 @@ def solve_stateful_automaton(
     if include_ch2:
         for b in three_part:
             hit_gzs_2: set[str] = set()
-            for k in b.allowed_kings:
-                if k not in active_kings:
-                    continue
-                acc, end = tbl[k]
-                yr = acc - (b.year_int - 1)
-                if yr < end or yr < y_min or yr > y_max:
-                    continue
-                l_idx = k0_map[yr] + ss_sol[yr] + (b.month_int - 1)
-                if 0 <= l_idx < n_luns:
-                    hit_gzs_2.update(_lunation_ganzhi_set(oracle.lunations[l_idx]))
+            al_b = (
+                sorted(king_overrides[b.vessel_id] & active_kings)
+                if (king_overrides is not None and b.vessel_id in king_overrides)
+                else [k for k in b.allowed_kings if k in active_kings]
+            )
+            for k in al_b:
+                for acc, end in eff_tbl[k]:
+                    yr = acc - (b.year_int - 1)
+                    if yr < end or yr < y_min or yr > y_max:
+                        continue
+                    l_idx = k0_map[yr] + ss_sol[yr] + (b.month_int - 1)
+                    if 0 <= l_idx < n_luns:
+                        m_gz = (
+                            odeh_oracle.month_gz[l_idx]
+                            if odeh_oracle is not None
+                            else _lunation_ganzhi_set(oracle.lunations[l_idx])
+                        )
+                        hit_gzs_2.update(m_gz)
             p_i = len(hit_gzs_2) / 60.0
             ch2_null_e += p_i
             sat_b = z3.is_true(m.eval(ch2_sv[b.vessel_id], model_completion=True))
@@ -442,6 +561,8 @@ def solve_stateful_automaton(
         "non_zi_years": non_zi_years,
         "bell_year_bce": bell_yr,
         "suishou": ss_sol,
+        "assignments_ch1": assignments_ch1,
+        "assignments_ch2": assignments_ch2,
     }
 
 
@@ -451,31 +572,59 @@ def _eval_chuji_fixed_calendar(
     chuji_vessels: list[solver.VesselRecord],
     oracle: ephemeris.EphemerisOracle,
     mode: str,
+    tbl_multi: dict[int, list[tuple[int, int]]] | None = None,
+    odeh_oracle: ephemeris.ZhangOdehOracle | None = None,
+    king_overrides: dict[str, set[int]] | None = None,
 ) -> tuple[int, float]:
     """Fast exact evaluation of N=39 chuji vessels on a FROZEN suishou[y] calendar."""
-    active_kings = {k for k, ae in tbl.items() if ae is not None}
-    y_max = max(ae[0] for ae in tbl.values() if ae is not None)
-    y_min = min(ae[1] for ae in tbl.values() if ae is not None)
-    k0_map = {y: oracle.get_month_lunation_idx(y, 1, is_intercalary=False) for y in range(y_min - 1, y_max + 1)}
-    n_luns = len(oracle.lunations)
+    if tbl_multi is None:
+        eff_tbl: dict[int, list[tuple[int, int]]] = {
+            k: ([ae] if ae is not None else []) for k, ae in tbl.items()
+        }
+    else:
+        eff_tbl = {k: list(v) for k, v in tbl_multi.items()}
+
+    active_kings = {k for k, spans in eff_tbl.items() if spans}
+    y_max = max(a for spans in eff_tbl.values() for a, _ in spans)
+    y_min = min(e for spans in eff_tbl.values() for _, e in spans)
+    if odeh_oracle is not None:
+        k0_map = {
+            y: odeh_oracle.get_month_lunation_idx(y, 1, is_intercalary=False)
+            for y in range(y_min - 1, y_max + 1)
+        }
+        n_luns = len(odeh_oracle.lunations)
+    else:
+        k0_map = {
+            y: oracle.get_month_lunation_idx(y, 1, is_intercalary=False)
+            for y in range(y_min - 1, y_max + 1)
+        }
+        n_luns = len(oracle.lunations)
 
     sat = 0
     null_e = 0.0
     for v in chuji_vessels:
         hit_gzs: set[str] = set()
-        for k in sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings):
-            acc, end = tbl[k]
-            yr = acc - (v.year_int - 1)
-            if yr < end or yr < y_min or yr > y_max:
-                continue
-            l_idx = k0_map[yr] + suishou[yr] + (v.month_int - 1)
-            if not (0 <= l_idx < n_luns):
-                continue
-            in_set = _lunation_ganzhi_set(oracle.lunations[l_idx])
-            if mode == "included":
-                hit_gzs.update(in_set)
-            elif mode == "excluded":
-                hit_gzs.update(set(ephemeris.GANZHI_60) - in_set)
+        if king_overrides is not None and v.vessel_id in king_overrides:
+            al = sorted(king_overrides[v.vessel_id] & active_kings)
+        else:
+            al = sorted(solver.allowed_kings_by_anchor(v, use_period_prior=True) & active_kings)
+        for k in al:
+            for acc, end in eff_tbl[k]:
+                yr = acc - (v.year_int - 1)
+                if yr < end or yr < y_min or yr > y_max:
+                    continue
+                l_idx = k0_map[yr] + suishou[yr] + (v.month_int - 1)
+                if not (0 <= l_idx < n_luns):
+                    continue
+                in_set = (
+                    odeh_oracle.month_gz[l_idx]
+                    if odeh_oracle is not None
+                    else _lunation_ganzhi_set(oracle.lunations[l_idx])
+                )
+                if mode == "included":
+                    hit_gzs.update(in_set)
+                elif mode == "excluded":
+                    hit_gzs.update(set(ephemeris.GANZHI_60) - in_set)
         if v.ganzhi_day in hit_gzs:
             sat += 1
         null_e += len(hit_gzs) / 60.0
@@ -603,7 +752,7 @@ def run_calendar_automaton_suite() -> dict[str, Any]:
         m2 = sum(mc_ch2) / len(mc_ch2)
 
         def _clean(d: dict[str, Any]) -> dict[str, Any]:
-            return {k: v for k, v in d.items() if k != "suishou"}
+            return {k: v for k, v in d.items() if k not in ("suishou", "assignments_ch1", "assignments_ch2")}
 
         automaton_ch12[cname] = {
             "label": HISTORIOGRAPHICAL_LEDGER[cname]["label"],

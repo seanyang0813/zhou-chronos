@@ -332,6 +332,31 @@
         </div>
       </div>
 
+      <!-- v0.4 Archaeological Context, Dual-Yuan & Odeh Sunrise Fairness Audit -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">Context &amp; Fairness Audit (v0.4 · 9 Models)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              10-point archaeological/epigraphic cross-check, null-calibrated Shaughnessy Dual-Yuan, and Zhang's exact Odeh (2004) waning-crescent + DE422 sunrise sky.
+            </p>
+          </div>
+          <div id="v04-mode-pills" class="flex flex-wrap gap-1.5 text-xs">
+            <button id="v04-btn-odeh" type="button" class="min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border toggle-on">Odeh Sunrise &amp; Dual-Yuan</button>
+            <button id="v04-btn-ctx" type="button" class="min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border toggle-off">10-Pt Context Matrix</button>
+            <button id="v04-btn-ho" type="button" class="min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border toggle-off">Blind Post-2016 (Locked)</button>
+          </div>
+        </div>
+        <div id="v04-callout" class="text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"></div>
+        <div id="v04-cards" class="sm:hidden space-y-2 text-xs"></div>
+        <div class="hidden sm:block w-full overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead id="v04-thead" class="bg-[var(--secondary)] text-[var(--secondary-foreground)]"></thead>
+            <tbody id="v04-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- 87-Bronze Conflict Auditor -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -361,11 +386,11 @@
 
       <!-- Transparent Caveats & Assumptions -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2 text-xs">
-        <h3 class="text-sm font-semibold">Transparent Limitations &amp; Modeling Assumptions</h3>
+        <h3 class="text-sm font-semibold">Transparent Limitations &amp; Resolved Fairness Checks (v0.4)</h3>
         <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong>Month-start &amp; day-start convention:</strong> Our DE422 oracle currently anchors months to astronomical conjunction (<em>shuo</em>, UTC+7.5 civil day) rather than first invisibility of the waning crescent with sunrise day-start — which can explain ±1 day boundary shifts on vessels such as <code>吳虎鼎</code>.</li>
-          <li><strong>Broad archaeological period windows:</strong> For uniform automation across all 87 bronzes, vessels are constrained to <code>BIRD</code>'s Early / Middle / Late Western Zhou buckets plus shared-official career spans (≤35 yrs), rather than hand-curated single-king typological attributions.</li>
-          <li><strong>Shaughnessy comparison:</strong> The stateful automaton evaluates Shaughnessy's Single-Yuan reign table; a fair Dual-Yuan (<code>δ ∈ {0, 2}</code>) automaton + Dual-Yuan random null remains future work.</li>
+          <li><strong>Odeh (2004) Crescent + Sunrise Sky (Closed in v0.4):</strong> Switching from UTC+7.5 conjunction to Zhang's exact waning-crescent invisibility + sunrise day-start (<code>V &gt;= 2.0</code> &amp; Zone A <code>V &gt;= 5.65</code>) raises Zhang (2023) to <strong>55/62 (z = +4.40, +1.62 nats)</strong> — the only model with positive total physical score — while keeping <code>初吉</code> exclusion at coin-flip expectation (32/39 vs. E=31.5).</li>
+          <li><strong>Shaughnessy Dual-Yuan (Closed in v0.4):</strong> Adding Dual-Yuan (<code>δ ∈ {0, 2}</code>) raises raw hits (45 → 47/62), but its matching Dual-Yuan random null climbs faster (42.5 → 45.6), dropping z from <strong>+1.11 to +0.57</strong> (p = 0.4286).</li>
+          <li><strong>Remaining frontier:</strong> Expanding the zero-leakage post-2016 hold-out beyond N = 3 via newly excavated 2020–2026 bronzes remains the definitive tie-breaker between <strong>Zhang (2023)</strong>, <strong>Context_Free</strong>, and <strong>Context_771</strong>.</li>
         </ul>
       </div>
     </section>
@@ -908,7 +933,115 @@
       csvg += '</svg>';
       document.getElementById('chuji-svg').innerHTML = csvg;
 
+      renderV04Audit();
       renderVesselAuditor();
+    }
+
+    var v04Mode = 'odeh';
+    var V04_DATA = [
+      {k:'zhang_2023',l:'Zhang (2023)',c_sat:54,c_null:'45.0±2.0',c_z:4.57,c_phys:-7.64,o_sat:55,o_null:'43.8±2.5',o_z:4.40,o_p:0.0476,o_phys:1.62,o5:'55/62 (+23.5)',o_cj:'31/39 / 32/39',t1:5,tot:7,ck:[1,0,0,1,1,1,0,1],ov:'53/62 (-1)',ho_c:'2/2 / 2/2',ho_o:'2/2 / 2/2',gy:1},
+      {k:'Context_Free',l:'Context_Free (Unanchored + Context)',c_sat:54,c_null:'45.4±2.3',c_z:3.72,c_phys:-8.13,o_sat:53,o_null:'44.6±2.4',o_z:3.58,o_p:0.0476,o_phys:-9.47,o5:'54/62 (+17.6)',o_cj:'34/39 / 30/39',t1:6,tot:8,ck:[1,1,0,1,1,1,0,1],ov:'54/62 (+0)',ho_c:'1/2 / 1/2',ho_o:'1/2 / 1/2',gy:0},
+      {k:'Y0_G0_D0',l:'Y0_G0_D0 (Unanchored)',c_sat:54,c_null:'44.9±2.1',c_z:4.34,c_phys:-6.14,o_sat:53,o_null:'43.7±2.6',o_z:3.58,o_p:0.0476,o_phys:-5.33,o5:'—',o_cj:'33/39 / 30/39',t1:4,tot:5,ck:[0,0,0,1,1,1,0,1],ov:'53/62 (-1)',ho_c:'2/2 / 2/2',ho_o:'2/2 / 2/2',gy:1},
+      {k:'Y1_G0_D1',l:'Y1_G0_D1 (771, Free GH)',c_sat:52,c_null:'46.7±1.9',c_z:2.72,c_phys:-19.82,o_sat:51,o_null:'46.4±1.6',o_z:2.85,o_p:0.0476,o_phys:-25.44,o5:'—',o_cj:'30/39 / 34/39',t1:5,tot:5,ck:[1,1,1,1,1,0,0,0],ov:'51/62 (-1)',ho_c:'2/2 / 2/2',ho_o:'2/2 / 2/2',gy:1},
+      {k:'Context_771',l:'Context_771 (771 + Context)',c_sat:52,c_null:'47.0±2.3',c_z:2.16,c_phys:-20.62,o_sat:51,o_null:'46.6±2.1',o_z:2.09,o_p:0.0952,o_phys:-26.35,o5:'51/62 (-4.6)',o_cj:'31/39 / 34/39',t1:4,tot:6,ck:[1,0,1,1,1,0,0,0],ov:'50/62 (-2)',ho_c:'2/2 / 2/2',ho_o:'2/2 / 2/2',gy:1},
+      {k:'shaughnessy_1991',l:'Shaughnessy (1991, Single)',c_sat:45,c_null:'42.5±2.3',c_z:1.11,c_phys:-37.86,o_sat:44,o_null:'42.2±2.3',o_z:0.80,o_p:0.3333,o_phys:-43.34,o5:'44/62 (-19.5)',o_cj:'32/39 / 34/39',t1:3,tot:5,ck:[1,0,0,1,1,0,0,0],ov:'43/62 (-2)',ho_c:'2/2 / 1/2',ho_o:'2/2 / 1/2',gy:1},
+      {k:'shaughnessy_dual',l:'Shaughnessy (Dual-Yuan)',c_sat:47,c_null:'45.6±2.5',c_z:0.57,c_phys:-35.47,o_sat:47,o_null:'45.0±2.3',o_z:0.85,o_p:0.4286,o_phys:-38.77,o5:'47/62 (-15.1)',o_cj:'33/39 / 37/39',t1:3,tot:5,ck:[1,0,0,1,1,0,0,0],ov:'45/62 (-2)',ho_c:'2/2 / 1/2',ho_o:'2/2 / 1/2',gy:1},
+      {k:'xsz_2000',l:'XSZ (2000/2022)',c_sat:45,c_null:'45.4±2.4',c_z:-0.17,c_phys:-43.30,o_sat:45,o_null:'44.9±2.2',o_z:0.07,o_p:0.6667,o_phys:-44.54,o5:'—',o_cj:'33/39 / 34/39',t1:2,tot:4,ck:[0,0,1,1,0,0,0,0],ov:'44/62 (-1)',ho_c:'1/2 / 1/2',ho_o:'1/2 / 1/2',gy:1},
+      {k:'yin_2022',l:'Yin (2022) Bamboo',c_sat:38,c_null:'40.4±3.1',c_z:-0.75,c_phys:-63.06,o_sat:41,o_null:'39.8±2.8',o_z:0.43,o_p:0.4286,o_phys:-54.08,o5:'—',o_cj:'31/39 / 34/39',t1:2,tot:3,ck:[1,0,0,0,1,0,0,0],ov:'38/62 (+0)',ho_c:'2/2 / 1/2',ho_o:'2/2 / 1/2',gy:1}
+    ];
+
+    (function wireV04Buttons() {
+      var map = [['v04-btn-odeh', 'odeh'], ['v04-btn-ctx', 'ctx'], ['v04-btn-ho', 'ho']];
+      map.forEach(function(pair) {
+        var btn = document.getElementById(pair[0]);
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+          v04Mode = pair[1];
+          map.forEach(function(p2) {
+            var b2 = document.getElementById(p2[0]);
+            if (b2) b2.className = 'min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border ' + (v04Mode === p2[1] ? 'toggle-on' : 'toggle-off');
+          });
+          renderV04Audit();
+        });
+      });
+    })();
+
+    function renderV04Audit() {
+      var callout = document.getElementById('v04-callout');
+      var thead = document.getElementById('v04-thead');
+      var tbody = document.getElementById('v04-tbody');
+      var cards = document.getElementById('v04-cards');
+      if (!callout || !thead || !tbody || !cards) return;
+
+      var badge = function(ok) {
+        return ok
+          ? '<span class="font-mono font-semibold" style="color:var(--success)">PASS</span>'
+          : '<span class="font-mono" style="color:var(--error)">FAIL</span>';
+      };
+
+      if (v04Mode === 'odeh') {
+        callout.innerHTML = '<strong>Headline Fairness Verdict:</strong> Under Zhang\'s own Odeh (2004) sunrise sky (<code>V &gt;= 2.0</code> &amp; Zone A <code>V &gt;= 5.65</code>), <strong>Zhang (2023)</strong> rises to <strong>55/62 (z = +4.40, +1.62 nats)</strong> — the only model with positive total physical score. Giving Shaughnessy <strong>Dual-Yuan</strong> adds +2 raw hits (45 → 47/62), but its matching Dual-Yuan null rises faster (42.5 → 45.6), dropping z from <strong>+1.11 to +0.57</strong>.';
+        thead.innerHTML = '<tr><th class="px-2 py-1.5">Chronology</th><th class="px-2 py-1.5 text-right">Conj /62 (z)</th><th class="px-2 py-1.5 text-right">Odeh V≥2.0</th><th class="px-2 py-1.5 text-right">Odeh Null</th><th class="px-2 py-1.5 text-right">Odeh z (p)</th><th class="px-2 py-1.5 text-right">Odeh Phys</th><th class="px-2 py-1.5 text-right">Zone A V≥5.65</th></tr>';
+        tbody.innerHTML = V04_DATA.map(function(r) {
+          var zCol = r.o_z >= 3 ? 'var(--success)' : (r.o_z >= 2 ? 'var(--warning)' : 'var(--muted-foreground)');
+          return '<tr>' +
+            '<td class="px-2 py-1.5 font-medium">' + esc(r.l) + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono">' + r.c_sat + '/62 (' + (r.c_z >= 0 ? '+' : '') + r.c_z.toFixed(2) + ')</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + r.o_sat + '/62</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono text-[var(--muted-foreground)]">' + r.o_null + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold" style="color:' + zCol + '">' + (r.o_z >= 0 ? '+' : '') + r.o_z.toFixed(2) + ' (' + r.o_p.toFixed(4) + ')</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + (r.o_phys >= 0 ? '+' : '') + r.o_phys.toFixed(2) + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono text-[var(--muted-foreground)]">' + r.o5 + '</td>' +
+          '</tr>';
+        }).join('');
+        cards.innerHTML = V04_DATA.map(function(r) {
+          return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">' +
+            '<div class="flex justify-between gap-2"><span class="font-semibold">' + esc(r.l) + '</span><span class="font-mono font-semibold">' + r.o_sat + '/62 (' + (r.o_phys >= 0 ? '+' : '') + r.o_phys.toFixed(1) + 'n)</span></div>' +
+            '<div class="flex flex-wrap gap-x-3 text-[var(--muted-foreground)] font-mono"><span>Odeh z=' + (r.o_z >= 0 ? '+' : '') + r.o_z.toFixed(2) + '</span><span>Null ' + r.o_null + '</span><span>Conj ' + r.c_sat + '/62 (z=' + (r.c_z >= 0 ? '+' : '') + r.c_z.toFixed(2) + ')</span></div>' +
+          '</div>';
+        }).join('');
+      } else if (v04Mode === 'ctx') {
+        callout.innerHTML = '<strong>10-Point Archaeological Context Audit:</strong> Enforcing hard epigraphic reign floors (覺公28, 小盂25, 作冊折19, 鮮簋34, 趞曹15, 㽙簋10, 兮甲宣5, 逨43+㝨, M8 14C) yields <strong>Context_Free (6/8 Tier 1, 8/10 Total, 54/62)</strong> and <strong>Context_771 (4/8 Tier 1, 6/10 Total, 52/62, You=781–771)</strong>, both beating Shaughnessy &amp; XSZ on physics and archaeology.';
+        thead.innerHTML = '<tr><th class="px-2 py-1.5">Chronology</th><th class="px-2 py-1.5 text-right">T1 /8</th><th class="px-2 py-1.5 text-right">Tot /10</th><th class="px-2 py-1.5 text-center">覺公28</th><th class="px-2 py-1.5 text-center">小盂25</th><th class="px-2 py-1.5 text-center">鮮簋34</th><th class="px-2 py-1.5 text-center">趞曹15</th><th class="px-2 py-1.5 text-center">㽙簋10</th><th class="px-2 py-1.5 text-center">兮甲宣5</th><th class="px-2 py-1.5 text-center">M8 14C</th><th class="px-2 py-1.5 text-right">Ctx-Locked</th></tr>';
+        tbody.innerHTML = V04_DATA.map(function(r) {
+          return '<tr>' +
+            '<td class="px-2 py-1.5 font-medium">' + esc(r.l) + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + r.t1 + '/8</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono">' + r.tot + '/10</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[0]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[1]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[2]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[3]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[4]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[5]) + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.ck[7]) + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono">' + r.ov + '</td>' +
+          '</tr>';
+        }).join('');
+        cards.innerHTML = V04_DATA.map(function(r) {
+          return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">' +
+            '<div class="flex justify-between gap-2"><span class="font-semibold">' + esc(r.l) + '</span><span class="font-mono font-semibold">T1 ' + r.t1 + '/8 · Tot ' + r.tot + '/10</span></div>' +
+            '<div class="flex flex-wrap gap-x-2.5 text-[var(--muted-foreground)]"><span>覺公:' + badge(r.ck[0]) + '</span><span>小盂:' + badge(r.ck[1]) + '</span><span>兮甲:' + badge(r.ck[5]) + '</span><span>M8:' + badge(r.ck[7]) + '</span></div>' +
+          '</div>';
+        }).join('');
+      } else {
+        callout.innerHTML = '<strong>Blind Post-July-2016 Hold-Out (Locked Automaton Calendar):</strong> On the 2 non-<code>初吉</code> post-2016 bronzes (<code>免簋 庚戌</code> + <code>九年陈盨</code>), <strong>Zhang (2023)</strong>, <strong>Context_771</strong>, <strong>Y1_G0_D1</strong>, and <strong>Y0_G0_D0</strong> all hit <strong>2/2 Broad &amp; 2/2 Li/Xuan</strong> under both Conjunction and Odeh Sunrise, while Shaughnessy (Single &amp; Dual) drops to 1/2 on Li/Xuan and XSZ drops to 1/2 overall.';
+        thead.innerHTML = '<tr><th class="px-2 py-1.5">Chronology</th><th class="px-2 py-1.5 text-right">Locked Conj (Broad / Li-Xuan)</th><th class="px-2 py-1.5 text-right">Locked Odeh V≥2.0 (Broad / Li-Xuan)</th><th class="px-2 py-1.5 text-center">免簋 庚寅 Alt</th></tr>';
+        tbody.innerHTML = V04_DATA.map(function(r) {
+          return '<tr>' +
+            '<td class="px-2 py-1.5 font-medium">' + esc(r.l) + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + r.ho_c + '</td>' +
+            '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + r.ho_o + '</td>' +
+            '<td class="px-2 py-1.5 text-center">' + badge(r.gy) + '</td>' +
+          '</tr>';
+        }).join('');
+        cards.innerHTML = V04_DATA.map(function(r) {
+          return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">' +
+            '<div class="flex justify-between gap-2"><span class="font-semibold">' + esc(r.l) + '</span><span class="font-mono font-semibold">Odeh: ' + r.ho_o + '</span></div>' +
+            '<div class="flex justify-between text-[var(--muted-foreground)] font-mono"><span>Conj: ' + r.ho_c + '</span><span>庚寅: ' + badge(r.gy) + '</span></div>' +
+          '</div>';
+        }).join('');
+      }
     }
 
     function renderVesselAuditor() {

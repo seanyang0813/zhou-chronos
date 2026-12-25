@@ -876,3 +876,74 @@ def test_section_15_report_clean():
     assert "### 15.2 H1 & H3: Controlled `2 × 2 × 2` *Shiji* Anchor Ablation" in report_text
     assert "### 15.3 H4: Z3 Minimal Unsatisfiable Core (MUS) Audit" in report_text
     assert "\t" not in report_text
+
+
+def test_zhang_odeh_sunrise_oracle_physics():
+    """Verify ZhangOdehOracle cache exists and satisfies strict physical & partition invariants."""
+    import ephemeris
+
+    assert ephemeris.ZHANG_ODEH_CACHE_PATH.exists()
+    odeh = ephemeris.ZhangOdehOracle(v_thresh=2.0)
+    assert len(odeh.lunations) >= 3700
+    assert 29.45 <= odeh.meta["mean_length_days"] <= 29.60
+    assert odeh.meta["min_length_days"] >= 29
+    assert odeh.meta["max_length_days"] <= 30
+
+    for i, l in enumerate(odeh.lunations[:-1]):
+        assert l.start_jdn < odeh.lunations[i + 1].start_jdn
+        assert -2 <= (l.start_jdn - l.shuo_jdn) <= 1
+        p = odeh.phase_gz[i]
+        union_gz = p["既死霸"] | p["既生霸"] | p["既望"]
+        assert union_gz == odeh.month_gz[i]
+        assert len(p["既死霸"]) + len(p["既生霸"]) + len(p["既望"]) == l.length_days
+
+
+def test_context_fairness_audit_results():
+    """Verify data/context_fairness_results.json covers all 9 models, 10 checks, Dual-Yuan, Odeh, and holdout."""
+    import json
+    import context_fairness_audit
+
+    assert context_fairness_audit.OUTPUT_JSON_PATH.exists()
+    data = json.loads(context_fairness_audit.OUTPUT_JSON_PATH.read_text(encoding="utf-8"))
+    models = data["models"]
+    assert len(models) == 9
+    for mk in context_fairness_audit.MODEL_ORDER:
+        assert mk in models
+        m = models[mk]
+        assert m["context_audit_10pt"]["total_checks"] == 10
+        assert "mc_null_n20" in m["conjunction"]
+        assert "mc_null_n20" in m["odeh_sunrise_v20"]
+        assert "locked_odeh_v20" in m["holdout_post2016"]
+
+    # Verify Context_771 and Context_Free satisfy hard epigraphic reign-length floors
+    for cid in ("Context_771", "Context_Free"):
+        reigns = models[cid]["reigns"]
+        cheng_a, cheng_e = reigns["1"][0]
+        kang_a, kang_e = reigns["2"][0]
+        zhao_a, zhao_e = reigns["3"][0]
+        xuan_a, xuan_e = reigns["11"][0]
+        assert (cheng_a - cheng_e + 1) >= 28
+        assert (kang_a - kang_e + 1) >= 25
+        assert (zhao_a - zhao_e + 1) >= 19
+        assert (xuan_a - xuan_e + 1) >= 43
+    assert models["Context_771"]["reigns"]["12"][0][1] == 771
+
+    # Verify Shaughnessy Dual-Yuan has matching Dual-Yuan null higher than Single-Yuan null
+    assert (
+        models["shaughnessy_dual"]["conjunction"]["mc_null_n20"]["mean"]
+        > models["shaughnessy_1991"]["conjunction"]["mc_null_n20"]["mean"]
+    )
+
+
+def test_section_16_report_clean():
+    """Verify falsification_report.md contains Section 16 with zero tabs and zero nested bolding."""
+    import context_fairness_audit
+
+    report_text = (Path(__file__).resolve().parent.parent / "falsification_report.md").read_text(encoding="utf-8")
+    assert context_fairness_audit.SECTION_16_MARKER in report_text
+    assert "### 16.1 10-Point Archaeological & Epigraphic Context Audit" in report_text
+    assert "### 16.2 Scholarly Fairness Gap 1" in report_text
+    assert "### 16.3 Scholarly Fairness Gap 2" in report_text
+    assert "### 16.4 Blind Post-July-2016 Hold-Out Across All 9 Models" in report_text
+    assert "\t" not in report_text
+    assert "**)**" not in report_text

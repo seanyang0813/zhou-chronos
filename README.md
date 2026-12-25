@@ -2,7 +2,7 @@
 
 > **Live Interactive Brief (Mobile & Desktop):** **[https://seanyang0813.github.io/zhou-chronos/](https://seanyang0813.github.io/zhou-chronos/)**  
 > **Full 51-Edge Prosopography & 14C Timeline Explorer:** **[https://seanyang0813.github.io/zhou-chronos/explorer.html](https://seanyang0813.github.io/zhou-chronos/explorer.html)**  
-> **Complete Technical Report (Sections 1–15):** [`falsification_report.md`](./falsification_report.md)
+> **Complete Technical Report (Sections 1–16):** [`falsification_report.md`](./falsification_report.md)
 
 `zhou-chronos` is a self-contained Python + SQLite + NASA JPL DE422 + IntCal20 Bayesian $^{14}\text{C}$ + Z3 MaxSAT/MUS pipeline that exhaustively audits competing scholarly models of **Western Zhou bronze chronology (1050–771 BCE)**, ***yuexiang* (lunar phase) definitions**, and ***Shiji* (`史記`) historical anchors** under strict anti-overfitting Monte Carlo null controls.
 
@@ -43,11 +43,17 @@ Evaluated over **48 non-`初吉` 4-part bronzes** + **14 *yuexiang*-free `(year,
 
 ---
 
-## Transparent Limitations & Modeling Assumptions
+## Context & Fairness Audit (v0.4 · Section 16 · `context_fairness_audit.py`)
 
-- **Month-start & day-start convention:** `ephemeris.py` anchors months to astronomical conjunction (*shuo*, UTC+7.5 civil day) rather than Zhang's first invisibility of the waning crescent with sunrise day-start (which can shift boundary bronzes such as `吳虎鼎` by ±1 day).
-- **Period windows:** Automated constraints use `BIRD`'s broad Early / Middle / Late Western Zhou buckets + shared-official career spans (≤35 yrs) rather than hand-curated single-king typological attributions.
-- **Shaughnessy comparison:** The stateful automaton currently scores Shaughnessy's Single-Yuan table; adding a Dual-Yuan (`δ ∈ {0, 2}`) automaton with matching Dual-Yuan random nulls is left for future work.
+1. **Zhang (2023) Odeh (2004) Crescent Visibility + DE422 Sunrise Sky (`ephemeris.ZhangOdehOracle`, `3,721` lunations, mean `29.5306d`):**
+   - Switching from UTC+7.5 conjunction to Zhang's exact waning-crescent invisibility + sunrise day-start (`V >= 2.0` & Zone A `V >= 5.65`) raises **Zhang (2023)** to **`55/62` (`z = +4.40`, `p = 0.0476`, `+1.62` nats)** — the **only** chronology in the study to achieve a positive combined DE422 + 5-Anchor $^{14}\text{C}$ physical score.
+   - Even under Zhang's exact Odeh sunrise sky, `初吉` exclusion (`N = 39`) remains at coin-flip expectation (`32/39`, `E = 31.5` vs. `31/39`, `E = 31.1`).
+2. **Null-Calibrated Shaughnessy Dual-Yuan (`δ ∈ {0, 2}`):**
+   - Adding Dual-Yuan raises Shaughnessy's raw hits from `45/62` to `47/62`, but its matching Dual-Yuan random null climbs faster (`42.5 → 45.6`), **dropping $z$ from `+1.11` down to `+0.57`** (`p = 0.4286`, `-35.47` nats Conj / `z = +0.85`, `-38.77` nats Odeh).
+3. **10-Point Archaeological & Epigraphic Context Audit + Context-Constrained Models:**
+   - Enforcing hard inscriptional reign floors (`覺公簋` Yr 28, `小盂鼎` Yr 25, `作冊折` Yr 19, `鮮簋` Yr 34, `趞曹鼎` Yr 15, `㽙簋` Yr 10, `兮甲盤` Xuan Yr 5, `逨鼎` Yr 43 + `㝨盤`, `晉侯穌鐘` M8 $^{14}\text{C}$) yields:
+     - **`Context_Free`** (`Wu=1044, Xuan=831, You=785–775`): **`6/8` Tier 1 (`8/10` Total)**, `54/62` Conj (`z = +3.72`, `-8.13` nats) / `53/62` Odeh (`54/62` Zone A `V >= 5.65`).
+     - **`Context_771`** (`Wu=1044, Xuan=824, You=781–771`): **`4/8` Tier 1 (`6/10` Total)**, `52/62` Conj (`-20.62` nats) / `51/62` Odeh (`-26.35` nats), AND **`2/2` Broad / `2/2` Li-Xuan** on the blind post-2016 hold-out — beating both Shaughnessy (Single & Dual) and XSZ on physics, archaeology, and blind hold-out while preserving *Shiji*'s `781–771 BCE`.
 
 ---
 
@@ -56,10 +62,10 @@ Evaluated over **48 non-`初吉` 4-part bronzes** + **14 *yuexiang*-free `(year,
 ```bash
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
-./venv/bin/pytest -v   # 44 unit & regression tests (uses cached DE422 lunations & SQLite DB)
+./venv/bin/pytest -v   # 47 unit & regression tests (uses cached DE422/Odeh lunations & SQLite DB)
 ```
 
-To re-run the full raw DE422 eclipse sweep (`shiji_audit.py`) or re-ingest `wjhuah/BIRD` from scratch:
+To re-run the full raw DE422 eclipse sweep (`shiji_audit.py`), Odeh sunrise audit (`context_fairness_audit.py`), or re-ingest `wjhuah/BIRD` from scratch:
 - Download NASA JPL `de422.bsp` into `data/de422.bsp` (excluded from git due to 623 MB size).
 - Clone `https://github.com/wjhuah/BIRD` into `vendor/BIRD/` if running `ingest.py`.
 - Copyrighted journal PDFs (`data/*.pdf`) are excluded from this public repository; all extracted numeric data, lab IDs, and verbatim bronze spans are preserved in `zhou_chronos.db` and `data/*.json`.

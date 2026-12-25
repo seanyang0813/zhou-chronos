@@ -1003,3 +1003,72 @@ All 37 chronological constraints from *Chunqiu*/*Zuozhuan* (7 eclipse-locked anc
 - **Traditional Shiji (You_end=771, Ping_1=770, Gonghe_1=841)** minimal retractions: `SJ_Wei_Zhouxu_adult`, `SJ_Zhou_Qianmu_Xuan39`, `PQ_Xinian_interregnum`, `PQ_Bamboo_Jin_Wen_Xie`, `PQ_Bamboo_Qin_45y`, `PQ_Bamboo_Huan_Kuai`.
 - **Zhang 2023 + Xinian (You_end=780, Gonghe_1=850)** minimal retractions: `SJ_Lu_reigns_core`, `SJ_Qi_reigns_core`, `SJ_Wei_Zhuang_23`, `SJ_Qin_Xiang_aids_You`, `SJ_Zhou_Qianmu_Xuan39`, `SJ_Zheng_Huan_dies_You`, `PQ_Bamboo_Jin_Wen_Xie`, `PQ_Bamboo_Qin_45y`.
 - **Mode C4b Compromise (You_end=771, Ping_1=770, Gonghe_1 free)** minimal retractions: `SJ_Wei_Zhouxu_adult`, `SJ_Zhou_Qianmu_Xuan39`, `PQ_Xinian_interregnum`, `PQ_Bamboo_Jin_Wen_Xie`, `PQ_Bamboo_Qin_45y`, `PQ_Bamboo_Huan_Kuai`.
+
+## 16. Archaeological Context Cross-Check, Dual-Yuan & Odeh Sunrise Fairness Audit
+
+> **Three High-ROI Upgrades Closed:** (1) **10-Point Archaeological & Epigraphic Context Audit** across all 9 chronologies plus two newly synthesized context-constrained models (`Context_771` & `Context_Free`) enforcing hard inscriptional floors (`覺公簋` Yr 28, `小盂鼎` Yr 25, `作冊折` Yr 19, `鮮簋` Yr 34, `趞曹鼎` Yr 15, `㽙簋` Yr 10, `兮甲盤` Xuan Yr 5, `逨鼎` Yr 43 + `㝨盤`, `晉侯穌鐘` M8 $^{14}\text{C}$); (2) **Null-Calibrated Dual-Yuan** (testing `shaughnessy_dual` inside the `N = 62` stateful automaton against a matching Dual-Yuan random-ganzhi null); and (3) **Zhang (2023)'s Exact Odeh (2004) Crescent Visibility + DE422 Sunrise Calendar** (`V >= 2.0` & Zone A `V >= 5.65`).
+
+### 16.1 10-Point Archaeological & Epigraphic Context Audit (`Tier 1 = 8`, `Total = 10`)
+
+| Chronology | Tier 1 (`/8`) | Total (`/10`) | `C2` 覺公28 | `C3` 小盂25 | `C5` 鮮簋34 | `C6` 趞曹15 | `C7` 㽙簋10 | `C8` 兮甲宣5 | `C9` 逨43+㝨 | `C10` M8 $^{14}\text{C}$ | Context-Locked Auto (`/62`) |
+|---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|
+| **Zhang (2023)** | **5/8** | 7/10 | PASS | FAIL | FAIL | PASS | PASS | PASS | FAIL | PASS | 53/62 (Δ=-1) |
+| **Shaughnessy (1991, Single)** | **3/8** | 5/10 | PASS | FAIL | FAIL | PASS | PASS | FAIL | FAIL | FAIL | 43/62 (Δ=-2) |
+| **Shaughnessy (Dual-Yuan)** | **3/8** | 5/10 | PASS | FAIL | FAIL | PASS | PASS | FAIL | FAIL | FAIL | 45/62 (Δ=-2) |
+| **XSZ (2000/2022)** | **2/8** | 4/10 | FAIL | FAIL | PASS | PASS | FAIL | FAIL | FAIL | FAIL | 44/62 (Δ=-1) |
+| **Yin (2022) Bamboo** | **2/8** | 3/10 | PASS | FAIL | FAIL | FAIL | PASS | FAIL | FAIL | FAIL | 38/62 (Δ=+0) |
+| **Y1_G0_D1 (771, Free GH)** | **5/8** | 5/10 | PASS | PASS | PASS | PASS | PASS | FAIL | FAIL | FAIL | 51/62 (Δ=-1) |
+| **Y0_G0_D0 (Unanchored)** | **4/8** | 5/10 | FAIL | FAIL | FAIL | PASS | PASS | PASS | FAIL | PASS | 53/62 (Δ=-1) |
+| **Context_771 (771 + Hard Context)** | **4/8** | 6/10 | PASS | FAIL | PASS | PASS | PASS | FAIL | FAIL | FAIL | 50/62 (Δ=-2) |
+| **Context_Free (Unanchored + Hard Context)** | **6/8** | 8/10 | PASS | PASS | FAIL | PASS | PASS | PASS | FAIL | PASS | 54/62 (Δ=+0) |
+
+- **`Context_771` Reigns:** 武王 1044–1043 (2y) | 成王 1042–1006 (37y) | 康王 1005–978 (28y) | 昭王 977–955 (23y) | 穆王 954–918 (37y) | 共王 917–900 (18y) | 懿王 899–872 (28y) | 孝王 871–866 (6y) | 夷王 865–858 (8y) | 厲王 857–825 (33y) | 宣王 824–782 (43y) | 幽王 781–771 (11y)
+- **`Context_Free` Reigns:** 武王 1044–1043 (2y) | 成王 1042–1012 (31y) | 康王 1011–982 (30y) | 昭王 981–957 (25y) | 穆王 956–923 (34y) | 共王 922–904 (19y) | 懿王 903–878 (26y) | 孝王 877–870 (8y) | 夷王 869–856 (14y) | 厲王 855–832 (24y) | 宣王 831–786 (46y) | 幽王 785–775 (11y)
+
+### 16.2 Scholarly Fairness Gap 1 — Shaughnessy Single-Yuan vs. Dual-Yuan (Null-Calibrated `N = 62`)
+
+| Model | `wang_shengli` (`/62`) | Matching Null (`N=20`) | $z$-score ($p$) | DE422 BF | Physical (nats) | `sifen` (`/62`) | `初吉` Excl (`/39`, Null E) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Zhang (2023)** | **54/62** | 45.0 ± 2.0 | **+4.57** (0.0476) | +14.36 | **-7.64** | 41/62 | 35/39 (E=31.6) |
+| **Shaughnessy (1991, Single)** | **45/62** | 42.5 ± 2.3 | **+1.11** (0.2857) | -15.14 | **-37.86** | 41/62 | 34/39 (E=32.3) |
+| **Shaughnessy (Dual-Yuan)** | **47/62** | 45.6 ± 2.5 | **+0.57** (0.4286) | -12.74 | **-35.47** | 45/62 | 37/39 (E=34.9) |
+| **Context_771 (771 + Hard Context)** | **52/62** | 47.0 ± 2.3 | **+2.16** (0.0952) | +0.07 | **-20.62** | 42/62 | 34/39 (E=32.5) |
+| **Context_Free (Unanchored + Hard Context)** | **54/62** | 45.4 ± 2.3 | **+3.72** (0.0476) | +13.86 | **-8.13** | 46/62 | 30/39 (E=32.4) |
+
+### 16.3 Scholarly Fairness Gap 2 — Conjunction (UTC+7.5) vs. Zhang Odeh (2004) Sunrise Sky (`V >= 2.0` & `V >= 5.65`)
+
+Odeh (2004) + DE422 sunrise calendar at Haojing/Xi'an (`34.26°N, 108.94°E`): `3721` lunations, mean length `29.5306d` (min `29d`, max `30d`).
+
+| Chronology | Conj `/62` ($z$, Phys) | **Odeh `V>=2.0` `/62`** | Odeh Null (`N=20`) | **Odeh $z$ ($p$)** | **Odeh Phys (nats)** | Odeh `V>=5.65` `/62` | Odeh `初吉` Inc / Excl (`/39`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Zhang (2023)** | 54/62 (+4.57, -7.6) | **55/62** | 43.8 ± 2.5 | **+4.40** (0.0476) | **+1.62** | 55/62 (+23.5) | 31/39 (E=31.1) / 32/39 (E=31.5) |
+| **Shaughnessy (1991, Single)** | 45/62 (+1.11, -37.9) | **44/62** | 42.2 ± 2.3 | **+0.80** (0.3333) | **-43.34** | 44/62 (-19.5) | 32/39 (E=31.9) / 34/39 (E=32.3) |
+| **Shaughnessy (Dual-Yuan)** | 47/62 (+0.57, -35.5) | **47/62** | 45.0 ± 2.3 | **+0.85** (0.4286) | **-38.77** | 47/62 (-15.1) | 33/39 (E=34.7) / 37/39 (E=34.9) |
+| **XSZ (2000/2022)** | 45/62 (-0.17, -43.3) | **45/62** | 44.9 ± 2.2 | **+0.07** (0.6667) | **-44.54** | — | 33/39 (E=32.1) / 34/39 (E=32.7) |
+| **Yin (2022) Bamboo** | 38/62 (-0.75, -63.1) | **41/62** | 39.8 ± 2.8 | **+0.43** (0.4286) | **-54.08** | — | 31/39 (E=30.9) / 34/39 (E=31.3) |
+| **Y1_G0_D1 (771, Free GH)** | 52/62 (+2.72, -19.8) | **51/62** | 46.4 ± 1.6 | **+2.85** (0.0476) | **-25.44** | — | 30/39 (E=31.7) / 34/39 (E=32.2) |
+| **Y0_G0_D0 (Unanchored)** | 54/62 (+4.34, -6.1) | **53/62** | 43.7 ± 2.6 | **+3.58** (0.0476) | **-5.33** | — | 33/39 (E=30.6) / 30/39 (E=30.9) |
+| **Context_771 (771 + Hard Context)** | 52/62 (+2.16, -20.6) | **51/62** | 46.6 ± 2.1 | **+2.09** (0.0952) | **-26.35** | 51/62 (-4.6) | 31/39 (E=31.9) / 34/39 (E=32.4) |
+| **Context_Free (Unanchored + Hard Context)** | 54/62 (+3.72, -8.1) | **53/62** | 44.6 ± 2.4 | **+3.58** (0.0476) | **-9.47** | 54/62 (+17.6) | 34/39 (E=31.7) / 30/39 (E=32.2) |
+
+### 16.4 Blind Post-July-2016 Hold-Out Across All 9 Models (Strict vs. Locked Automaton Conjunction & Odeh)
+
+> **Exclusion note:** 我簋/伐簋 (唯七年正月初吉甲申, Wu Xuefei, Wenbo 2016.02:56-59) was published in Feb 2016, 5 months prior to Zhang (2023)'s July 2016 corpus cutoff, and is therefore excluded from the zero-leakage post-July-2016 hold-out.
+
+| Chronology | Strict `(0m,0d)` Non-`初吉` Broad / Li-Xuan | Locked Conj Broad / Li-Xuan (Null E) | Locked Odeh `V>=2.0` Broad / Li-Xuan (Null E) | `免簋` (`庚寅` alt) |
+|---|---:|---:|---:|:---:|
+| **Zhang (2023)** | 2/2 / 2/2 | **2/2** (1.45) / **2/2** (1.05) | **2/2** (1.77) / **2/2** (1.30) | PASS |
+| **Shaughnessy (1991, Single)** | 2/2 / 1/2 | **2/2** (1.43) / **1/2** (1.10) | **2/2** (1.47) / **1/2** (1.17) | PASS |
+| **Shaughnessy (Dual-Yuan)** | 2/2 / 1/2 | **2/2** (1.95) / **1/2** (1.42) | **2/2** (1.98) / **1/2** (1.48) | PASS |
+| **XSZ (2000/2022)** | 1/2 / 1/2 | **1/2** (1.52) / **1/2** (1.33) | **1/2** (1.55) / **1/2** (1.35) | PASS |
+| **Yin (2022) Bamboo** | 2/2 / 1/2 | **2/2** (1.10) / **1/2** (0.88) | **2/2** (1.10) / **1/2** (0.88) | PASS |
+| **Y1_G0_D1 (771, Free GH)** | 2/2 / 2/2 | **2/2** (1.73) / **2/2** (1.32) | **2/2** (1.73) / **2/2** (1.33) | PASS |
+| **Y0_G0_D0 (Unanchored)** | 2/2 / 2/2 | **2/2** (1.58) / **2/2** (1.10) | **2/2** (1.58) / **2/2** (1.12) | PASS |
+| **Context_771 (771 + Hard Context)** | 2/2 / 2/2 | **2/2** (1.55) / **2/2** (1.32) | **2/2** (1.57) / **2/2** (1.33) | PASS |
+| **Context_Free (Unanchored + Hard Context)** | 1/2 / 1/2 | **1/2** (1.58) / **1/2** (1.12) | **1/2** (1.60) / **1/2** (1.13) | FAIL |
+
+### 16.5 Verdict of the Context & Fairness Audit
+
+- **Archaeological Context Filter:** Unconstrained `Y1_G0_D1` and `Y0_G0_D0` both fail `C1` (`Wu=1036 BCE`) and key early-Zhou floors; enforcing all hard epigraphic locks produces **`Context_Free`** (`6/8` Tier 1, `54/62` Conj / `53/62` Odeh, `-9.47` nats) and **`Context_771`** (`4/8` Tier 1, `52/62` Conj / `51/62` Odeh, `-26.35` nats) while preserving `You = 781–771 BCE`.
+- **Dual-Yuan Fairness Verdict:** Giving Shaughnessy Dual-Yuan (`δ ∈ {0, 2}`) raises raw hits from `45/62` to `47/62`, but the matching Dual-Yuan random null climbs from `42.5` to `45.6`, yielding `z = +0.57` (`p = 0.4286`, `-35.47` nats) vs. Zhang (2023) `z = +4.57` (`-7.64` nats).
+- **Odeh (2004) Sunrise Sky Verdict:** Switching from conjunction (UTC+7.5) to Zhang's exact waning-crescent invisibility + sunrise calendar moves Zhang (2023) to **`55/62`** (`z = +4.40`, `+1.62` nats), confirming that the ranking is not an artifact of our midnight-conjunction approximation.
