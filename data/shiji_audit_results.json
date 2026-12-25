@@ -1,0 +1,1505 @@
+{
+  "generated_at_utc": "2026-12-25T04:22:10.874316+00:00",
+  "elapsed_seconds": 269.15,
+  "h2_eclipse_audit": {
+    "scan_range_bce": [
+      950,
+      720
+    ],
+    "total_new_moons_scanned": 2857,
+    "xinmao_eclipses": [
+      {
+        "date_julian": "781 BCE-06-04",
+        "bce_year": 781,
+        "jdn": 1436318,
+        "ganzhi": "辛卯",
+        "zhou_month_jianzi": 7,
+        "zhou_month_jianchou": 6,
+        "xia_month_jianyin": 5,
+        "geocentric_sep_deg": 0.198,
+        "haojing_default": {
+          "tt_jd": 1436317.733007,
+          "date_julian": "781 BCE-06-04",
+          "bce_year": 781,
+          "mag": 0.4196,
+          "alt_deg": 24.69,
+          "local_hours": 6.92,
+          "dt_sec": 21352.9,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "06:55"
+        },
+        "luoyang_default": {
+          "tt_jd": 1436317.734396,
+          "date_julian": "781 BCE-06-04",
+          "bce_year": 781,
+          "mag": 0.4513,
+          "alt_deg": 28.01,
+          "local_hours": 7.19,
+          "dt_sec": 21352.9,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "07:11"
+        },
+        "haojing_c_sweep": {
+          "28.0": {
+            "mag": 0.5368,
+            "alt_deg": 33.99,
+            "local_time": "07:41",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "30.0": {
+            "mag": 0.4706,
+            "alt_deg": 28.75,
+            "local_time": "07:15",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "31.6": {
+            "mag": 0.4192,
+            "alt_deg": 24.66,
+            "local_time": "06:55",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "32.0": {
+            "mag": 0.4066,
+            "alt_deg": 23.64,
+            "local_time": "06:50",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "33.0": {
+            "mag": 0.3755,
+            "alt_deg": 21.26,
+            "local_time": "06:38",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "34.0": {
+            "mag": 0.3452,
+            "alt_deg": 18.9,
+            "local_time": "06:27",
+            "visible": true,
+            "chunqiu_observable": true
+          }
+        }
+      },
+      {
+        "date_julian": "776 BCE-09-06",
+        "bce_year": 776,
+        "jdn": 1438238,
+        "ganzhi": "辛卯",
+        "zhou_month_jianzi": 10,
+        "zhou_month_jianchou": 9,
+        "xia_month_jianyin": 8,
+        "geocentric_sep_deg": 0.86,
+        "haojing_default": {
+          "tt_jd": 1438237.553141,
+          "date_julian": "776 BCE-09-06",
+          "bce_year": 776,
+          "mag": 0.0,
+          "alt_deg": -32.2,
+          "local_hours": 2.63,
+          "dt_sec": 21264.6,
+          "visible": false,
+          "chunqiu_observable": false,
+          "local_time": "02:38"
+        },
+        "luoyang_default": {
+          "tt_jd": 1438237.553141,
+          "date_julian": "776 BCE-09-06",
+          "bce_year": 776,
+          "mag": 0.0,
+          "alt_deg": -29.78,
+          "local_hours": 2.87,
+          "dt_sec": 21264.6,
+          "visible": false,
+          "chunqiu_observable": false,
+          "local_time": "02:52"
+        },
+        "haojing_c_sweep": {
+          "28.0": {
+            "mag": 0.0,
+            "alt_deg": -25.67,
+            "local_time": "03:18",
+            "visible": false,
+            "chunqiu_observable": false
+          },
+          "30.0": {
+            "mag": 0.0,
+            "alt_deg": -29.42,
+            "local_time": "02:56",
+            "visible": false,
+            "chunqiu_observable": false
+          },
+          "31.6": {
+            "mag": 0.0,
+            "alt_deg": -32.24,
+            "local_time": "02:38",
+            "visible": false,
+            "chunqiu_observable": false
+          },
+          "32.0": {
+            "mag": 0.0,
+            "alt_deg": -32.92,
+            "local_time": "02:33",
+            "visible": false,
+            "chunqiu_observable": false
+          },
+          "33.0": {
+            "mag": 0.0,
+            "alt_deg": -34.57,
+            "local_time": "02:22",
+            "visible": false,
+            "chunqiu_observable": false
+          },
+          "34.0": {
+            "mag": 0.0,
+            "alt_deg": -36.13,
+            "local_time": "02:11",
+            "visible": false,
+            "chunqiu_observable": false
+          }
+        }
+      },
+      {
+        "date_julian": "735 BCE-11-30",
+        "bce_year": 735,
+        "jdn": 1453298,
+        "ganzhi": "辛卯",
+        "zhou_month_jianzi": 1,
+        "zhou_month_jianchou": 12,
+        "xia_month_jianyin": 11,
+        "geocentric_sep_deg": 0.554,
+        "haojing_default": {
+          "tt_jd": 1453297.850711,
+          "date_julian": "735 BCE-11-30",
+          "bce_year": 735,
+          "mag": 0.9285,
+          "alt_deg": 28.65,
+          "local_hours": 9.96,
+          "dt_sec": 20583.4,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "09:58"
+        },
+        "luoyang_default": {
+          "tt_jd": 1453297.854878,
+          "date_julian": "735 BCE-11-30",
+          "bce_year": 735,
+          "mag": 0.8689,
+          "alt_deg": 30.3,
+          "local_hours": 10.3,
+          "dt_sec": 20583.4,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "10:18"
+        },
+        "haojing_c_sweep": {
+          "28.0": {
+            "mag": 0.7844,
+            "alt_deg": 33.32,
+            "local_time": "10:54",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "30.0": {
+            "mag": 0.8647,
+            "alt_deg": 30.96,
+            "local_time": "10:22",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "31.6": {
+            "mag": 0.9288,
+            "alt_deg": 28.66,
+            "local_time": "09:58",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "32.0": {
+            "mag": 0.9287,
+            "alt_deg": 28.24,
+            "local_time": "09:54",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "33.0": {
+            "mag": 0.9283,
+            "alt_deg": 26.49,
+            "local_time": "09:38",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "34.0": {
+            "mag": 0.8997,
+            "alt_deg": 24.46,
+            "local_time": "09:22",
+            "visible": true,
+            "chunqiu_observable": true
+          }
+        }
+      },
+      {
+        "date_julian": "729 BCE-03-03",
+        "bce_year": 729,
+        "jdn": 1455218,
+        "ganzhi": "辛卯",
+        "zhou_month_jianzi": 4,
+        "zhou_month_jianchou": 3,
+        "xia_month_jianyin": 2,
+        "geocentric_sep_deg": 0.855,
+        "haojing_default": {
+          "tt_jd": 1455217.738417,
+          "date_julian": "729 BCE-03-03",
+          "bce_year": 729,
+          "mag": 0.9193,
+          "alt_deg": 7.03,
+          "local_hours": 7.29,
+          "dt_sec": 20497.9,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "07:17"
+        },
+        "luoyang_default": {
+          "tt_jd": 1455217.740501,
+          "date_julian": "729 BCE-03-03",
+          "bce_year": 729,
+          "mag": 0.9137,
+          "alt_deg": 10.23,
+          "local_hours": 7.57,
+          "dt_sec": 20497.9,
+          "visible": true,
+          "chunqiu_observable": true,
+          "local_time": "07:34"
+        },
+        "haojing_c_sweep": {
+          "28.0": {
+            "mag": 0.9284,
+            "alt_deg": 15.82,
+            "local_time": "08:03",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "30.0": {
+            "mag": 0.9195,
+            "alt_deg": 10.82,
+            "local_time": "07:37",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "31.6": {
+            "mag": 0.9193,
+            "alt_deg": 6.98,
+            "local_time": "07:17",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "32.0": {
+            "mag": 0.9201,
+            "alt_deg": 6.03,
+            "local_time": "07:13",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "33.0": {
+            "mag": 0.9236,
+            "alt_deg": 3.64,
+            "local_time": "07:00",
+            "visible": true,
+            "chunqiu_observable": true
+          },
+          "34.0": {
+            "mag": 0.9292,
+            "alt_deg": 1.42,
+            "local_time": "06:48",
+            "visible": true,
+            "chunqiu_observable": true
+          }
+        }
+      }
+    ],
+    "double_dawn_899_bce": {
+      "date_julian": "899 BCE-04-21",
+      "site": "Zheng (Huazhou, 34.51°N, 109.76°E)",
+      "skyfield_default_c": 31.69,
+      "sweep": [
+        {
+          "c": 28.0,
+          "dt_sec": 20685.1,
+          "peak_local_time": "05:37",
+          "peak_alt_deg": 0.61,
+          "peak_mag": 0.9534,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.9349,
+          "double_dawn_feasible": true
+        },
+        {
+          "c": 29.0,
+          "dt_sec": 21423.8,
+          "peak_local_time": "05:25",
+          "peak_alt_deg": -2.14,
+          "peak_mag": 0.9528,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.8303,
+          "double_dawn_feasible": true
+        },
+        {
+          "c": 30.0,
+          "dt_sec": 22162.6,
+          "peak_local_time": "05:14",
+          "peak_alt_deg": -4.42,
+          "peak_mag": 0.9522,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.6451,
+          "double_dawn_feasible": false
+        },
+        {
+          "c": 31.0,
+          "dt_sec": 22901.3,
+          "peak_local_time": "05:02",
+          "peak_alt_deg": -6.68,
+          "peak_mag": 0.9516,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.4598,
+          "double_dawn_feasible": false
+        },
+        {
+          "c": 31.7,
+          "dt_sec": 23418.5,
+          "peak_local_time": "04:55",
+          "peak_alt_deg": -8.19,
+          "peak_mag": 0.9512,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.33,
+          "double_dawn_feasible": false
+        },
+        {
+          "c": 32.0,
+          "dt_sec": 23640.1,
+          "peak_local_time": "04:52",
+          "peak_alt_deg": -8.82,
+          "peak_mag": 0.951,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.2744,
+          "double_dawn_feasible": false
+        },
+        {
+          "c": 33.0,
+          "dt_sec": 24378.8,
+          "peak_local_time": "04:41",
+          "peak_alt_deg": -10.95,
+          "peak_mag": 0.9505,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.0891,
+          "double_dawn_feasible": false
+        },
+        {
+          "c": 34.0,
+          "dt_sec": 25117.6,
+          "peak_local_time": "04:30",
+          "peak_alt_deg": -13.05,
+          "peak_mag": 0.9499,
+          "sunrise_local_time": "05:33",
+          "mag_at_sunrise": 0.0,
+          "double_dawn_feasible": false
+        }
+      ]
+    }
+  },
+  "h1_h3_ablation": {
+    "factorial_2x2x2": [
+      {
+        "cell_id": "Y1_G1_D1",
+        "lock_you_771": true,
+        "lock_gonghe_841": true,
+        "lock_yi_i_899": true,
+        "ch1_sat": 33,
+        "ch2_sat": 14,
+        "ch12_sat": 47,
+        "ch12_total": 62,
+        "null_mean": 44.5,
+        "null_sd": 2.24,
+        "z_score": 1.12,
+        "p_value": 0.1905,
+        "de422_log_bf": -10.922,
+        "c14_log_lik": -22.28,
+        "physical_total_nats": -33.202,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            841
+          ],
+          "10": [
+            841,
+            828
+          ],
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y1_G1_D0",
+        "lock_you_771": true,
+        "lock_gonghe_841": true,
+        "lock_yi_i_899": false,
+        "ch1_sat": 33,
+        "ch2_sat": 14,
+        "ch12_sat": 47,
+        "ch12_total": 62,
+        "null_mean": 44.5,
+        "null_sd": 2.24,
+        "z_score": 1.12,
+        "p_value": 0.1905,
+        "de422_log_bf": -10.922,
+        "c14_log_lik": -22.28,
+        "physical_total_nats": -33.202,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            841
+          ],
+          "10": [
+            841,
+            828
+          ],
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y1_G0_D1",
+        "lock_you_771": true,
+        "lock_gonghe_841": false,
+        "lock_yi_i_899": true,
+        "ch1_sat": 38,
+        "ch2_sat": 14,
+        "ch12_sat": 52,
+        "ch12_total": 62,
+        "null_mean": 46.7,
+        "null_sd": 1.95,
+        "z_score": 2.72,
+        "p_value": 0.0476,
+        "de422_log_bf": 0.565,
+        "c14_log_lik": -20.38,
+        "physical_total_nats": -19.815,
+        "double_leaps": 0,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 824,
+        "you_end": 771,
+        "bell_year_bce": 825,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            825
+          ],
+          "10": null,
+          "11": [
+            824,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y1_G0_D0",
+        "lock_you_771": true,
+        "lock_gonghe_841": false,
+        "lock_yi_i_899": false,
+        "ch1_sat": 38,
+        "ch2_sat": 14,
+        "ch12_sat": 52,
+        "ch12_total": 62,
+        "null_mean": 46.7,
+        "null_sd": 1.95,
+        "z_score": 2.72,
+        "p_value": 0.0476,
+        "de422_log_bf": 0.565,
+        "c14_log_lik": -20.38,
+        "physical_total_nats": -19.815,
+        "double_leaps": 0,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 824,
+        "you_end": 771,
+        "bell_year_bce": 825,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            825
+          ],
+          "10": null,
+          "11": [
+            824,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y0_G1_D1",
+        "lock_you_771": false,
+        "lock_gonghe_841": true,
+        "lock_yi_i_899": true,
+        "ch1_sat": 33,
+        "ch2_sat": 14,
+        "ch12_sat": 47,
+        "ch12_total": 62,
+        "null_mean": 44.5,
+        "null_sd": 2.24,
+        "z_score": 1.12,
+        "p_value": 0.1905,
+        "de422_log_bf": -10.922,
+        "c14_log_lik": -22.28,
+        "physical_total_nats": -33.202,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            841
+          ],
+          "10": [
+            841,
+            828
+          ],
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y0_G1_D0",
+        "lock_you_771": false,
+        "lock_gonghe_841": true,
+        "lock_yi_i_899": false,
+        "ch1_sat": 33,
+        "ch2_sat": 14,
+        "ch12_sat": 47,
+        "ch12_total": 62,
+        "null_mean": 44.5,
+        "null_sd": 2.24,
+        "z_score": 1.12,
+        "p_value": 0.1905,
+        "de422_log_bf": -10.922,
+        "c14_log_lik": -22.28,
+        "physical_total_nats": -33.202,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            998
+          ],
+          "2": [
+            997,
+            973
+          ],
+          "3": [
+            972,
+            955
+          ],
+          "4": [
+            954,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            872
+          ],
+          "7": [
+            871,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            841
+          ],
+          "10": [
+            841,
+            828
+          ],
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "cell_id": "Y0_G0_D1",
+        "lock_you_771": false,
+        "lock_gonghe_841": false,
+        "lock_yi_i_899": true,
+        "ch1_sat": 38,
+        "ch2_sat": 14,
+        "ch12_sat": 52,
+        "ch12_total": 62,
+        "null_mean": 44.8,
+        "null_sd": 2.02,
+        "z_score": 3.57,
+        "p_value": 0.0476,
+        "de422_log_bf": 10.909,
+        "c14_log_lik": -21.409,
+        "physical_total_nats": -10.5,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 899,
+        "xuan_acc": 836,
+        "you_end": 780,
+        "bell_year_bce": 804,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            1009
+          ],
+          "2": [
+            1008,
+            992
+          ],
+          "3": [
+            991,
+            957
+          ],
+          "4": [
+            956,
+            917
+          ],
+          "5": [
+            916,
+            900
+          ],
+          "6": [
+            899,
+            888
+          ],
+          "7": [
+            887,
+            882
+          ],
+          "8": [
+            881,
+            871
+          ],
+          "9": [
+            870,
+            837
+          ],
+          "10": null,
+          "11": [
+            836,
+            791
+          ],
+          "12": [
+            790,
+            780
+          ]
+        }
+      },
+      {
+        "cell_id": "Y0_G0_D0",
+        "lock_you_771": false,
+        "lock_gonghe_841": false,
+        "lock_yi_i_899": false,
+        "ch1_sat": 40,
+        "ch2_sat": 14,
+        "ch12_sat": 54,
+        "ch12_total": 62,
+        "null_mean": 44.85,
+        "null_sd": 2.11,
+        "z_score": 4.34,
+        "p_value": 0.0476,
+        "de422_log_bf": 15.246,
+        "c14_log_lik": -21.409,
+        "physical_total_nats": -6.163,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1036,
+        "yi_i_acc": 901,
+        "xuan_acc": 836,
+        "you_end": 780,
+        "bell_year_bce": 804,
+        "reigns": {
+          "0": [
+            1036,
+            1035
+          ],
+          "1": [
+            1034,
+            1009
+          ],
+          "2": [
+            1008,
+            992
+          ],
+          "3": [
+            991,
+            957
+          ],
+          "4": [
+            956,
+            917
+          ],
+          "5": [
+            916,
+            902
+          ],
+          "6": [
+            901,
+            885
+          ],
+          "7": [
+            884,
+            882
+          ],
+          "8": [
+            881,
+            871
+          ],
+          "9": [
+            870,
+            837
+          ],
+          "10": null,
+          "11": [
+            836,
+            791
+          ],
+          "12": [
+            790,
+            780
+          ]
+        }
+      }
+    ],
+    "factorial_main_effects": {
+      "unlock_you_771": {
+        "delta_ch12_sat": 0.5,
+        "delta_z_score": 0.62,
+        "delta_de422_bf": 6.26,
+        "delta_c14_ll": -0.51,
+        "delta_phys_nats": 5.74
+      },
+      "drop_separate_gonghe_841": {
+        "delta_ch12_sat": 5.5,
+        "delta_z_score": 2.22,
+        "delta_de422_bf": 17.74,
+        "delta_c14_ll": 1.39,
+        "delta_phys_nats": 19.13
+      },
+      "unlock_yi_i_899": {
+        "delta_ch12_sat": 0.5,
+        "delta_z_score": 0.19,
+        "delta_de422_bf": 1.08,
+        "delta_c14_ll": 0.0,
+        "delta_phys_nats": 1.08
+      }
+    },
+    "gonghe_zero_dof_shaughnessy": [
+      {
+        "variant": "Shaughnessy_orig",
+        "description": "Li 857–842 (16y) + Gonghe 841–828 (14y) + Xuan 827–782 (46y)",
+        "ch1_sat": 31,
+        "ch2_sat": 14,
+        "ch12_sat": 45,
+        "ch12_total": 62,
+        "null_mean": 42.45,
+        "null_sd": 2.31,
+        "z_score": 1.11,
+        "p_value": 0.2857,
+        "de422_log_bf": -15.186,
+        "c14_log_lik": -22.722,
+        "physical_total_nats": -37.908,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1045,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1045,
+            1043
+          ],
+          "1": [
+            1042,
+            1006
+          ],
+          "2": [
+            1005,
+            978
+          ],
+          "3": [
+            977,
+            957
+          ],
+          "4": [
+            956,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            873
+          ],
+          "7": [
+            872,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            842
+          ],
+          "10": [
+            841,
+            828
+          ],
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "variant": "Shaughnessy_absorb_gonghe",
+        "description": "Li 857–828 (30y, Gonghe absorbed) + Xuan 827–782 (46y)",
+        "ch1_sat": 30,
+        "ch2_sat": 14,
+        "ch12_sat": 44,
+        "ch12_total": 62,
+        "null_mean": 42.2,
+        "null_sd": 2.82,
+        "z_score": 0.64,
+        "p_value": 0.3333,
+        "de422_log_bf": -20.722,
+        "c14_log_lik": -22.722,
+        "physical_total_nats": -43.444,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1045,
+        "yi_i_acc": 899,
+        "xuan_acc": 827,
+        "you_end": 771,
+        "bell_year_bce": 795,
+        "reigns": {
+          "0": [
+            1045,
+            1043
+          ],
+          "1": [
+            1042,
+            1006
+          ],
+          "2": [
+            1005,
+            978
+          ],
+          "3": [
+            977,
+            957
+          ],
+          "4": [
+            956,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            873
+          ],
+          "7": [
+            872,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            828
+          ],
+          "10": null,
+          "11": [
+            827,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      },
+      {
+        "variant": "Shaughnessy_li33_xuan44",
+        "description": "Li 857–825 (33y, Gonghe absorbed) + Xuan 825–782 (44y)",
+        "ch1_sat": 33,
+        "ch2_sat": 14,
+        "ch12_sat": 47,
+        "ch12_total": 62,
+        "null_mean": 43.35,
+        "null_sd": 3.75,
+        "z_score": 0.97,
+        "p_value": 0.1905,
+        "de422_log_bf": -10.929,
+        "c14_log_lik": -23.225,
+        "physical_total_nats": -34.154,
+        "double_leaps": 1,
+        "triple_leaps": 0,
+        "wu_acc": 1045,
+        "yi_i_acc": 899,
+        "xuan_acc": 825,
+        "you_end": 771,
+        "bell_year_bce": 793,
+        "reigns": {
+          "0": [
+            1045,
+            1043
+          ],
+          "1": [
+            1042,
+            1006
+          ],
+          "2": [
+            1005,
+            978
+          ],
+          "3": [
+            977,
+            957
+          ],
+          "4": [
+            956,
+            918
+          ],
+          "5": [
+            917,
+            900
+          ],
+          "6": [
+            899,
+            873
+          ],
+          "7": [
+            872,
+            866
+          ],
+          "8": [
+            865,
+            858
+          ],
+          "9": [
+            857,
+            825
+          ],
+          "10": null,
+          "11": [
+            825,
+            782
+          ],
+          "12": [
+            781,
+            771
+          ]
+        }
+      }
+    ]
+  },
+  "h4_shiji_z3_mus": {
+    "Regime_A_Shiji_771_841": {
+      "label": "Traditional Shiji (You_end=771, Ping_1=770, Gonghe_1=841)",
+      "all_sources_status": "unsat",
+      "sample_mus_core": [
+        {
+          "id": "PQ_Xinian_interregnum",
+          "tier": "PreQin_Xinian_Bamboo",
+          "description": "Tsinghua Xinian: multi-year interregnum after You (You_end - Ping_1 >= 2; Ping_east = Ping Yr 3)"
+        }
+      ],
+      "maxsat_status": "sat",
+      "total_claims_tested": 37,
+      "total_retractions_all_sources": 6,
+      "retractions_by_tier": {
+        "Chunqiu_Zuozhuan": 0,
+        "Shiji_Nianbiao": 0,
+        "Shiji_Benji_Shijia": 2,
+        "PreQin_Xinian_Bamboo": 4
+      },
+      "broken_claims_detail": {
+        "Chunqiu_Zuozhuan": [],
+        "Shiji_Nianbiao": [],
+        "Shiji_Benji_Shijia": [
+          {
+            "id": "SJ_Wei_Zhouxu_adult",
+            "description": "Wei Shijia + Liji: Zhouxu >=20y old at coming-of-age (requires Zhuang_L >= 31)"
+          },
+          {
+            "id": "SJ_Zhou_Qianmu_Xuan39",
+            "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+          }
+        ],
+        "PreQin_Xinian_Bamboo": [
+          {
+            "id": "PQ_Xinian_interregnum",
+            "description": "Tsinghua Xinian: multi-year interregnum after You (You_end - Ping_1 >= 2; Ping_east = Ping Yr 3)"
+          },
+          {
+            "id": "PQ_Bamboo_Jin_Wen_Xie",
+            "description": "Xinian + Bamboo Annals: Jin Wen Yr 1 = You_end - 1 (Xie Yr 1)"
+          },
+          {
+            "id": "PQ_Bamboo_Qin_45y",
+            "description": "Guben Bamboo Annals: Qinzhong dies Xuan Yr 4; Quanqiu siege You Yr 3 (Xiang Yr 1-2)"
+          },
+          {
+            "id": "PQ_Bamboo_Huan_Kuai",
+            "description": "Guben Bamboo Annals (Shuijing zhu): Zheng Huan defeats Kuai in Jin Wen Yr 2 (2y after You dies)"
+          }
+        ]
+      },
+      "shiji_internal_only_retractions": 2,
+      "shiji_internal_only_broken": [
+        {
+          "id": "SJ_Wei_Zhouxu_adult",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Wei Shijia + Liji: Zhouxu >=20y old at coming-of-age (requires Zhuang_L >= 31)"
+        },
+        {
+          "id": "SJ_Zhou_Qianmu_Xuan39",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+        }
+      ]
+    },
+    "Regime_B_Zhang_780_850": {
+      "label": "Zhang 2023 + Xinian (You_end=780, Gonghe_1=850)",
+      "all_sources_status": "unsat",
+      "sample_mus_core": [
+        {
+          "id": "SJ_Wei_Zhuang_23",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Wei Shijia: Lord Zhuang ruled 23y"
+        },
+        {
+          "id": "SJ_Wei_Zhouxu_adult",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Wei Shijia + Liji: Zhouxu >=20y old at coming-of-age (requires Zhuang_L >= 31)"
+        }
+      ],
+      "maxsat_status": "sat",
+      "total_claims_tested": 37,
+      "total_retractions_all_sources": 8,
+      "retractions_by_tier": {
+        "Chunqiu_Zuozhuan": 0,
+        "Shiji_Nianbiao": 0,
+        "Shiji_Benji_Shijia": 6,
+        "PreQin_Xinian_Bamboo": 2
+      },
+      "broken_claims_detail": {
+        "Chunqiu_Zuozhuan": [],
+        "Shiji_Nianbiao": [],
+        "Shiji_Benji_Shijia": [
+          {
+            "id": "SJ_Lu_reigns_core",
+            "description": "Lu Shijia: Zhen=30, Wu=10, Yi=9, Boyu=11, Hui=46"
+          },
+          {
+            "id": "SJ_Qi_reigns_core",
+            "description": "Qi Shijia: Wu=26, Wen=12, Cheng=9, Zhuang=64"
+          },
+          {
+            "id": "SJ_Wei_Zhuang_23",
+            "description": "Wei Shijia: Lord Zhuang ruled 23y"
+          },
+          {
+            "id": "SJ_Qin_Xiang_aids_You",
+            "description": "Qin Benji: Lord Xiang already ruling when aiding King You"
+          },
+          {
+            "id": "SJ_Zhou_Qianmu_Xuan39",
+            "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+          },
+          {
+            "id": "SJ_Zheng_Huan_dies_You",
+            "description": "Zheng Shijia: Lord Huan perishes alongside King You"
+          }
+        ],
+        "PreQin_Xinian_Bamboo": [
+          {
+            "id": "PQ_Bamboo_Jin_Wen_Xie",
+            "description": "Xinian + Bamboo Annals: Jin Wen Yr 1 = You_end - 1 (Xie Yr 1)"
+          },
+          {
+            "id": "PQ_Bamboo_Qin_45y",
+            "description": "Guben Bamboo Annals: Qinzhong dies Xuan Yr 4; Quanqiu siege You Yr 3 (Xiang Yr 1-2)"
+          }
+        ]
+      },
+      "shiji_internal_only_retractions": 6,
+      "shiji_internal_only_broken": [
+        {
+          "id": "SJ_Lu_reigns_core",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Lu Shijia: Zhen=30, Wu=10, Yi=9, Boyu=11, Hui=46"
+        },
+        {
+          "id": "SJ_Qi_reigns_core",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Qi Shijia: Wu=26, Wen=12, Cheng=9, Zhuang=64"
+        },
+        {
+          "id": "SJ_Wei_Zhuang_23",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Wei Shijia: Lord Zhuang ruled 23y"
+        },
+        {
+          "id": "SJ_Qin_Xiang_aids_You",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Qin Benji: Lord Xiang already ruling when aiding King You"
+        },
+        {
+          "id": "SJ_Zhou_Qianmu_Xuan39",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+        },
+        {
+          "id": "SJ_Zheng_Huan_dies_You",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Zheng Shijia: Lord Huan perishes alongside King You"
+        }
+      ]
+    },
+    "Regime_C_ModeC4b_771_FreeGH": {
+      "label": "Mode C4b Compromise (You_end=771, Ping_1=770, Gonghe_1 free)",
+      "all_sources_status": "unsat",
+      "sample_mus_core": [
+        {
+          "id": "PQ_Xinian_interregnum",
+          "tier": "PreQin_Xinian_Bamboo",
+          "description": "Tsinghua Xinian: multi-year interregnum after You (You_end - Ping_1 >= 2; Ping_east = Ping Yr 3)"
+        }
+      ],
+      "maxsat_status": "sat",
+      "total_claims_tested": 37,
+      "total_retractions_all_sources": 6,
+      "retractions_by_tier": {
+        "Chunqiu_Zuozhuan": 0,
+        "Shiji_Nianbiao": 0,
+        "Shiji_Benji_Shijia": 2,
+        "PreQin_Xinian_Bamboo": 4
+      },
+      "broken_claims_detail": {
+        "Chunqiu_Zuozhuan": [],
+        "Shiji_Nianbiao": [],
+        "Shiji_Benji_Shijia": [
+          {
+            "id": "SJ_Wei_Zhouxu_adult",
+            "description": "Wei Shijia + Liji: Zhouxu >=20y old at coming-of-age (requires Zhuang_L >= 31)"
+          },
+          {
+            "id": "SJ_Zhou_Qianmu_Xuan39",
+            "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+          }
+        ],
+        "PreQin_Xinian_Bamboo": [
+          {
+            "id": "PQ_Xinian_interregnum",
+            "description": "Tsinghua Xinian: multi-year interregnum after You (You_end - Ping_1 >= 2; Ping_east = Ping Yr 3)"
+          },
+          {
+            "id": "PQ_Bamboo_Jin_Wen_Xie",
+            "description": "Xinian + Bamboo Annals: Jin Wen Yr 1 = You_end - 1 (Xie Yr 1)"
+          },
+          {
+            "id": "PQ_Bamboo_Qin_45y",
+            "description": "Guben Bamboo Annals: Qinzhong dies Xuan Yr 4; Quanqiu siege You Yr 3 (Xiang Yr 1-2)"
+          },
+          {
+            "id": "PQ_Bamboo_Huan_Kuai",
+            "description": "Guben Bamboo Annals (Shuijing zhu): Zheng Huan defeats Kuai in Jin Wen Yr 2 (2y after You dies)"
+          }
+        ]
+      },
+      "shiji_internal_only_retractions": 2,
+      "shiji_internal_only_broken": [
+        {
+          "id": "SJ_Wei_Zhouxu_adult",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Wei Shijia + Liji: Zhouxu >=20y old at coming-of-age (requires Zhuang_L >= 31)"
+        },
+        {
+          "id": "SJ_Zhou_Qianmu_Xuan39",
+          "tier": "Shiji_Benji_Shijia",
+          "description": "Zhou Benji / Guoyu: Battle of Qianmu in Zhou Xuan Yr 39"
+        }
+      ]
+    }
+  }
+}

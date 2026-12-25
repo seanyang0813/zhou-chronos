@@ -1,0 +1,5740 @@
+{
+  "meta": {
+    "primary_holdout_count": 3,
+    "non_chuji_holdout_count": 2,
+    "zero_overlap_verified": true,
+    "vessels": [
+      {
+        "vessel_id": "POST2016_01a",
+        "vessel_name": "十九祀卲簋丙 / 免簋 (Fudan Show/10956 corrected 庚戌)",
+        "verbatim_span": "唯王十又九祀正月既生霸庚戌",
+        "catalog_ref": "《商周青铜器铭文暨图像集成三编》0516 (2019 repatriated, pub. 2020); Fudan fdgwz.org.cn/Web/Show/10956 (浮流, 2022-10-13): 原釋“寅”之字應釋爲“戌”",
+        "is_primary_reading": true
+      },
+      {
+        "vessel_id": "POST2016_01b",
+        "vessel_name": "十九祀卲簋丙 / 免簋 (Mingtu Sanbian 0516 orig 庚寅)",
+        "verbatim_span": "唯王十又九祀正月既生霸庚寅",
+        "catalog_ref": "《商周青铜器铭文暨图像集成三编》0516 (original transcription before Fudan Show/10956 collation)",
+        "is_primary_reading": false
+      },
+      {
+        "vessel_id": "POST2016_02",
+        "vessel_name": "九年陈盨",
+        "verbatim_span": "唯九年正月既望庚戌",
+        "catalog_ref": "付强 (2020-11-15), 《新见陈盨铭文考释》, 武汉大学简帛网 (bsm.org.cn tid=12633)",
+        "is_primary_reading": true
+      },
+      {
+        "vessel_id": "POST2016_03",
+        "vessel_name": "四年乘盨",
+        "verbatim_span": "唯四年二月初吉己巳",
+        "catalog_ref": "《商周青铜器铭文暨图像集成三编》0544 (2017 NMC acquisition); 田率, 《乘盨小考》, 《文物》2020(4):59-61",
+        "is_primary_reading": true
+      }
+    ]
+  },
+  "results": {
+    "xsz_2000": {
+      "label": "Xia-Shang-Zhou Project (2000)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.65
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4833
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.65
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.5
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 874,
+                  "lunation_day": 7,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.55
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 1.7,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 1.5,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.15,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.95
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.7
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 874,
+                  "lunation_day": 7,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.7,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.7
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.75
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1002,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.5667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3833
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 888,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 874,
+                  "lunation_day": 7,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.33,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.15,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.43,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.25
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 859,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1002,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 888,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 882,
+                  "lunation_day": 20,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 874,
+                  "lunation_day": 7,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 824,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 778,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.85,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.85
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3333
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1002,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.3333
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.3167
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 0.88,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 0.75,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.57,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.43
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.6833
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1002,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 869,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.3667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 973,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.5,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.1,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.6,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.2
+        }
+      }
+    },
+    "shaughnessy_1991": {
+      "label": "Shaughnessy (1991, Primary)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4833
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4833
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.55
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6333
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 1.67,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 1.42,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 1.03,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.78
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.9167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 16,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9167
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.5833
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 869,
+                  "lunation_day": 5,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.9,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 2.5,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.9,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 1.5
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.45
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 862,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.33,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.1,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.33,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.1
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.5833
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 869,
+                  "lunation_day": 5,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 862,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 824,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 778,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.7,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.7
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2167
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2167
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 0.73,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 0.62,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.43,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.32
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.6
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.25
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 987,
+                  "lunation_day": 1,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.8
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.03,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 1.77,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.23,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.97
+        }
+      }
+    },
+    "shaughnessy_dual": {
+      "label": "Shaughnessy (Dual Calendar)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8167
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7667
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 2.38,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 1.88,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 1.62,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 1.12
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 957,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1017,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 985,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 16,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 889,
+                  "lunation_day": 19,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 869,
+                  "lunation_day": 5,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.6,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.6
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.95
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 912,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 862,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.95,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.42,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.95,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.42
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 985,
+                  "lunation_day": 2,
+                  "delta_days": -1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 957,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1017,
+                  "lunation_day": 7,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 985,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 938,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 881,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 889,
+                  "lunation_day": 19,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7167
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 912,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 894,
+                  "lunation_day": 10,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 869,
+                  "lunation_day": 5,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 862,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 850,
+                  "lunation_day": 25,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 824,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 778,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.72,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.72
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 985,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.15
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3167
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 1.13,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 0.92,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 0.73,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.52
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 985,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 959,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.4333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 987,
+                  "lunation_day": 1,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.75
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 854,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.5,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.12,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.6,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.22
+        }
+      }
+    },
+    "zhang_2023": {
+      "label": "Pengcheng Zhang (2023, Early China)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7667
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.07,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 1.67,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.3,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.9
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9333
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8833
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 939,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9333
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 884,
+                  "lunation_day": 9,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.93,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.7,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.93,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.7
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8167
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4167
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 954,
+                  "lunation_day": 22,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 884,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.58,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.18,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.58,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.18
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 992,
+                  "lunation_day": 2,
+                  "delta_days": -1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 939,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9167
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 954,
+                  "lunation_day": 22,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 13,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 7,
+                  "king_zh": "Xiao",
+                  "king_en": "孝王",
+                  "bce_year": 884,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 878,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.92,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.92
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.25
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.15
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.25
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.35
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 0.9,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 0.7,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.55,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.35
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.55
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 992,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3333
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9833
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 2.62,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 2.08,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 1.63,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 1.1
+        }
+      }
+    },
+    "C1_shiji_anchored": {
+      "label": "Mode C1 (Shiji-Anchored, wang_shengli)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.65
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.5333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.65
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4667
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 1.78,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 1.42,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.32,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.95
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.65
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.8333
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.7,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.48,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.87,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.65
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.95
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.65,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 2.23,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.7,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.28
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 857,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 877,
+                  "lunation_day": 30,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.7833
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 924,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 882,
+                  "lunation_day": 20,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 872,
+                  "lunation_day": 18,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 824,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 778,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.98,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.78,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.98,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.78
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2833
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.2833
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3167
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2833
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 0.88,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 0.67,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.6,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.38
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.8167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.5667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8167
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.6667
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.15,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 1.85,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.48,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.18
+        }
+      }
+    },
+    "C2_unanchored": {
+      "label": "Mode C2 (Unanchored, wang_shengli)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.5333
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6167
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7333
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.12,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 1.65,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.38,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.92
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.95
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9167
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.95
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 823,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 823,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.95,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.72,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.95,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.72
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.4333
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.8,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.3,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.8,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.3
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 813,
+                  "lunation_day": 11,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 873,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 862,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.95
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 892,
+                  "lunation_day": 22,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 878,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.95,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.95
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.2667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.35
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.35
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 0.97,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 0.72,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.62,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.37
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.5833
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 852,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.35
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 4,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 782,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8667
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 2.5,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 1.98,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 1.63,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 1.12
+        }
+      }
+    },
+    "C3_shiji_anchored": {
+      "label": "Mode C3 (Shiji-Anchored, Astro+14C)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.5333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.6667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4667
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 1.8,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 1.43,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.33,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.97
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1005,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.65
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.8333
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.7,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.48,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.87,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.65
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.9167
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.8333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.95
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.7,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 2.28,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.75,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.33
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1005,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 953,
+                  "lunation_day": 9,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 1005,
+                  "lunation_day": 17,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 857,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 14,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 877,
+                  "lunation_day": 30,
+                  "delta_days": 1,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.7833
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 924,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 896,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 882,
+                  "lunation_day": 20,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 872,
+                  "lunation_day": 18,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 824,
+                  "lunation_day": 26,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 778,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 2.98,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.78,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 1.98,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.78
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.3
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3167
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2833
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 0.9,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 0.68,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.62,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.4
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.75
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 809,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.5667
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 909,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.75
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6667
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3667
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 968,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": 1
+                }
+              ],
+              "p_null": 0.6667
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.08,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 1.78,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.42,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.12
+        }
+      }
+    },
+    "C3_unanchored": {
+      "label": "Mode C3 (Unanchored, Astro+14C)",
+      "evaluations": {
+        "sifen__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.55
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.45
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.55
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.6667
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 1.7,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 1.52,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.03,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 0.85
+        },
+        "sifen__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 7,
+                  "delta_days": -1,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 828,
+                  "lunation_day": 14,
+                  "delta_days": -1,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.75
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.75,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.75
+        },
+        "wang_shengli__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.7167
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 0.85
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.5333
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.4167
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 897,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 2,
+          "primary3_broad_expected_null": 2.38,
+          "primary3_prosopo_sat": 2,
+          "primary3_prosopo_expected_null": 2.27,
+          "non_chuji2_broad_sat": 1,
+          "non_chuji2_broad_expected_null": 1.38,
+          "non_chuji2_prosopo_sat": 1,
+          "non_chuji2_prosopo_expected_null": 1.27
+        },
+        "wang_shengli__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 1,
+                  "king_zh": "Cheng",
+                  "king_en": "成王",
+                  "bce_year": 1024,
+                  "lunation_day": 17,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 3,
+                  "king_zh": "Zhao",
+                  "king_en": "昭王",
+                  "bce_year": 973,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01a_mid_late": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 818,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": 0
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 992,
+                  "lunation_day": 2,
+                  "delta_days": -1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 943,
+                  "lunation_day": 16,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 3,
+                  "delta_days": 0,
+                  "month_offset": 1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 857,
+                  "lunation_day": 6,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 914,
+                  "lunation_day": 24,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            },
+            "POST2016_02_li_xuan": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 867,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.95
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 4,
+                  "king_zh": "Mu",
+                  "king_en": "穆王",
+                  "bce_year": 958,
+                  "lunation_day": 28,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 919,
+                  "lunation_day": 15,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 6,
+                  "king_zh": "Yi_I",
+                  "king_en": "懿王",
+                  "bce_year": 897,
+                  "lunation_day": 23,
+                  "delta_days": 0,
+                  "month_offset": 0
+                },
+                {
+                  "king_idx": 8,
+                  "king_zh": "Yi_II",
+                  "king_en": "夷王",
+                  "bce_year": 878,
+                  "lunation_day": 12,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 9,
+                  "king_zh": "Li",
+                  "king_en": "厲王",
+                  "bce_year": 872,
+                  "lunation_day": 18,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 1.0
+            }
+          },
+          "primary3_broad_sat": 3,
+          "primary3_broad_expected_null": 3.0,
+          "primary3_prosopo_sat": 3,
+          "primary3_prosopo_expected_null": 2.95,
+          "non_chuji2_broad_sat": 2,
+          "non_chuji2_broad_expected_null": 2.0,
+          "non_chuji2_prosopo_sat": 2,
+          "non_chuji2_prosopo_expected_null": 1.95
+        },
+        "dingdian__strict_0m0d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2667
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2
+            },
+            "POST2016_01b": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2667
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.2833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.1
+            },
+            "POST2016_03": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.3333
+            }
+          },
+          "primary3_broad_sat": 0,
+          "primary3_broad_expected_null": 0.88,
+          "primary3_prosopo_sat": 0,
+          "primary3_prosopo_expected_null": 0.7,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 0.55,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 0.37
+        },
+        "dingdian__std_1m1d": {
+          "per_vessel": {
+            "POST2016_01a": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.8167
+            },
+            "POST2016_01a_mid_late": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.65
+            },
+            "POST2016_01b": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 2,
+                  "king_zh": "Kang",
+                  "king_en": "康王",
+                  "bce_year": 992,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 5,
+                  "king_zh": "Gong",
+                  "king_en": "共王",
+                  "bce_year": 904,
+                  "lunation_day": 2,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.8167
+            },
+            "POST2016_02": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.7833
+            },
+            "POST2016_02_li_xuan": {
+              "sat": false,
+              "hits": [],
+              "p_null": 0.35
+            },
+            "POST2016_03": {
+              "sat": true,
+              "hits": [
+                {
+                  "king_idx": 11,
+                  "king_zh": "Xuan",
+                  "king_en": "宣王",
+                  "bce_year": 833,
+                  "lunation_day": 4,
+                  "delta_days": 1,
+                  "month_offset": -1
+                },
+                {
+                  "king_idx": 12,
+                  "king_zh": "You",
+                  "king_en": "幽王",
+                  "bce_year": 787,
+                  "lunation_day": 1,
+                  "delta_days": 0,
+                  "month_offset": -1
+                }
+              ],
+              "p_null": 0.9
+            }
+          },
+          "primary3_broad_sat": 1,
+          "primary3_broad_expected_null": 2.5,
+          "primary3_prosopo_sat": 1,
+          "primary3_prosopo_expected_null": 2.07,
+          "non_chuji2_broad_sat": 0,
+          "non_chuji2_broad_expected_null": 1.6,
+          "non_chuji2_prosopo_sat": 0,
+          "non_chuji2_prosopo_expected_null": 1.17
+        }
+      }
+    }
+  }
+}

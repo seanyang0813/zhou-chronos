@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.pytest_cache/
+vendor/BIRD/
+data/de422.bsp
+data/*.pdf
+*.pyc

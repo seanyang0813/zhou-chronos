@@ -1,0 +1,1198 @@
+{
+  "meta": {
+    "source_book": "夏商周断代工程专家组 (2022), 《夏商周断代工程报告》, 科学出版社 (ISBN 9787030722874)",
+    "pdf_total_pages": 566,
+    "pages_parsed": [
+      99,
+      100,
+      101,
+      102,
+      406,
+      407,
+      408,
+      489,
+      494,
+      508,
+      509,
+      510
+    ]
+  },
+  "liulihe_m1193": {
+    "table_ref": "表7-11a/b (Book p. 387, PDF p. 408)",
+    "site_name": "Liulihe (琉璃河)",
+    "context": "M1193 (1st/2nd Yan Marquis coffin tree-ring wiggle-match)",
+    "samples": [
+      {
+        "lab_id": "ZK-5829B",
+        "rings_outer_to_inner": "1-6",
+        "offset_yr": 0.0,
+        "bp_age": 2864.0,
+        "bp_sigma": 33.0,
+        "xsz_intcal98_68_bce": "1032-991",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5829B 1--6 树轮木 2864±33 1032—991"
+      },
+      {
+        "lab_id": "ZK-5830B",
+        "rings_outer_to_inner": "7-16",
+        "offset_yr": 10.0,
+        "bp_age": 2857.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "1042-1001",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5830B 7—16 树轮木 2857±35 1042—1001"
+      },
+      {
+        "lab_id": "ZK-5831B",
+        "rings_outer_to_inner": "17-26",
+        "offset_yr": 20.0,
+        "bp_age": 2870.0,
+        "bp_sigma": 33.0,
+        "xsz_intcal98_68_bce": "1052-1011",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5831B 17—26 树轮木 2870±33 1052—1011"
+      },
+      {
+        "lab_id": "ZK-5832B",
+        "rings_outer_to_inner": "27-36",
+        "offset_yr": 30.0,
+        "bp_age": 2888.0,
+        "bp_sigma": 32.0,
+        "xsz_intcal98_68_bce": "1062-1021",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5832B 27—36 树轮木 2888±32 1062—1021"
+      },
+      {
+        "lab_id": "ZK-5833B",
+        "rings_outer_to_inner": "37-46",
+        "offset_yr": 40.0,
+        "bp_age": 2876.0,
+        "bp_sigma": 37.0,
+        "xsz_intcal98_68_bce": "1072-1031",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5833B 37—46 树轮木 2876±37 1072—1031"
+      },
+      {
+        "lab_id": "ZK-5834B",
+        "rings_outer_to_inner": "47-56",
+        "offset_yr": 50.0,
+        "bp_age": 2921.0,
+        "bp_sigma": 37.0,
+        "xsz_intcal98_68_bce": "1082-1041",
+        "verbatim_row": "XSZ2022 p.408 表7-11b | ZK-5834B 47—56 树轮木 2921±37 1082—1041"
+      }
+    ],
+    "zenodo_discrepancies": [
+      {
+        "lab_id": "ZK-5833B",
+        "xsz_2022_bp": 2876.0,
+        "xsz_2022_sigma": 37.0,
+        "zenodo_v2023_4_bp": 2870.0,
+        "zenodo_v2023_4_sigma": 37.0,
+        "note": "Primary XSZ 2022 Tables 7-11a & 7-11b both report 2876±37 BP; Zenodo v2023.4 has typo 2870±37 BP"
+      }
+    ]
+  },
+  "zhangjiapo_m121": {
+    "table_ref": "表7-9b (Book p. 385, PDF p. 406)",
+    "site_name": "Zhangjiapo (张家坡)",
+    "context": "M121 (Phase 4 / pre-King Yi coffin tree-rings; +55 missing rings to bark)",
+    "missing_outer_rings": 55,
+    "samples": [
+      {
+        "lab_id": "ZK-5712",
+        "rings_outer_to_inner": "56-65",
+        "offset_yr": 0.0,
+        "bp_age": 2830.0,
+        "bp_sigma": 32.0,
+        "xsz_intcal98_68_bce": "1017-990",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5712 56—65 树轮木 2830±32 1017—990"
+      },
+      {
+        "lab_id": "ZK-5713",
+        "rings_outer_to_inner": "66-75",
+        "offset_yr": 10.0,
+        "bp_age": 2853.0,
+        "bp_sigma": 31.0,
+        "xsz_intcal98_68_bce": "1027-1000",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5713 66—75 树轮木 2853±31 1027—1000"
+      },
+      {
+        "lab_id": "ZK-5714",
+        "rings_outer_to_inner": "76-85",
+        "offset_yr": 20.0,
+        "bp_age": 2858.0,
+        "bp_sigma": 33.0,
+        "xsz_intcal98_68_bce": "1037-1010",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5714 76—85 树轮木 2858±33 1037—1010"
+      },
+      {
+        "lab_id": "ZK-5715",
+        "rings_outer_to_inner": "86-95",
+        "offset_yr": 30.0,
+        "bp_age": 2906.0,
+        "bp_sigma": 30.0,
+        "xsz_intcal98_68_bce": "1047-1020",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5715 86—95 树轮木 2906±30 1047—1020"
+      },
+      {
+        "lab_id": "ZK-5716",
+        "rings_outer_to_inner": "96-105",
+        "offset_yr": 40.0,
+        "bp_age": 2855.0,
+        "bp_sigma": 31.0,
+        "xsz_intcal98_68_bce": "1057-1030",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5716 96—105 树轮木 2855±31 1057—1030"
+      },
+      {
+        "lab_id": "ZK-5717",
+        "rings_outer_to_inner": "106-115",
+        "offset_yr": 50.0,
+        "bp_age": 2888.0,
+        "bp_sigma": 31.0,
+        "xsz_intcal98_68_bce": "1067-1040",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5717 106—115 树轮木 2888±31 1067—1040"
+      },
+      {
+        "lab_id": "ZK-5718",
+        "rings_outer_to_inner": "116-125",
+        "offset_yr": 60.0,
+        "bp_age": 2924.0,
+        "bp_sigma": 31.0,
+        "xsz_intcal98_68_bce": "1077-1050",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5718 116—125 树轮木 2924±31 1077—1050"
+      },
+      {
+        "lab_id": "ZK-5719",
+        "rings_outer_to_inner": "126-135",
+        "offset_yr": 70.0,
+        "bp_age": 2866.0,
+        "bp_sigma": 36.0,
+        "xsz_intcal98_68_bce": "1087-1060",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5719 126—135 树轮木 2866±36 1087—1060"
+      },
+      {
+        "lab_id": "ZK-5720",
+        "rings_outer_to_inner": "136-145",
+        "offset_yr": 80.0,
+        "bp_age": 2896.0,
+        "bp_sigma": 34.0,
+        "xsz_intcal98_68_bce": "1097-1070",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5720 136—145 树轮木 2896±34 1097—1070"
+      },
+      {
+        "lab_id": "ZK-5721",
+        "rings_outer_to_inner": "146-155",
+        "offset_yr": 90.0,
+        "bp_age": 2900.0,
+        "bp_sigma": 31.0,
+        "xsz_intcal98_68_bce": "1107-1080",
+        "verbatim_row": "XSZ2022 p.406 表7-9b | ZK-5721 146—155 树轮木 2900±31 1107—1080"
+      }
+    ]
+  },
+  "zhangjiapo_m4": {
+    "table_ref": "表7-10b (Book p. 386, PDF p. 407)",
+    "site_name": "Zhangjiapo (张家坡)",
+    "context": "M4 (Mid-WZ coffin tree-rings; missing from Zenodo v2023.4)",
+    "samples": [
+      {
+        "lab_id": "XSZ055",
+        "rings_inner_to_outer": "81-90",
+        "offset_yr": 0.0,
+        "bp_age": 2812.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "928-900",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ055 81—90 树轮木 2812±35 928—900"
+      },
+      {
+        "lab_id": "XSZ054",
+        "rings_inner_to_outer": "71-80",
+        "offset_yr": 10.0,
+        "bp_age": 2762.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "938-910",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ054 71—80 树轮木 2762±35 938—910"
+      },
+      {
+        "lab_id": "XSZ052",
+        "rings_inner_to_outer": "51-60",
+        "offset_yr": 30.0,
+        "bp_age": 2826.0,
+        "bp_sigma": 30.0,
+        "xsz_intcal98_68_bce": "958-930",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ052 51—60 树轮木 2826±30 958—930"
+      },
+      {
+        "lab_id": "XSZ050",
+        "rings_inner_to_outer": "31-40",
+        "offset_yr": 50.0,
+        "bp_age": 2822.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "978-950",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ050 31—40 树轮木 2822±35 978—950"
+      },
+      {
+        "lab_id": "XSZ049",
+        "rings_inner_to_outer": "21-30",
+        "offset_yr": 60.0,
+        "bp_age": 2807.0,
+        "bp_sigma": 30.0,
+        "xsz_intcal98_68_bce": "988-960",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ049 21—30 树轮木 2807±30 988—960"
+      },
+      {
+        "lab_id": "XSZ048",
+        "rings_inner_to_outer": "11-20",
+        "offset_yr": 70.0,
+        "bp_age": 2818.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "998-970",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ048 11—20 树轮木 2818±35 998—970"
+      },
+      {
+        "lab_id": "XSZ047",
+        "rings_inner_to_outer": "2-10",
+        "offset_yr": 80.0,
+        "bp_age": 2839.0,
+        "bp_sigma": 35.0,
+        "xsz_intcal98_68_bce": "1008-980",
+        "verbatim_row": "XSZ2022 p.407 表7-10b | XSZ047 2—10 树轮木 2839±35 1008—980"
+      }
+    ]
+  },
+  "fengxi_h18": {
+    "table_ref": "表7-34 (Book p. 468, PDF p. 489)",
+    "site_name": "Fengxi / Mawangcun (沣西/马王村)",
+    "xsz_intcal98_wu_conquest_68_bce": "1060-1000",
+    "zenodo_verified_count": 15,
+    "samples": [
+      {
+        "lab_id": "SA97022",
+        "phase": 1,
+        "context_code": "97SCMT2H7",
+        "material": "Animal bone (兽骨)",
+        "old_wood_risk": 0,
+        "bp_age": 2935.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 1 | 97SCMT2H7 | SA97022 | 2935±35 BP"
+      },
+      {
+        "lab_id": "SA97029",
+        "phase": 1,
+        "context_code": "97SCMT1H18(3)",
+        "material": "Charred millet (炭化粟)",
+        "old_wood_risk": 0,
+        "bp_age": 2850.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 1 | 97SCMT1H18(3) | SA97029 | 2850±50 BP"
+      },
+      {
+        "lab_id": "SA97030",
+        "phase": 1,
+        "context_code": "97SCMT1H18(2)",
+        "material": "Charred millet (炭化粟)",
+        "old_wood_risk": 0,
+        "bp_age": 2900.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 1 | 97SCMT1H18(2) | SA97030 | 2900±50 BP"
+      },
+      {
+        "lab_id": "SA97002",
+        "phase": 1,
+        "context_code": "97SCMT1H18(2)",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2905.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 1 | 97SCMT1H18(2) | SA97002 | 2905±50 BP"
+      },
+      {
+        "lab_id": "SA97003",
+        "phase": 1,
+        "context_code": "97SCMT1H18(1)",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2895.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 1 | 97SCMT1H18(1) | SA97003 | 2895±50 BP"
+      },
+      {
+        "lab_id": "SA97004",
+        "phase": 2,
+        "context_code": "97SCMT1(4)下",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2855.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 2 | 97SCMT1(4)下 | SA97004 | 2855±55 BP"
+      },
+      {
+        "lab_id": "SA97009",
+        "phase": 2,
+        "context_code": "97SCMT1(4)下",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2840.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 2 | 97SCMT1(4)下 | SA97009 | 2840±55 BP"
+      },
+      {
+        "lab_id": "SA97010",
+        "phase": 3,
+        "context_code": "97SCMT1H16",
+        "material": "Bone collagen (骨头)",
+        "old_wood_risk": 0,
+        "bp_age": 2810.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 3 | 97SCMT1H16 | SA97010 | 2810±45 BP"
+      },
+      {
+        "lab_id": "SA97011",
+        "phase": 3,
+        "context_code": "97SCMT1H11",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2845.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 3 | 97SCMT1H11 | SA97011 | 2845±45 BP"
+      },
+      {
+        "lab_id": "SA97012",
+        "phase": 4,
+        "context_code": "97SCMT1H8",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2890.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 4 | 97SCMT1H8 | SA97012 | 2890±40 BP"
+      },
+      {
+        "lab_id": "SA97013",
+        "phase": 4,
+        "context_code": "97SCMT1H8",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2860.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 4 | 97SCMT1H8 | SA97013 | 2860±35 BP"
+      },
+      {
+        "lab_id": "SA97014",
+        "phase": 4,
+        "context_code": "97SCMT1H3",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2685.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 4 | 97SCMT1H3 | SA97014 | 2685±45 BP"
+      },
+      {
+        "lab_id": "SA97015",
+        "phase": 4,
+        "context_code": "97SCMT1H3底",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2695.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 4 | 97SCMT1H3底 | SA97015 | 2695±50 BP"
+      },
+      {
+        "lab_id": "SA97023",
+        "phase": 4,
+        "context_code": "97SCMT1(3)",
+        "material": "Charcoal (木炭)",
+        "old_wood_risk": 1,
+        "bp_age": 2730.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 4 | 97SCMT1(3) | SA97023 | 2730±45 BP"
+      },
+      {
+        "lab_id": "SA97025",
+        "phase": 6,
+        "context_code": "97SCMT2M8",
+        "material": "Human bone (人骨)",
+        "old_wood_risk": 0,
+        "bp_age": 2620.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.489 表7-34 | Phase 6 | 97SCMT2M8 | SA97025 | 2620±55 BP"
+      }
+    ]
+  },
+  "jin_marquises_7_37": {
+    "table_ref": "表7-37 (Book p. 473, PDF p. 494)",
+    "total_table_rows": 18,
+    "all_rows": [
+      {
+        "lab_id": "SA00062",
+        "bp_age": 2830.0,
+        "bp_sigma": 35.0
+      },
+      {
+        "lab_id": "SA00063",
+        "bp_age": 2790.0,
+        "bp_sigma": 35.0
+      },
+      {
+        "lab_id": "SA00061",
+        "bp_age": 2805.0,
+        "bp_sigma": 45.0
+      },
+      {
+        "lab_id": "SA98089",
+        "bp_age": 2785.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98090",
+        "bp_age": 2725.0,
+        "bp_sigma": 55.0
+      },
+      {
+        "lab_id": "SA98091",
+        "bp_age": 2735.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98155",
+        "bp_age": 2640.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98092",
+        "bp_age": 2685.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98094-1",
+        "bp_age": 2560.0,
+        "bp_sigma": 55.0
+      },
+      {
+        "lab_id": "SA98094-2",
+        "bp_age": 2610.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98094A",
+        "bp_age": 2575.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98157",
+        "bp_age": 2540.0,
+        "bp_sigma": 55.0
+      },
+      {
+        "lab_id": "SA99043",
+        "bp_age": 2670.0,
+        "bp_sigma": 40.0
+      },
+      {
+        "lab_id": "SA98095",
+        "bp_age": 2555.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98096-1",
+        "bp_age": 2515.0,
+        "bp_sigma": 55.0
+      },
+      {
+        "lab_id": "SA98096-2",
+        "bp_age": 2595.0,
+        "bp_sigma": 50.0
+      },
+      {
+        "lab_id": "SA98096A",
+        "bp_age": 2530.0,
+        "bp_sigma": 55.0
+      },
+      {
+        "lab_id": "SA98096AA",
+        "bp_age": 2555.0,
+        "bp_sigma": 55.0
+      }
+    ],
+    "new_short_lived_bones": [
+      {
+        "lab_id": "SA00062",
+        "site_name": "Beizhaocun / Jin Marquises (北赵晋侯墓地)",
+        "context_code": "M114 燮父侯墓主人骨",
+        "anchor_group": "jin_marquis_xiefu",
+        "material": "Bone collagen (Human)",
+        "old_wood_risk": 0,
+        "bp_age": 2830.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.494 表7-37 | M114 燮父侯墓主人骨 | SA00062 | 2830±35 BP"
+      },
+      {
+        "lab_id": "SA00063",
+        "site_name": "Beizhaocun / Jin Marquises (北赵晋侯墓地)",
+        "context_code": "M114 燮父侯墓殉葬狗骨",
+        "anchor_group": "jin_marquis_xiefu",
+        "material": "Bone collagen (Dog)",
+        "old_wood_risk": 0,
+        "bp_age": 2790.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.494 表7-37 | M114 燮父侯墓殉葬狗骨 | SA00063 | 2790±35 BP"
+      },
+      {
+        "lab_id": "SA00061",
+        "site_name": "Beizhaocun / Jin Marquises (北赵晋侯墓地)",
+        "context_code": "M113 燮父侯夫人墓主人骨",
+        "anchor_group": "jin_marquis_xiefu",
+        "material": "Bone collagen (Human)",
+        "old_wood_risk": 0,
+        "bp_age": 2805.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.494 表7-37 | M113 燮父侯夫人墓主人骨 | SA00061 | 2805±45 BP"
+      },
+      {
+        "lab_id": "SA98096AA",
+        "site_name": "Beizhaocun / Jin Marquises (北赵晋侯墓地)",
+        "context_code": "M93 殇叔/文侯墓道祭牲马骨",
+        "anchor_group": "jin_uncle_shang",
+        "material": "Bone collagen (Horse)",
+        "old_wood_risk": 0,
+        "bp_age": 2555.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.494 表7-37 | M93 殇叔/文侯墓道祭牲马骨 | SA98096AA | 2555±55 BP"
+      }
+    ]
+  },
+  "yinxu_oracle_0811_sel": {
+    "table_ref": "表7-42 (Book pp. 487–489, PDF pp. 508–510)",
+    "xsz_intcal98_shang_end_68_bce": "1115-1020",
+    "total_samples": 41,
+    "samples": [
+      {
+        "lab_id": "SA99101",
+        "phase_idx": 0,
+        "phase_label": "Pre-Wu Ding (早于武丁)",
+        "anchor_group": "yinxu_oracle_0811_p0",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Pre-Wu Ding (早于武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3105.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Pre-Wu Ding (早于武丁) | SA99101 | 3105±35 BP"
+      },
+      {
+        "lab_id": "SA98158-2",
+        "phase_idx": 0,
+        "phase_label": "Pre-Wu Ding (早于武丁)",
+        "anchor_group": "yinxu_oracle_0811_p0",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Pre-Wu Ding (早于武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3015.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Pre-Wu Ding (早于武丁) | SA98158-2 | 3015±35 BP"
+      },
+      {
+        "lab_id": "SA98160",
+        "phase_idx": 0,
+        "phase_label": "Pre-Wu Ding (早于武丁)",
+        "anchor_group": "yinxu_oracle_0811_p0",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Pre-Wu Ding (早于武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2975.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Pre-Wu Ding (早于武丁) | SA98160 | 2975±40 BP"
+      },
+      {
+        "lab_id": "SA98162",
+        "phase_idx": 0,
+        "phase_label": "Pre-Wu Ding (早于武丁)",
+        "anchor_group": "yinxu_oracle_0811_p0",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Pre-Wu Ding (早于武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2985.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Pre-Wu Ding (早于武丁) | SA98162 | 2985±55 BP"
+      },
+      {
+        "lab_id": "SA98168",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2995.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA98168 | 2995±30 BP"
+      },
+      {
+        "lab_id": "SA98170C",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2995.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA98170C | 2995±30 BP"
+      },
+      {
+        "lab_id": "SA00033",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3000.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA00033 | 3000±30 BP"
+      },
+      {
+        "lab_id": "SA98187",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3040.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA98187 | 3040±35 BP"
+      },
+      {
+        "lab_id": "SA98172C",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3010.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA98172C | 3010±30 BP"
+      },
+      {
+        "lab_id": "SA98173",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3070.0,
+        "bp_sigma": 55.0,
+        "verbatim_row": "XSZ2022 p.508 表7-42 | Period I (武丁) | SA98173 | 3070±55 BP"
+      },
+      {
+        "lab_id": "SA98174",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2995.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98174 | 2995±30 BP"
+      },
+      {
+        "lab_id": "SA00035",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2930.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA00035 | 2930±30 BP"
+      },
+      {
+        "lab_id": "SA98175",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3050.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98175 | 3050±30 BP"
+      },
+      {
+        "lab_id": "SA98183",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3035.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98183 | 3035±40 BP"
+      },
+      {
+        "lab_id": "SA99092",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2980.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA99092 | 2980±30 BP"
+      },
+      {
+        "lab_id": "SA99093",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3015.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA99093 | 3015±30 BP"
+      },
+      {
+        "lab_id": "SA98186",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 3015.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98186 | 3015±35 BP"
+      },
+      {
+        "lab_id": "SA99089",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2955.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA99089 | 2955±45 BP"
+      },
+      {
+        "lab_id": "SA98177",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2985.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98177 | 2985±35 BP"
+      },
+      {
+        "lab_id": "SA98178",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2990.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98178 | 2990±40 BP"
+      },
+      {
+        "lab_id": "SA00036",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2950.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA00036 | 2950±30 BP"
+      },
+      {
+        "lab_id": "SA98181",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2990.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA98181 | 2990±40 BP"
+      },
+      {
+        "lab_id": "SA99040-2",
+        "phase_idx": 1,
+        "phase_label": "Period I (武丁)",
+        "anchor_group": "yinxu_oracle_0811_p1",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period I (武丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2945.0,
+        "bp_sigma": 50.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period I (武丁) | SA99040-2 | 2945±50 BP"
+      },
+      {
+        "lab_id": "SA00037",
+        "phase_idx": 2,
+        "phase_label": "Period II (祖庚祖甲)",
+        "anchor_group": "yinxu_oracle_0811_p2",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period II (祖庚祖甲)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2970.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period II (祖庚祖甲) | SA00037 | 2970±30 BP"
+      },
+      {
+        "lab_id": "SA99095",
+        "phase_idx": 2,
+        "phase_label": "Period II (祖庚祖甲)",
+        "anchor_group": "yinxu_oracle_0811_p2",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period II (祖庚祖甲)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2940.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period II (祖庚祖甲) | SA99095 | 2940±35 BP"
+      },
+      {
+        "lab_id": "SA99096C",
+        "phase_idx": 2,
+        "phase_label": "Period II (祖庚祖甲)",
+        "anchor_group": "yinxu_oracle_0811_p2",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period II (祖庚祖甲)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2960.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period II (祖庚祖甲) | SA99096C | 2960±40 BP"
+      },
+      {
+        "lab_id": "SA98195C",
+        "phase_idx": 2,
+        "phase_label": "Period II (祖庚祖甲)",
+        "anchor_group": "yinxu_oracle_0811_p2",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period II (祖庚祖甲)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2950.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period II (祖庚祖甲) | SA98195C | 2950±30 BP"
+      },
+      {
+        "lab_id": "SA98200C",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2970.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98200C | 2970±30 BP"
+      },
+      {
+        "lab_id": "SA98202",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2960.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98202 | 2960±30 BP"
+      },
+      {
+        "lab_id": "SA98205",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2975.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98205 | 2975±40 BP"
+      },
+      {
+        "lab_id": "SA98206",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2955.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98206 | 2955±30 BP"
+      },
+      {
+        "lab_id": "SA98207",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2960.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98207 | 2960±30 BP"
+      },
+      {
+        "lab_id": "SA98208",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2950.0,
+        "bp_sigma": 30.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98208 | 2950±30 BP"
+      },
+      {
+        "lab_id": "SA98210",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2995.0,
+        "bp_sigma": 45.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98210 | 2995±45 BP"
+      },
+      {
+        "lab_id": "SA98217",
+        "phase_idx": 3,
+        "phase_label": "Period III (廪辛康丁)",
+        "anchor_group": "yinxu_oracle_0811_p3",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period III (廪辛康丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2990.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.509 表7-42 | Period III (廪辛康丁) | SA98217 | 2990±35 BP"
+      },
+      {
+        "lab_id": "SA98226",
+        "phase_idx": 4,
+        "phase_label": "Period IV (武乙文丁)",
+        "anchor_group": "yinxu_oracle_0811_p4",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period IV (武乙文丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2945.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period IV (武乙文丁) | SA98226 | 2945±35 BP"
+      },
+      {
+        "lab_id": "SA98227-2",
+        "phase_idx": 4,
+        "phase_label": "Period IV (武乙文丁)",
+        "anchor_group": "yinxu_oracle_0811_p4",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period IV (武乙文丁)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2960.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period IV (武乙文丁) | SA98227-2 | 2960±35 BP"
+      },
+      {
+        "lab_id": "SA98167C",
+        "phase_idx": 5,
+        "phase_label": "Period V (帝乙帝辛)",
+        "anchor_group": "yinxu_oracle_0811_p5",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period V (帝乙帝辛)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2845.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period V (帝乙帝辛) | SA98167C | 2845±35 BP"
+      },
+      {
+        "lab_id": "SA98251",
+        "phase_idx": 5,
+        "phase_label": "Period V (帝乙帝辛)",
+        "anchor_group": "yinxu_oracle_0811_p5",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period V (帝乙帝辛)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2920.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period V (帝乙帝辛) | SA98251 | 2920±35 BP"
+      },
+      {
+        "lab_id": "SA98253",
+        "phase_idx": 5,
+        "phase_label": "Period V (帝乙帝辛)",
+        "anchor_group": "yinxu_oracle_0811_p5",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period V (帝乙帝辛)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2885.0,
+        "bp_sigma": 40.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period V (帝乙帝辛) | SA98253 | 2885±40 BP"
+      },
+      {
+        "lab_id": "SA99097p1",
+        "phase_idx": 5,
+        "phase_label": "Period V (帝乙帝辛)",
+        "anchor_group": "yinxu_oracle_0811_p5",
+        "site_name": "Yinxu Oracle Bones (殷墟甲骨0811选)",
+        "context_code": "Period V (帝乙帝辛)",
+        "material": "Bone collagen (Oracle bone)",
+        "old_wood_risk": 0,
+        "bp_age": 2925.0,
+        "bp_sigma": 35.0,
+        "verbatim_row": "XSZ2022 p.510 表7-42 | Period V (帝乙帝辛) | SA99097p1 | 2925±35 BP"
+      }
+    ]
+  },
+  "table_2_9_self_audit": {
+    "table_ref": "表2-9 (Book pp. 79–82, PDF pp. 99–102)",
+    "verbatim_self_audit_p102": "这一金文历谱还有若干遗留问题，特别是庚嬴鼎、师猷签、克然、伊箧、寰鼎和寰盘、四十二年速鼎等历日不合，不得不改动干支。王臣箧、望箧、番匆生壶、膳夫山鼎、虢季子白盘等历日在朔前一、二日，也不够理想。这一类不足之处，说明历谱还有待改进。",
+    "emended_vessels": [
+      {
+        "table_no": 4,
+        "vessel_name": "庚嬴鼎",
+        "xsz_reign": "康二十三 (998 BCE)",
+        "original_text": "廿又二年",
+        "xsz_emendation": "改为廿又三年",
+        "pdf_page": 100
+      },
+      {
+        "table_no": 33,
+        "vessel_name": "师𩛬簋",
+        "xsz_reign": "夷元 (885 BCE)",
+        "original_text": "初吉丁亥",
+        "xsz_emendation": "改为丁丑",
+        "pdf_page": 101
+      },
+      {
+        "table_no": 57,
+        "vessel_name": "晋侯苏钟",
+        "xsz_reign": "厉三十三 (845 BCE)",
+        "original_text": "二月既望癸卯",
+        "xsz_emendation": "改为辛卯",
+        "pdf_page": 102
+      },
+      {
+        "table_no": 66,
+        "vessel_name": "克盨",
+        "xsz_reign": "宣十八 (810 BCE)",
+        "original_text": "十二月初吉庚寅",
+        "xsz_emendation": "改为甲寅",
+        "pdf_page": 102
+      },
+      {
+        "table_no": 69,
+        "vessel_name": "伊簋",
+        "xsz_reign": "宣二十七 (801 BCE)",
+        "original_text": "正月既望丁亥",
+        "xsz_emendation": "改为丁丑",
+        "pdf_page": 102
+      },
+      {
+        "table_no": 70,
+        "vessel_name": "寰盘、鼎",
+        "xsz_reign": "宣二十八 (800 BCE)",
+        "original_text": "五月既望庚寅",
+        "xsz_emendation": "改为庚午",
+        "pdf_page": 102
+      },
+      {
+        "table_no": 71,
+        "vessel_name": "四十二年逨鼎",
+        "xsz_reign": "宣四十二 (786 BCE)",
+        "original_text": "五月既生霸乙卯",
+        "xsz_emendation": "改为乙丑",
+        "pdf_page": 102
+      }
+    ],
+    "pre_shuo_vessels": [
+      {
+        "table_no": 34,
+        "vessel_name": "王臣簋",
+        "xsz_reign": "夷二 (884 BCE)",
+        "issue": "庚寅朔前一日",
+        "pdf_page": 101
+      },
+      {
+        "table_no": 50,
+        "vessel_name": "望簋",
+        "xsz_reign": "厉十三 (865 BCE)",
+        "issue": "戊戌朔前二日",
+        "pdf_page": 101
+      },
+      {
+        "table_no": 54,
+        "vessel_name": "番菊生壶",
+        "xsz_reign": "厉二十六 (852 BCE)",
+        "issue": "己卯朔前二日",
+        "pdf_page": 101
+      },
+      {
+        "table_no": 59,
+        "vessel_name": "膳夫山鼎",
+        "xsz_reign": "厉三十七 (841 BCE)",
+        "issue": "庚戌朔前二日",
+        "pdf_page": 102
+      },
+      {
+        "table_no": 63,
+        "vessel_name": "虢季子白盘",
+        "xsz_reign": "宣十二 (816 BCE)",
+        "issue": "丁亥朔前一日",
+        "pdf_page": 102
+      }
+    ]
+  }
+}

@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>zhou-chronos · Expert Falsification Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --secondary: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #e11d48;
+      --chart-6: #475569;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --secondary: #1e293b;
+      --border: #334155;
+      --card-border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #fb7185;
+      --chart-6: #94a3b8;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .svg-label { font-size: 12px; fill: var(--foreground); }
+    .svg-muted { font-size: 12px; fill: var(--muted-foreground); }
+    .node-hit { cursor: pointer; }
+    .node-hit:active { opacity: 0.75; }
+    .badge-pass {
+      border: 1px solid var(--success);
+      color: var(--success);
+      background: var(--background);
+    }
+    .badge-warn {
+      border: 1px solid var(--warning);
+      color: var(--warning);
+      background: var(--background);
+    }
+    .badge-fail {
+      border: 1px solid var(--error);
+      color: var(--error);
+      background: var(--background);
+    }
+    .badge-diff {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-4 min-w-0">
+    <!-- Visible error fallback banner if any WebView JS error occurs -->
+    <div id="err-banner" class="hidden p-3 rounded-xl border border-[var(--error)] bg-[var(--card)] text-xs text-[var(--error)] font-mono break-words" role="alert"></div>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+            zhou-chronos · Western Zhou Chronology Explorer
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            NASA JPL DE422 · Stateful Calendar Automaton · 5-Anchor IntCal20 <sup>14</sup>C · 87 Core + 14 Yuexiang-Free + 3 Post-2016
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <a href="./index.html" class="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">← Back to Brief</a>
+          <a href="https://github.com/seanyang0813/zhou-chronos" target="_blank" rel="noopener" class="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85">GitHub</a>
+          <button id="btn-theme-toggle" type="button" class="min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono">Dark</button>
+        </div>
+      </div>
+
+      <!-- Horizontally scrollable touch-friendly tab strip -->
+      <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-0.5 -mx-1 px-1" role="tablist">
+        <button class="tab-btn min-h-[40px] touch-manipulation px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" data-tab="timeline" aria-selected="true" role="tab">
+          1. Timeline &amp; <sup>14</sup>C
+        </button>
+        <button class="tab-btn min-h-[40px] touch-manipulation px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" data-tab="graph" aria-selected="false" role="tab">
+          2. Conflicts (87)
+        </button>
+        <button class="tab-btn min-h-[40px] touch-manipulation px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" data-tab="pareto" aria-selected="false" role="tab">
+          3. Signal &amp; Pareto
+        </button>
+        <button class="tab-btn min-h-[40px] touch-manipulation px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" data-tab="moon" aria-selected="false" role="tab">
+          4. Moon &amp; 2016+
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: Reign Timeline & IntCal20 14C Overlay -->
+    <section id="tab-timeline" class="space-y-4">
+      <!-- Mobile Quick-Compare (sm:hidden) -->
+      <div class="sm:hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm font-semibold">Quick Reign Compare (6 Models)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Pick any king to compare exact BCE spans.</p>
+          </div>
+          <select id="mobile-king-sel" aria-label="Select king" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium"></select>
+        </div>
+        <div id="mobile-king-cards" class="grid grid-cols-2 gap-2 text-xs"></div>
+        <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">5-Anchor Zero-Old-Wood IntCal20 <sup>14</sup>C (68.3% HPD)</div>
+          <div id="mobile-c14-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Full Interactive Timeline + 14C Curves -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-semibold">6 Chronologies on 1065–760 BCE + IntCal20 <sup>14</sup>C Posteriors</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Tap any reign block to inspect dates. <span class="sm:hidden">Swipe timeline horizontally.</span></p>
+          </div>
+          <div id="anchor-toggles" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+        <div id="timeline-svg-wrap" class="w-full overflow-x-auto pb-1"></div>
+        <div id="timeline-inspector" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[var(--muted-foreground)]">Tap any king reign block above to inspect exact BCE span and anchor alignments.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Constraint-Error & Prosopography Conflict Graph (87 Bronzes) -->
+    <section id="tab-graph" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <!-- Mobile Compact Filter Toggle Bar -->
+        <div class="sm:hidden flex items-center justify-between gap-2">
+          <div id="mobile-filter-summary" class="text-xs text-[var(--muted-foreground)] truncate"></div>
+          <button id="btn-toggle-filters" type="button" class="min-h-[40px] touch-manipulation shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Filters &amp; Compare
+          </button>
+        </div>
+
+        <!-- 5 Controls (collapsible on mobile, always visible on sm+) -->
+        <div id="filter-panel" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Primary Model (A)</span>
+            <select id="sel-model-a" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Compare Model (B · Diff)</span>
+            <select id="sel-model-b" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Yuexiang Model</span>
+            <select id="sel-yx" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="0">wang_shengli (Non-lunar 初吉)</option>
+              <option value="1">sifen (Wang Guowei 4-Quarter)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Calendar Tolerance</span>
+            <select id="sel-tol" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="0">Strict (0m, 0d · Global 建子)</option>
+              <option value="1">Loose (±1m, ±1d)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Vessel Filter</span>
+            <select id="sel-filter" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">All 87 Core Bronzes</option>
+              <option value="non_chuji">Non-初吉 Only (48)</option>
+              <option value="conflicts">Model A Conflicts Only</option>
+              <option value="diff">A vs. B Disagreements Only</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div id="graph-kpi-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+        <!-- Prosopography Network (Desktop SVG + Mobile Cluster Cards) -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold">Prosopography Constraint Network (51 Shared-Official Edges)</span>
+            <div class="flex flex-wrap items-center gap-2.5 text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--success)"></span>PASS</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span>±1m/d</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--error)"></span>UNSAT</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block border-2" style="border-color:var(--primary)"></span>A≠B</span>
+            </div>
+          </div>
+          <!-- Desktop SVG Network -->
+          <div id="network-svg-wrap" class="hidden sm:block w-full overflow-x-auto rounded-lg border border-[var(--card-border)] bg-[var(--background)]"></div>
+          <!-- Mobile Stacked Cluster Cards -->
+          <div id="mobile-clusters-wrap" class="sm:hidden space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Inspector Sheet (shown on < lg when a vessel is tapped) -->
+      <div id="mobile-inspector-sheet" class="hidden lg:hidden bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <h3 class="text-sm font-semibold">Vessel Inspector (6 Models)</h3>
+          <button id="btn-close-mobile-inspector" type="button" class="min-h-[40px] touch-manipulation px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            ← Close
+          </button>
+        </div>
+        <div id="mobile-inspector-body" class="text-xs space-y-2.5"></div>
+      </div>
+
+      <!-- Desktop Inspector + Synced Paginated List/Table (NO nested scroll trap) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="hidden lg:block lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0 self-start">
+          <h3 class="text-sm font-semibold">Vessel Inspector (6-Chronology Breakdown)</h3>
+          <div id="vessel-inspector" class="text-xs space-y-2.5">
+            <p class="text-[var(--muted-foreground)]">Click any node in the prosopography graph or any row in the error table to inspect exact verbatim inscription spans and day-deltas across all 6 chronologies.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Constraint-Error List <span id="table-count" class="font-mono text-xs text-[var(--muted-foreground)]"></span></h3>
+            <input id="vessel-search" type="text" placeholder="Search vessel, span, official..." class="min-h-[40px] touch-manipulation px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-full sm:w-56" />
+          </div>
+
+          <!-- Mobile Stacked Vessel Cards -->
+          <div id="mobile-vessel-list" class="sm:hidden space-y-2"></div>
+
+          <!-- Desktop Error Table (no nested max-h scroll trap; paginated cleanly) -->
+          <div class="hidden sm:block w-full overflow-x-auto border border-[var(--card-border)] rounded-lg">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                <tr>
+                  <th class="px-2.5 py-2 font-medium">Vessel</th>
+                  <th class="px-2 py-2 font-medium">Date</th>
+                  <th class="px-2 py-2 font-medium">Model A</th>
+                  <th class="px-2 py-2 font-medium" id="th-model-b">Model B</th>
+                </tr>
+              </thead>
+              <tbody id="error-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button id="btn-show-more" type="button" class="hidden min-h-[40px] touch-manipulation px-4 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Signal vs. Null & Physical-vs-History Pareto Frontier -->
+    <section id="tab-pareto" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2 min-w-0">
+          <h2 class="text-sm sm:text-base font-semibold">Stateful Automaton (N = 62) vs. 20× Random Null</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Solid dot = real score; bar = 20-trial random-ganzhi null (Mean ± 1 SD). Only Zhang, C4b, and C4d clear p &lt; 0.05.</p>
+          <div id="null-svg-wrap" class="w-full"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2 min-w-0">
+          <h2 class="text-sm sm:text-base font-semibold">Core Dilemma: Physical Likelihood vs. Shiji Cost</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Top-left is ideal (high physical score, low historical rewrite cost). Tap any dot to highlight its ledger entry.</p>
+          <div id="pareto-svg-wrap" class="w-full"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <h3 class="text-sm font-semibold">Separated Physical Likelihood vs. Structural &amp; Historiographical Cost Ledger</h3>
+        <!-- Mobile Stacked Cards -->
+        <div id="ledger-mobile-cards" class="sm:hidden space-y-2.5 text-xs"></div>
+        <!-- Desktop 8-Column Table -->
+        <div class="hidden sm:block w-full overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+              <tr>
+                <th class="px-2.5 py-2">Chronology</th>
+                <th class="px-2 py-2 text-right">Automaton (/62)</th>
+                <th class="px-2 py-2 text-right">DE422 BF</th>
+                <th class="px-2 py-2 text-right">5-Anchor <sup>14</sup>C</th>
+                <th class="px-2 py-2 text-right">Physical (nats)</th>
+                <th class="px-2 py-2 text-center">2x/3x Leaps</th>
+                <th class="px-2 py-2 text-center">Emends</th>
+                <th class="px-2.5 py-2">Calendar DOF &amp; Shiji Rewrite Cost</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 30-Day Yuexiang Moon Ruler, Chuji Test & Post-2016 Paleography Sandbox -->
+    <section id="tab-moon" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-semibold">Interactive 30-Day Lunar-Phase (Yuexiang) Ruler</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Scrub the slider or tap a lunar day (1 = 朔, 3 = 朏, 15 = 望, 30 = 晦) to compare all 5 definitions.</p>
+          </div>
+          <div id="moon-day-badge" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono text-xs font-semibold">
+            Day 15 · 望 (Full Moon)
+          </div>
+        </div>
+
+        <!-- Touch-friendly Day Slider -->
+        <div class="flex items-center gap-3 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+          <span class="font-mono text-[var(--muted-foreground)] shrink-0">Day 1</span>
+          <input id="moon-slider" type="range" min="1" max="30" value="15" aria-label="Lunar day" class="w-full min-h-[36px] touch-manipulation accent-[var(--primary)]" />
+          <span class="font-mono text-[var(--muted-foreground)] shrink-0">Day 30</span>
+        </div>
+
+        <div id="moon-svg-wrap" class="w-full overflow-x-auto pb-1"></div>
+        <div id="moon-day-detail" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2.5 min-w-0">
+          <h3 class="text-sm font-semibold">Falsification of Zhang's 初吉 Exclusion Rule (N = 39)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Excess hits over random null on locked Ch.1+2 calendars. On Zhang (2023), <code>chuji_excluded</code> (+2.9) does not beat <code>chuji_included</code> (+3.5).</p>
+          <div id="chuji-svg-wrap" class="w-full"></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+            <strong>Epigraphic Smoking Gun (《铭图三编》0503 鄧子德簋):</strong>
+            <code>隹（唯）十月既生霸初吉甲午</code> — <code>既生霸</code> and <code>初吉</code> co-occur on the exact same day.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 min-w-0">
+          <div class="space-y-2">
+            <div>
+              <h3 class="text-sm font-semibold">Post-2016 Zero-Leakage Hold-Out (N = 3)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Toggle 0516 免簋 paleography reading to watch a single glyph flip chronology rankings.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button id="btn-gx" type="button" class="min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono">Fudan: 庚戌</button>
+              <button id="btn-gy" type="button" class="min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono">Orig: 庚寅</button>
+              <select id="p16-yx" aria-label="Post-2016 Yuexiang" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="wang_shengli">wang_shengli</option>
+                <option value="sifen">sifen</option>
+              </select>
+              <select id="p16-tol" aria-label="Post-2016 Tolerance" class="min-h-[40px] touch-manipulation px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="strict">0m/0d</option>
+                <option value="loose">±1m/±1d</option>
+              </select>
+            </div>
+          </div>
+          <!-- Mobile Cards -->
+          <div id="p16-mobile-cards" class="sm:hidden space-y-2 text-xs"></div>
+          <!-- Desktop Table -->
+          <div class="hidden sm:block w-full overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                <tr>
+                  <th class="px-2 py-1.5">Chronology</th>
+                  <th class="px-2 py-1.5">免簋 (Y19)</th>
+                  <th class="px-2 py-1.5">陈盨 (Li/Xuan)</th>
+                  <th class="px-2 py-1.5">乘盨 (初吉)</th>
+                  <th class="px-2 py-1.5 text-right">Broad</th>
+                </tr>
+              </thead>
+              <tbody id="p16-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showError(msg) {
+      var el = document.getElementById('err-banner');
+      if (el) {
+        el.textContent = 'Render error: ' + msg;
+        el.classList.remove('hidden');
+      }
+    }
+    window.onerror = function(msg, src, line) {
+      showError(msg + (line ? ' (line ' + line + ')' : ''));
+      return false;
+    };
+
+    const DATA = {
+"kings":[["Wu","武王"],["Cheng","成王"],["Kang","康王"],["Zhao","昭王"],["Mu","穆王"],["Gong","共王"],["Yi_I","懿王"],["Xiao","孝王"],["Yi_II","夷王"],["Li","厲王"],["Gonghe","共和"],["Xuan","宣王"],["You","幽王"]],
+"chrons":[
+{"id":"zhang_2023","name":"Zhang (2023)","short":"Zhang 2023","hist_cost":8.5,"tag":"Best Physics"},
+{"id":"C4b_keep_771_free_mid","name":"Mode C4b (Keep 781–771)","short":"Mode C4b","hist_cost":4.0,"tag":"0-Leap Compromise"},
+{"id":"C4d_unanchored","name":"Mode C4d (Unanchored)","short":"Mode C4d","hist_cost":8.0,"tag":"Data-Fitted"},
+{"id":"shaughnessy_1991","name":"Shaughnessy (1991)","short":"Shaughnessy","hist_cost":1.5,"tag":"Best Shiji Fit"},
+{"id":"xsz_2000","name":"XSZ (2000/2022)","short":"XSZ 2000","hist_cost":5.0,"tag":"7 Emendations"},
+{"id":"yin_2022","name":"Yin (2022) Bamboo","short":"Yin 2022","hist_cost":6.0,"tag":"5-JZ Bamboo"}
+],
+"reigns":{
+"zhang_2023":{"0":[1046,1043],"1":[1042,1011],"2":[1010,992],"3":[991,958],"4":[957,918],"5":[917,900],"6":[899,888],"7":[887,882],"8":[881,871],"9":[870,837],"10":null,"11":[836,791],"12":[790,780]},
+"shaughnessy_1991":{"0":[1045,1043],"1":[1042,1006],"2":[1005,978],"3":[977,957],"4":[956,918],"5":[917,900],"6":[899,873],"7":[872,866],"8":[865,858],"9":[857,842],"10":[841,828],"11":[827,782],"12":[781,771]},
+"xsz_2000":{"0":[1046,1043],"1":[1042,1021],"2":[1020,996],"3":[995,977],"4":[976,922],"5":[922,900],"6":[899,892],"7":[891,886],"8":[885,878],"9":[877,841],"10":[841,828],"11":[827,782],"12":[781,771]},
+"yin_2022":{"0":[1050,1045],"1":[1044,1008],"2":[1007,982],"3":[981,963],"4":[962,908],"5":[907,896],"6":[895,871],"7":[870,862],"8":[861,854],"9":[853,828],"10":[841,828],"11":[827,782],"12":[781,771]},
+"C4b_keep_771_free_mid":{"0":[1036,1035],"1":[1034,1008],"2":[1008,987],"3":[987,957],"4":[957,922],"5":[922,903],"6":[903,878],"7":[877,865],"8":[864,855],"9":[855,825],"10":null,"11":[825,782],"12":[781,771]},
+"C4d_unanchored":{"0":[1036,1033],"1":[1033,1000],"2":[999,980],"3":[979,946],"4":[945,913],"5":[912,892],"6":[892,885],"7":[884,875],"8":[875,867],"9":[867,834],"10":null,"11":[834,790],"12":[789,779]}
+},
+"curves":{
+"liulihe_m1902_wu_acc":{"l":"Liulihe M1902 (Conquest)","m":1038,"h68":[[1049,1010]],"h95":[[1061,985]],"p":[[980,0.031],[984,0.156],[988,0.287],[992,0.35],[996,0.379],[1000,0.392],[1004,0.403],[1008,0.428],[1012,0.514],[1016,0.684],[1020,0.805],[1024,0.874],[1028,0.924],[1032,0.965],[1036,0.993],[1040,0.99],[1044,0.843],[1048,0.548],[1052,0.347],[1056,0.246],[1060,0.18],[1064,0.132],[1068,0.093],[1072,0.056],[1076,0.027]]},
+"liulihe_m1193_wu_acc":{"l":"Liulihe M1193 Tree-Rings (Conquest)","m":1034,"h68":[[1059,1011]],"h95":[[1096,997]],"p":[[980,0.02],[984,0.036],[988,0.061],[992,0.097],[996,0.149],[1000,0.224],[1004,0.325],[1008,0.444],[1012,0.572],[1016,0.691],[1020,0.794],[1024,0.879],[1028,0.947],[1032,0.992],[1036,0.995],[1040,0.954],[1044,0.879],[1048,0.794],[1052,0.705],[1056,0.616],[1060,0.522],[1064,0.434],[1068,0.368],[1072,0.325],[1076,0.298],[1080,0.274],[1084,0.249],[1088,0.221],[1092,0.189],[1096,0.152],[1100,0.111],[1104,0.074],[1108,0.042],[1112,0.021]]},
+"yinxu_oracle_shang_end":{"l":"Yinxu 41 Oracle Bones (Shang End)","m":1020,"h68":[[1066,1002]],"h95":[[1093,983]],"p":[[980,0.258],[984,0.318],[988,0.388],[992,0.468],[996,0.558],[1000,0.658],[1004,0.764],[1008,0.864],[1012,0.942],[1016,0.986],[1020,1.0],[1024,0.994],[1028,0.982],[1032,0.975],[1036,0.972],[1040,0.968],[1044,0.946],[1048,0.899],[1052,0.843],[1056,0.794],[1060,0.753],[1064,0.713],[1068,0.666],[1072,0.613],[1076,0.556],[1080,0.501],[1084,0.446],[1088,0.391],[1092,0.332],[1096,0.264],[1100,0.194],[1104,0.126],[1108,0.071],[1112,0.033]]},
+"qucun_m8_bell_year":{"l":"Qucun M8 Bone-Only (Jin Hou Su)","m":820,"h68":[[832,806]],"h95":[[841,797]],"p":[[790,0.038],[794,0.115],[798,0.28],[802,0.555],[806,0.832],[810,0.947],[814,0.983],[818,0.998],[822,0.998],[826,0.975],[830,0.899],[834,0.735],[838,0.46],[842,0.182],[846,0.067],[850,0.032]]},
+"qucun_lower_boundary_you_end":{"l":"Tianma-Qucun Lower (Zhou End)","m":756,"h68":[[774,725]],"h95":[[779,700]],"p":[[700,0.511],[704,0.527],[708,0.545],[712,0.57],[716,0.601],[720,0.633],[724,0.665],[728,0.702],[732,0.744],[736,0.792],[740,0.844],[744,0.899],[748,0.954],[752,0.99],[756,1.0],[760,0.983],[764,0.942],[768,0.875],[772,0.754],[776,0.581],[780,0.392],[784,0.232],[788,0.121],[792,0.054],[796,0.022]]}
+},
+"sum":{
+"zhang_2023":{"ch1":40,"ch2":14,"tot":54,"sf_tot":41,"nm":45.05,"ns":1.96,"z":4.57,"p":0.0476,"abf":14.317,"c14":-21.999,"phys":-7.682,"dl":2,"tl":0,"dl_cj":2,"em":0,"dof":"Single-Yuan, suishou ∈ {Hai,Zi,Chou}","shiji":"High: shifts Xuan/You +9y (790–780), rewrites 6 state chronicles (Lu/Qi/Wei/Qin/Jin/Zheng), inserts 7y interregnum, emends Shiyue 十月→七月","cj_i":35,"cj_ie":3.48,"cj_e":35,"cj_ee":2.9},
+"C4b_keep_771_free_mid":{"ch1":37,"ch2":14,"tot":51,"sf_tot":43,"nm":43.95,"ns":1.93,"z":3.65,"p":0.0476,"abf":-0.973,"c14":-22.783,"phys":-23.756,"dl":0,"tl":0,"dl_cj":0,"em":0,"dof":"Data-fitted (10 free reign bounds on N=48)","shiji":"Moderate: preserves You=781–771 & 776 eclipse, absorbs Gonghe into Li, frees Yi_I (drops 899 BCE Double Dawn)","cj_i":31,"cj_ie":-0.98,"cj_e":34,"cj_ee":1.67},
+"C4d_unanchored":{"ch1":37,"ch2":14,"tot":51,"sf_tot":44,"nm":44.3,"ns":2.36,"z":2.83,"p":0.0476,"abf":5.044,"c14":-21.345,"phys":-16.301,"dl":0,"tl":0,"dl_cj":1,"em":0,"dof":"Data-fitted (12 free reign bounds on N=48)","shiji":"High: shifts You/Xuan earlier (~790–780), absorbs Gonghe, frees Yi_I (same late-Zhou Shiji chronicle cost as Zhang 2023)","cj_i":33,"cj_ie":3.35,"cj_e":28,"cj_ee":-2.05},
+"shaughnessy_1991":{"ch1":31,"ch2":14,"tot":45,"sf_tot":41,"nm":42.45,"ns":2.31,"z":1.11,"p":0.2857,"abf":-15.141,"c14":-22.722,"phys":-37.863,"dl":1,"tl":0,"dl_cj":2,"em":0,"dof":"Single-Yuan (Dual-Yuan δ∈{0,2} in Dual variant)","shiji":"Low: preserves 841/827/781–771 BCE, 776 BCE Shijing eclipse, and 899 BCE Double Dawn; moves conquest 1y to 1045 BCE","cj_i":32,"cj_ie":0.05,"cj_e":34,"cj_ee":1.73},
+"xsz_2000":{"ch1":31,"ch2":14,"tot":45,"sf_tot":43,"nm":45.4,"ns":2.35,"z":-0.17,"p":0.7143,"abf":-19.611,"c14":-23.438,"phys":-43.049,"dl":0,"tl":0,"dl_cj":0,"em":7,"dof":"Single-Yuan, ad hoc Jianzheng/intercalation","shiji":"Low (preserves 841/827/781–771 & 899 BCE), but XSZ 2022 Table 2-9 self-reports 7 bronze ganzhi/year emendations + 5 pre-shuo dates; puts M8 at 845 BCE","cj_i":33,"cj_ie":0.8,"cj_e":34,"cj_ee":1.43},
+"yin_2022":{"ch1":24,"ch2":14,"tot":38,"sf_tot":36,"nm":40.35,"ns":3.12,"z":-0.75,"p":0.9048,"abf":-39.549,"c14":-23.506,"phys":-63.055,"dl":1,"tl":0,"dl_cj":5,"em":2,"dof":"5-Jianzheng per-vessel switching {-1..+3}","shiji":"Medium: follows Current Bamboo Annals (1050 BCE conquest, absorbs Gonghe into Li 26y); drops ~40 bronzes, relegates 7 to Ch.5, emends 2 ganzhi","cj_i":30,"cj_ie":-1.28,"cj_e":34,"cj_ee":2.43}
+},
+"p16":{
+"zhang_2023":{"wang_shengli":{"strict":[["Cheng(1024)","Zhao(973)"],["Li(852)"],["Li(862)"],["Mu(954)","Xiao(884)"],3],"loose":[["Cheng(1024)","Zhao(973)"],["Kang(992)","Mu(939)"],["Li(862)"],["Mu(954)","Gong(914)"],3]},"sifen":{"strict":[["Zhao(973)","Xuan(818)"],[],[],[],1],"loose":[["Zhao(973)","Xuan(818)"],["Mu(939)"],["Xuan(828)"],["Xiao(884)","Xuan(833)"],3]}},
+"shaughnessy_1991":{"wang_shengli":{"strict":[["Cheng(1024)","Mu(938)"],["Zhao(959)","Xuan(809)"],[],["Yi_II(862)"],1],"loose":[["Cheng(1024)","Zhao(959)"],["Zhao(959)","Mu(938)"],[],["Mu(953)","Gong(914)"],1]},"sifen":{"strict":[[],["Zhao(959)","Xuan(809)"],[],[],0],"loose":[[],["Zhao(959)","Mu(938)"],[],["Xiao(869)","Li(854)"],1]}},
+"xsz_2000":{"wang_shengli":{"strict":[["Cheng(1024)","Li(859)"],["Kang(1002)","Xuan(809)"],[],["Mu(973)","Gong(919)"],0],"loose":[["Cheng(1024)","Mu(958)"],["Kang(1002)","Gong(904)"],["Li(869)"],["Mu(973)","Gong(919)"],2]},"sifen":{"strict":[["Li(859)"],["Xuan(809)"],[],["Mu(973)","Li(874)"],0],"loose":[["Mu(958)","Li(859)"],["Xuan(809)"],["Li(869)"],["Mu(973)","Li(874)"],2]}},
+"yin_2022":{"wang_shengli":{"strict":[["Kang(989)","Zhao(963)"],["Cheng(1026)","Mu(944)"],[],["Mu(959)"],2],"loose":[["Cheng(1026)","Kang(989)"],["Cheng(1026)","Mu(944)"],[],["Mu(959)","Gong(904)"],2]},"sifen":{"strict":[["Kang(989)","Zhao(963)"],["Cheng(1026)","Mu(944)"],[],[],1],"loose":[["Kang(989)","Zhao(963)"],["Cheng(1026)","Mu(944)"],[],["Yi_II(858)"],1]}},
+"C4b_keep_771_free_mid":{"wang_shengli":{"strict":[["Yi_I(885)"],["Cheng(1016)","Kang(990)"],["Xuan(817)"],["Mu(954)","Gong(919)"],1],"loose":[["Cheng(1016)","Kang(990)"],["Cheng(1016)","Kang(990)"],["Li(847)","Xuan(817)"],["Mu(954)","Gong(919)"],5]},"sifen":{"strict":[["Yi_I(885)"],["Cheng(1016)","Kang(990)"],["Xuan(817)"],["Xiao(874)"],2],"loose":[["Yi_I(885)","Xuan(807)"],["Cheng(1016)","Kang(990)"],["Li(847)","Xuan(817)"],["Yi_I(900)","Xiao(874)"],5]}},
+"C4d_unanchored":{"wang_shengli":{"strict":[["Mu(927)","Li(849)"],["Xuan(816)"],[],["Mu(942)","Gong(909)"],1],"loose":[["Cheng(1015)","Mu(927)"],["Kang(981)","Zhao(961)"],["Xuan(826)"],["Mu(942)","Gong(909)"],4]},"sifen":{"strict":[["Mu(927)","Li(849)"],[],[],["Mu(942)","Li(864)"],1],"loose":[["Cheng(1015)","Mu(927)"],[],["Li(859)"],["Mu(942)","Yi_I(889)"],3]}}
+},
+"vessels":[
+["60",2,1,3,1,"庚申","唯王元年，三月既生霸庚申",[],[[[2,0,11,836,9],[2,0,11,836,9]],[[2,0,11,825,12],[2,0,11,825,12]],[[2,0,9,867,8],[2,0,9,867,8]],[[2,0,9,857,7],[1,-1,9,857,7]],[[1,0,9,877,10],[1,0,9,877,10]],[[1,0,10,841,9],[1,0,10,841,9]]]],
+["133",2,3,4,0,"甲寅","唯王三年，四月初吉甲寅",[],[[[2,0,9,868,27],[0,3,12,788,11]],[[2,0,11,823,18],[1,0,12,779,3]],[[2,0,9,865,15],[0,7,9,865,15]],[[2,0,9,855,13],[1,0,11,825,6]],[[1,0,9,875,16],[1,0,11,825,6]],[[2,0,9,851,5],[2,0,9,851,5]]]],
+["204",2,16,9,0,"庚寅","唯十又六年，九月初吉庚寅",["士曶"],[[[1,0,11,821,8],[1,0,11,821,8]],[[1,0,11,810,12],[0,-19,11,810,-18]],[[2,0,11,819,20],[0,12,11,819,20]],[[1,0,11,812,1],[1,0,11,812,1]],[[1,0,11,812,1],[1,0,11,812,1]],[[1,0,11,812,1],[1,0,11,812,1]]]],
+["2815",2,19,4,2,"辛卯","唯十又九年，四月既望辛卯",["史籀","宰𬢠"],[[[2,0,11,818,25],[0,2,11,818,25]],[[2,0,11,807,28],[0,-10,9,837,5]],[[2,0,9,849,24],[1,1,9,849,24]],[[1,0,11,809,18],[1,0,11,809,16]],[[2,0,9,859,26],[1,0,11,809,16]],[[1,-1,9,835,16],[2,0,9,835,16]]]],
+["2817",1,3,3,0,"甲戌","唯三年三月，初吉甲戌",["司馬共","師䢅","師俗"],[[[2,0,5,915,14],[1,0,7,885,8]],[[2,0,6,901,5],[2,0,6,901,5]],[[2,0,4,943,1],[2,0,4,943,1]],[[2,0,5,915,14],[1,0,7,870,4]],[[2,0,7,889,15],[1,0,4,974,1]],[[2,0,4,960,23],[1,0,8,859,8]]]],
+["2818",2,32,3,0,"壬辰","唯卅又二年，三月初吉壬辰",["攸衛牧","省史南","虢旅","𩰬比"],[[[2,0,11,805,10],[0,-8,9,839,-7]],[[2,0,11,794,15],[0,7,11,794,15]],[[1,0,9,836,10],[0,-20,9,836,-19]],[[2,0,11,796,3],[2,0,11,796,3]],[[2,0,11,796,3],[2,0,11,796,3]],[[2,0,11,796,3],[2,0,11,796,3]]]],
+["2819",2,28,5,2,"庚寅","唯廿又八年，五月既望庚寅",["史淢","史黹","宰頵"],[[[2,0,9,843,29],[2,0,11,809,17]],[[2,0,11,798,20],[2,0,11,798,20]],[[2,0,9,840,16],[2,0,9,840,16]],[[0,10,11,800,39],[0,16,11,800,39]],[[1,0,9,850,17],[1,0,9,850,17]],[[0,10,11,800,39],[0,16,11,800,39]]]],
+["2821",2,17,12,1,"乙卯","唯十又七年，十又二月，既生霸乙卯",["史翏","毛叔"],[[[2,0,11,820,11],[2,0,11,820,11]],[[2,0,11,809,14],[2,0,11,809,14]],[[2,0,9,851,11],[2,0,9,851,11]],[[1,0,11,811,3],[0,18,11,811,33]],[[1,0,9,861,13],[1,0,9,861,13]],[[1,0,9,837,3],[0,17,9,837,32]]]],
+["2825",2,37,1,0,"庚戌","唯卅又七年，正月初吉庚戌",["南宮乎","史仇","膳夫山"],[[[1,0,11,800,26],[0,-5,11,800,-4]],[[1,0,11,789,30],[1,-1,11,789,0]],[[1,0,11,798,8],[1,0,11,798,8]],[[2,0,11,791,18],[0,10,11,791,18]],[[2,0,9,841,29],[0,10,11,791,18]],[[2,0,11,791,18],[0,10,11,791,18]]]],
+["2827",2,3,5,3,"甲戌","唯三年五月，既死霸甲戌",["史虢甥","宰引"],[[[2,0,12,788,2],[0,-21,12,788,2]],[[0,-5,12,779,24],[2,0,12,779,24]],[[0,-13,11,832,16],[0,-18,9,865,5]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]]]],
+["2831",1,9,1,3,"庚辰","隹九年正月，既死霸庚辰",["眉敖","裘衛"],[[[2,0,4,949,31],[1,0,5,909,24]],[[2,0,4,949,31],[2,0,5,914,24]],[[0,-7,5,904,23],[2,0,5,904,23]],[[0,-6,5,909,-6],[1,0,5,909,24]],[[0,-5,5,914,24],[2,0,5,914,24]],[[2,0,6,887,1],[1,0,5,899,23]]]],
+["2832",1,5,1,0,"庚戌","唯正月初吉庚戌",["井伯","伯俗父","伯邑父","定伯","裘衛","𣄴伯"],[[[2,0,6,895,15],[1,-1,8,877,0]],[[2,0,5,918,2],[2,0,5,918,2]],[[2,0,5,908,30],[2,0,8,871,4]],[[2,0,6,895,15],[2,0,8,861,2]],[[2,0,5,918,2],[2,0,5,918,2]],[[1,0,5,903,28],[1,0,6,891,8]]]],
+["2838",1,1,6,2,"乙亥","唯王元年，六月既望乙亥",["井叔"],[[[2,0,6,899,20],[2,0,6,899,20]],[[2,0,7,877,27],[0,-19,6,903,-4]],[[2,0,7,884,16],[2,0,7,884,16]],[[2,0,6,899,20],[2,0,6,899,20]],[[2,0,6,899,20],[2,0,6,899,20]],[[1,1,8,861,30],[0,-15,8,861,0]]]],
+["2839",0,25,8,2,"甲申","唯八月既望，辰在甲申",[],[[[2,0,3,967,25],[0,-16,1,1018,-1]],[[2,0,3,963,17],[2,0,1,1010,15]],[[2,0,1,1009,21],[2,0,1,1009,21]],[[1,0,1,1018,28],[0,-16,1,1018,-1]],[[0,-10,2,996,6],[0,-9,2,996,6]],[[2,0,1,1020,17],[2,0,1,1020,17]]]],
+["4126",2,4,8,0,"丁亥","唯王四年，八月初吉丁亥",["㪔季"],[[[2,0,9,867,8],[2,0,9,867,8]],[[2,0,12,778,14],[1,0,9,852,5]],[[2,0,9,864,26],[1,0,11,831,6]],[[2,0,10,838,26],[0,-7,9,854,-6]],[[2,0,9,874,27],[0,6,12,778,14]],[[2,0,9,850,17],[0,6,12,778,14]]]],
+["4214",1,3,4,1,"辛酉","唯王三祀四月，既生霸辛酉",["師朕","師遽"],[[[2,0,4,955,9],[2,0,4,955,9]],[[2,0,4,955,9],[2,0,4,955,9]],[[2,0,8,873,5],[1,0,7,882,13]],[[2,0,4,954,15],[2,0,4,954,15]],[[2,0,6,897,16],[1,0,8,883,8]],[[1,0,4,960,10],[1,0,4,960,10]]]],
+["4216",2,5,9,1,"壬午","唯王五年九月，既生霸壬午",["師𬀈"],[[[2,0,9,866,9],[2,0,9,866,9]],[[2,0,9,851,7],[1,-1,9,851,7]],[[2,0,11,830,8],[2,0,11,830,8]],[[1,1,12,777,16],[1,1,12,777,16]],[[1,1,12,777,16],[1,1,12,777,16]],[[1,1,12,777,16],[1,1,12,777,16]]]],
+["4225",1,13,1,0,"壬寅","唯十又三年，正月初吉壬寅",["無㠱"],[[[2,0,4,945,17],[1,1,5,905,9]],[[2,0,4,945,17],[1,0,6,891,1]],[[2,0,4,933,26],[1,0,5,900,8]],[[2,0,4,944,23],[1,1,5,905,9]],[[2,0,5,910,11],[0,-4,4,964,-3]],[[1,0,4,950,17],[0,-14,6,883,-13]]]],
+["4244",2,12,3,2,"庚寅","唯王十又二年，三月既望庚寅",["井伯"],[[[1,0,9,859,24],[1,1,9,859,24]],[[2,0,9,844,22],[2,0,9,844,22]],[[2,0,11,823,24],[1,1,11,823,24]],[[0,-12,11,816,4],[1,-1,10,830,14]],[[0,-12,11,816,4],[1,-1,9,866,14]],[[0,-13,9,842,3],[1,-1,10,830,14]]]],
+["4251",1,12,1,2,"甲午","正月既望甲午",["宰曶","師晨","師虘"],[[[1,0,5,906,24],[1,1,5,906,24]],[[2,0,5,911,26],[2,0,7,866,18]],[[2,0,5,901,25],[0,-2,4,934,13]],[[1,0,5,906,24],[1,1,5,906,24]],[[2,0,5,911,26],[0,-2,4,965,13]],[[1,0,5,896,23],[1,0,5,896,23]]]],
+["4256",1,27,3,1,"戊戌","唯廿又七年，三月既生霸戊戌",["裘衛"],[[[2,0,4,931,5],[0,-3,4,931,5]],[[2,0,4,931,5],[0,-3,4,931,5]],[[2,0,4,919,15],[2,0,4,919,15]],[[2,0,4,930,10],[2,0,4,930,10]],[[1,0,4,950,14],[1,0,4,950,14]],[[1,0,4,936,6],[1,-1,4,936,7]]]],
+["4268",1,2,3,0,"庚寅","唯二年三月，初吉庚寅",["史侁","益公"],[[[2,0,4,956,2],[2,0,4,956,2]],[[2,0,4,956,2],[2,0,4,956,2]],[[2,0,4,944,12],[1,0,7,883,6]],[[2,0,4,955,8],[2,0,4,955,8]],[[2,0,6,898,9],[1,-1,8,884,0]],[[2,0,7,869,27],[1,0,4,961,3]]]],
+["4272",1,13,6,0,"戊戌","唯王十又三年，六月初吉戊戌",["史年","宰倗父"],[[[1,0,4,945,15],[1,0,5,905,7]],[[1,0,4,945,15],[1,0,5,910,8]],[[2,0,5,900,6],[2,0,5,900,6]],[[1,0,4,944,21],[1,0,5,905,7]],[[2,0,4,964,25],[1,0,5,910,8]],[[2,0,4,950,17],[0,7,6,883,15]]]],
+["4274",2,1,5,0,"甲寅","唯元年五月，初吉甲寅",["師兌","師龢父"],[[[2,0,9,870,16],[2,0,11,836,4]],[[2,0,11,825,7],[2,0,11,825,7]],[[2,0,9,867,3],[2,0,9,867,3]],[[2,0,9,857,1],[2,0,9,857,1]],[[2,0,11,827,26],[1,0,9,877,5]],[[2,0,9,853,25],[1,0,10,841,4]]]],
+["4277",1,3,3,0,"甲戌","唯三年三月，初吉甲戌",["司馬共"],[[[2,0,5,915,14],[1,0,7,885,8]],[[2,0,6,901,5],[2,0,6,901,5]],[[2,0,4,943,1],[2,0,4,943,1]],[[2,0,5,915,14],[1,0,7,870,4]],[[2,0,7,889,15],[1,0,4,974,1]],[[2,0,4,960,23],[1,0,8,859,8]]]],
+["4278",2,32,3,0,"壬辰","唯卅又二年，三月初吉壬辰",["攸衛牧","省史南","虢旅","𩰬比"],[[[2,0,11,805,10],[0,-8,9,839,-7]],[[2,0,11,794,15],[0,7,11,794,15]],[[1,0,9,836,10],[0,-20,9,836,-19]],[[2,0,11,796,3],[2,0,11,796,3]],[[2,0,11,796,3],[2,0,11,796,3]],[[2,0,11,796,3],[2,0,11,796,3]]]],
+["4279",2,1,4,1,"甲寅","唯王元年，四月既生霸，王在淢㡴，甲寅",["師𬀈"],[[[1,0,9,870,15],[1,0,9,870,15]],[[2,0,9,855,13],[2,0,9,855,13]],[[2,0,11,834,15],[2,0,11,834,15]],[[2,0,10,841,4],[0,-16,12,781,-8]],[[2,0,9,877,5],[0,-16,12,781,-8]],[[2,0,10,841,4],[0,-16,12,781,-8]]]],
+["4285",2,5,3,0,"庚寅","唯五年三月，初吉庚寅",["史侁","司馬共"],[[[2,0,9,866,14],[1,0,11,832,1]],[[2,0,9,851,11],[1,0,11,821,5]],[[2,0,9,863,2],[2,0,9,863,2]],[[2,0,11,823,24],[1,-1,9,853,0]],[[2,0,9,873,4],[2,0,9,873,4]],[[2,0,11,823,24],[1,0,10,837,3]]]],
+["4287",2,27,1,2,"丁亥","唯王廿又七年，正月既望丁亥",[],[[[2,0,9,844,18],[2,0,9,844,18]],[[0,-2,9,829,15],[2,0,9,829,15]],[[2,0,11,808,17],[2,0,11,808,17]],[[2,0,11,801,28],[0,5,11,801,28]],[[2,0,11,801,28],[0,-8,9,851,7]],[[2,0,11,801,28],[0,5,11,801,28]]]],
+["4296",2,2,1,0,"丁亥","唯二年正月初吉，王在周昭宮，丁亥",["毛伯"],[[[2,0,9,869,23],[1,0,12,789,7]],[[2,0,9,854,20],[1,-1,12,780,0]],[[2,0,9,866,11],[0,3,9,866,11]],[[2,0,9,856,9],[1,-1,12,780,0]],[[2,0,9,876,13],[1,-1,12,780,0]],[[2,0,9,852,1],[2,0,9,852,1]]]],
+["4297",2,2,1,0,"丁亥","唯二年正月初吉，王在周昭宮，丁亥",["毛伯"],[[[2,0,9,869,23],[1,0,12,789,7]],[[2,0,9,854,20],[1,-1,12,780,0]],[[2,0,9,866,11],[0,3,9,866,11]],[[2,0,9,856,9],[1,-1,12,780,0]],[[2,0,9,876,13],[1,-1,12,780,0]],[[2,0,9,852,1],[2,0,9,852,1]]]],
+["4298",2,12,3,1,"丁亥","唯十又二年三月，既生霸丁亥",[],[[[1,0,11,825,9],[1,0,11,825,9]],[[1,0,11,814,13],[1,0,11,814,13]],[[2,0,9,856,10],[2,0,9,856,10]],[[2,0,10,830,11],[2,0,10,830,11]],[[2,0,9,866,11],[2,0,9,866,11]],[[2,0,10,830,11],[2,0,10,830,11]]]],
+["4303",2,17,12,1,"乙卯","唯十又七年，十又二月，既生霸乙卯",["史翏","毛叔"],[[[2,0,11,820,11],[2,0,11,820,11]],[[2,0,11,809,14],[2,0,11,809,14]],[[2,0,9,851,11],[2,0,9,851,11]],[[1,0,11,811,3],[0,18,11,811,33]],[[1,0,9,861,13],[1,0,9,861,13]],[[1,0,9,837,3],[0,17,9,837,32]]]],
+["4311",2,1,1,0,"丁亥","唯王元年正月，初吉丁亥",[],[[[1,0,9,870,16],[1,0,11,836,4]],[[2,0,9,855,15],[1,0,11,825,8]],[[2,0,11,834,16],[1,0,9,867,5]],[[2,0,10,841,6],[2,0,10,841,6]],[[2,0,9,877,7],[2,0,9,877,7]],[[2,0,10,841,6],[2,0,10,841,6]]]],
+["4312",2,1,9,2,"丁亥","唯王元年九月，既望丁亥",["內史遦"],[[[1,0,9,870,21],[1,0,9,870,21]],[[2,0,9,855,18],[2,0,9,855,18]],[[2,0,11,834,21],[2,0,11,834,21]],[[1,0,12,781,28],[0,-17,12,781,-2]],[[1,0,12,781,28],[0,-17,12,781,-2]],[[1,0,12,781,28],[0,-17,12,781,-2]]]],
+["4316",1,1,6,2,"甲戌","唯元年六月，既望甲戌",["井伯","內史吳","師虎"],[[[2,0,6,899,19],[2,0,6,899,19]],[[2,0,7,877,26],[1,1,6,903,24]],[[2,0,4,945,21],[2,0,4,945,21]],[[2,0,4,956,17],[2,0,4,956,17]],[[2,0,4,976,21],[2,0,4,976,21]],[[1,0,8,861,29],[0,-16,8,861,-1]]]],
+["4318",2,3,2,0,"丁亥","唯三年二月，初吉丁亥",["凡仲伯","師兌","師龢父"],[[[1,0,9,868,29],[0,-17,12,788,-16]],[[2,0,9,853,26],[2,0,12,779,6]],[[1,0,9,865,17],[0,-14,9,865,-13]],[[2,0,10,839,18],[2,0,12,779,6]],[[2,0,9,875,19],[2,0,12,779,6]],[[2,0,10,839,18],[2,0,12,779,6]]]],
+["4324",2,11,9,0,"丁亥","唯十又一年，九月初吉丁亥",["師龢父","師𠭰","琱甥"],[[[1,0,9,860,19],[1,0,11,826,7]],[[2,0,9,845,17],[0,-20,11,815,-19]],[[1,0,9,857,6],[1,0,9,857,6]],[[2,0,10,831,8],[2,0,10,831,8]],[[2,0,10,831,8],[2,0,10,831,8]],[[2,0,9,843,28],[2,0,10,831,8]]]],
+["4332",2,3,5,3,"甲戌","唯三年五月，既死霸甲戌",["史虢甥","宰引"],[[[2,0,12,788,2],[0,-21,12,788,2]],[[0,-5,12,779,24],[2,0,12,779,24]],[[0,-13,11,832,16],[0,-18,9,865,5]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]]]],
+["4342",2,1,2,2,"庚寅","唯元年二月，既望庚寅",["師訇"],[[[2,0,9,870,20],[2,0,9,870,20]],[[2,0,12,781,27],[1,0,9,855,18]],[[1,0,11,834,19],[1,0,11,834,19]],[[2,0,12,781,27],[0,-9,9,857,6]],[[2,0,12,781,27],[0,4,12,781,27]],[[2,0,12,781,27],[0,4,12,781,27]]]],
+["4343",1,7,13,1,"甲寅","唯王七年，十又三月，既生霸甲寅",["內史吳","公族絔"],[[[2,0,6,893,7],[1,-1,6,893,7]],[[2,0,7,871,14],[2,0,7,871,14]],[[2,0,4,939,10],[2,0,4,939,10]],[[2,0,4,950,5],[1,-1,6,893,7]],[[2,0,6,893,7],[1,-1,6,893,7]],[[1,1,8,855,16],[1,1,8,855,16]]]],
+["4438",2,33,8,3,"辛卯","唯卅又三年，八月既死辛卯",["伯覓父"],[[[2,0,9,838,1],[1,1,9,838,30]],[[0,-8,11,793,22],[1,-1,11,793,22]],[[2,0,11,802,29],[2,0,11,802,29]],[[0,8,11,795,40],[0,10,11,795,40]],[[0,-10,9,845,-10],[0,10,11,795,40]],[[0,8,11,795,40],[0,10,11,795,40]]]],
+["4454",2,1,6,0,"丁亥","唯王元年，王在成周，六月初吉丁亥",["叔剸父"],[[[2,0,9,870,20],[2,0,11,836,8]],[[2,0,11,825,11],[0,-14,9,855,-13]],[[2,0,9,867,6],[2,0,9,867,6]],[[2,0,9,857,5],[2,0,9,857,5]],[[2,0,11,827,30],[1,-1,11,827,0]],[[2,0,9,853,29],[1,-1,9,853,0]]]],
+["4462",1,4,2,1,"戊戌","唯四年二月，既生霸戊戌",["史侁","司馬共","𤼈"],[[[2,0,5,914,13],[2,0,5,914,13]],[[2,0,6,900,5],[1,0,5,919,14]],[[2,0,6,889,8],[2,0,6,889,8]],[[2,0,5,914,13],[2,0,5,914,13]],[[1,0,5,919,14],[1,0,5,919,14]],[[2,0,5,904,11],[2,0,5,904,11]]]],
+["4465",2,18,12,0,"庚寅","唯十又八年，十又二月，初吉庚寅",["史趛","膳夫克"],[[[1,0,9,853,4],[1,0,9,853,4]],[[1,0,9,838,1],[1,0,9,838,1]],[[2,0,9,850,22],[1,0,11,817,3]],[[2,0,11,810,13],[0,5,11,810,13]],[[2,0,9,860,24],[0,5,11,810,13]],[[2,0,9,836,13],[0,5,9,836,13]]]],
+["6516",1,2,3,0,"乙卯","唯三月初吉乙卯",["井叔"],[[[2,0,4,956,27],[1,0,6,898,3]],[[2,0,4,956,27],[0,-21,6,902,-20]],[[2,0,7,883,1],[2,0,7,883,1]],[[2,0,5,916,19],[1,0,4,955,2]],[[2,0,4,975,6],[2,0,4,975,6]],[[2,0,5,906,17],[0,-9,7,869,-8]]]],
+["9456",1,3,3,1,"壬寅","唯三年三月既生霸壬寅",["伯邑父","定伯","榮伯","矩伯","裘衛","𣄴伯"],[[[2,0,7,885,6],[1,0,5,915,11]],[[2,0,5,920,13],[2,0,5,920,13]],[[2,0,5,910,11],[2,0,5,910,11]],[[2,0,7,870,3],[2,0,8,863,14]],[[2,0,5,920,13],[2,0,5,920,13]],[[2,0,5,905,9],[2,0,5,905,9]]]],
+["9705",1,26,10,0,"己卯","唯廿又六年，十月初吉己卯",["番鞠甥"],[[[2,0,4,932,14],[0,6,4,932,14]],[[2,0,4,932,14],[0,-3,6,878,-2]],[[2,0,4,920,24],[0,16,4,920,24]],[[2,0,4,931,20],[0,12,4,931,20]],[[1,0,4,951,23],[0,-8,4,951,-7]],[[1,0,4,937,14],[0,-16,4,937,-15]]]],
+["9725",2,16,7,1,"乙未","唯十又六年，七月既生霸乙未",["伯克","伯太師"],[[[1,0,11,821,12],[1,0,11,821,12]],[[1,0,11,810,16],[1,1,11,810,16]],[[2,0,9,852,13],[2,0,9,852,13]],[[2,0,9,842,11],[2,0,9,842,11]],[[2,0,9,862,15],[2,0,9,862,15]],[[2,0,9,838,4],[0,-4,9,838,4]]]],
+["9731",2,3,5,3,"甲戌","唯三年五月，既死霸甲戌",["史虢甥","宰引"],[[[2,0,12,788,2],[0,-21,12,788,2]],[[0,-5,12,779,24],[2,0,12,779,24]],[[0,-13,11,832,16],[0,-18,9,865,5]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]],[[0,-5,12,779,24],[2,0,11,825,27]]]],
+["9896",0,8,12,0,"丁亥","唯八年，十又二月，初吉丁亥",[],[[[2,0,1,1035,25],[1,-1,2,1003,0]],[[1,0,1,1027,11],[0,-19,1,1027,-18]],[[2,0,2,992,4],[2,0,2,992,4]],[[2,0,1,1035,25],[1,-1,2,998,0]],[[2,0,1,1035,25],[1,0,2,1013,2]],[[2,0,2,1000,18],[0,-18,1,1037,-17]]]],
+["9898",1,2,2,0,"丁亥","唯二月初吉丁亥",["作冊吳","史戊","宰朏"],[[[2,0,4,956,28],[1,0,6,898,5]],[[2,0,4,956,28],[0,-19,6,902,-18]],[[2,0,7,883,3],[2,0,7,883,3]],[[2,0,5,916,21],[1,0,4,955,4]],[[2,0,4,975,8],[2,0,4,975,8]],[[2,0,5,906,18],[1,-1,4,961,0]]]],
+["10166",1,34,5,2,"戊午","唯王卅又四祀，唯五月既望戊午",[],[[[0,-11,4,924,7],[0,-8,4,924,7]],[[0,-11,4,924,7],[0,-8,4,924,7]],[[0,99,-1,0,0],[0,99,-1,0,0]],[[0,14,4,923,43],[0,20,4,923,43]],[[1,0,4,943,17],[1,0,4,943,16]],[[0,-9,4,929,7],[0,-8,4,929,7]]]],
+["10172",2,28,5,2,"庚寅","唯廿又八年，五月既望庚寅",["史淢","史黹","宰頵"],[[[2,0,9,843,29],[2,0,11,809,17]],[[2,0,11,798,20],[2,0,11,798,20]],[[2,0,9,840,16],[2,0,9,840,16]],[[0,10,11,800,39],[0,16,11,800,39]],[[1,0,9,850,17],[1,0,9,850,17]],[[0,10,11,800,39],[0,16,11,800,39]]]],
+["10173",2,12,1,0,"丁亥","唯十又二年,正月初吉丁亥",["虢季子白"],[[[1,0,9,859,21],[1,0,11,825,8]],[[2,0,9,844,18],[0,-18,11,814,-17]],[[2,0,9,856,9],[1,1,9,856,9]],[[2,0,10,830,10],[1,-1,11,816,0]],[[2,0,9,866,11],[1,-1,11,816,0]],[[2,0,10,830,10],[1,-1,9,842,0]]]],
+["10174",2,5,3,3,"庚寅","唯五年三月，既死霸庚寅",["兮甲"],[[[2,0,11,832,31],[2,0,12,786,29]],[[0,-8,12,777,21],[0,-12,9,851,11]],[[2,0,9,863,2],[0,-21,9,863,2]],[[2,0,9,853,29],[2,0,11,823,24]],[[1,1,10,837,3],[2,0,11,823,24]],[[1,1,10,837,3],[2,0,11,823,24]]]],
+["EC2023_08",2,1,6,1,"庚戌","唯王元年，六月既生霸庚戌",["伯呂父"],[[[1,0,9,870,12],[1,0,9,870,12]],[[2,0,9,855,10],[2,0,9,855,10]],[[2,0,11,834,12],[2,0,11,834,12]],[[0,-14,12,781,-11],[0,-19,12,781,-11]],[[1,-1,9,877,2],[0,-19,12,781,-11]],[[0,-14,12,781,-11],[0,-19,12,781,-11]]]],
+["EC2023_20",1,3,5,1,"壬寅","唯三年五月，既生霸壬寅",[],[[[2,0,7,885,7],[1,-1,7,885,7]],[[2,0,5,920,13],[2,0,5,920,13]],[[2,0,5,910,12],[2,0,5,910,12]],[[2,0,7,870,4],[2,0,8,863,15]],[[2,0,5,920,13],[2,0,5,920,13]],[[2,0,5,905,11],[2,0,5,905,11]]]],
+["EC2023_22",2,4,3,1,"甲戌","唯四年三月，既生霸甲戌",["師酉"],[[[2,0,11,833,10],[2,0,11,833,10]],[[2,0,11,822,14],[2,0,11,822,14]],[[2,0,12,786,13],[2,0,12,786,13]],[[2,0,9,854,8],[2,0,9,854,8]],[[1,-1,11,824,2],[1,0,9,874,12]],[[1,-1,11,824,2],[1,0,10,838,11]]]],
+["EC2023_23",2,4,8,0,"丁亥","唯王四年，八月初吉丁亥",["散伯車父"],[[[2,0,9,867,8],[2,0,9,867,8]],[[2,0,12,778,14],[1,0,9,852,5]],[[2,0,9,864,26],[1,0,11,831,6]],[[2,0,10,838,26],[0,-7,9,854,-6]],[[2,0,9,874,27],[0,6,12,778,14]],[[2,0,9,850,17],[0,6,12,778,14]]]],
+["EC2023_25",1,4,9,0,"丁亥","唯王四祀，九月初吉丁亥",["師酉"],[[[2,0,4,954,13],[1,-1,7,884,0]],[[2,0,4,954,13],[2,0,5,919,6]],[[2,0,5,909,4],[2,0,5,909,4]],[[2,0,7,869,28],[2,0,8,862,8]],[[2,0,5,919,6],[2,0,5,919,6]],[[2,0,4,959,15],[1,0,5,904,4]]]],
+["EC2023_30",1,6,2,0,"甲戌","唯六年二月，初吉甲戌",["宰獸"],[[[2,0,4,952,9],[1,-1,8,876,0]],[[2,0,4,952,9],[2,0,5,917,2]],[[2,0,6,887,26],[2,0,8,870,4]],[[2,0,8,860,2],[2,0,8,860,2]],[[2,0,5,917,2],[2,0,5,917,2]],[[2,0,5,902,29],[1,0,6,890,8]]]],
+["EC2023_31",2,6,8,0,"己巳","唯六年八月，初吉己巳",["史伯碩父"],[[[2,0,11,831,19],[1,0,9,865,1]],[[2,0,11,820,23],[1,0,12,776,8]],[[2,0,9,862,19],[1,0,11,829,1]],[[2,0,9,852,18],[1,0,12,776,8]],[[1,0,9,872,21],[1,0,12,776,8]],[[2,0,9,848,10],[1,0,12,776,8]]]],
+["EC2023_32",1,7,1,0,"甲申","唯七年正月，初吉甲申",[],[[[2,0,4,951,24],[1,0,6,893,1]],[[2,0,4,951,24],[2,0,6,897,7]],[[2,0,6,886,11],[1,0,4,939,3]],[[2,0,4,950,30],[2,0,7,866,8]],[[2,0,4,970,4],[2,0,4,970,4]],[[2,0,5,901,15],[0,-11,7,864,-10]]]],
+["EC2023_33",2,7,5,0,"甲寅","唯七年五月，初吉甲寅",["師兌"],[[[2,0,9,864,21],[1,0,11,830,8]],[[2,0,9,849,18],[0,-18,11,819,-17]],[[2,0,9,861,9],[1,1,9,861,9]],[[2,0,10,835,9],[1,-1,11,821,0]],[[2,0,9,871,11],[1,-1,11,821,0]],[[2,0,10,835,9],[1,-1,9,847,0]]]],
+["EC2023_37",1,10,1,0,"甲寅","唯十年正月，初吉甲寅",[],[[[1,0,6,890,18],[0,-13,6,890,-12]],[[1,0,6,894,25],[0,-6,6,894,-5]],[[0,99,-1,0,0],[0,99,-1,0,0]],[[1,0,6,890,18],[0,-13,6,890,-12]],[[0,99,-1,0,0],[0,99,-1,0,0]],[[1,0,6,886,11],[0,-20,6,886,-19]]]],
+["EC2023_38",2,11,1,0,"乙亥","唯十又一年，正月初吉乙亥",["虢季氏子組"],[[[2,0,11,826,21],[1,0,9,860,3]],[[2,0,9,845,1],[2,0,9,845,1]],[[2,0,9,857,21],[1,0,11,824,2]],[[2,0,9,847,19],[0,-21,12,771,-20]],[[2,0,9,867,23],[0,-21,12,771,-20]],[[2,0,9,843,12],[0,-21,12,771,-20]]]],
+["EC2023_46",1,13,9,0,"戊寅","唯十又三年，九月初吉戊寅",["𤼈"],[[[1,0,4,945,26],[0,-12,5,905,-11]],[[2,0,6,891,10],[0,-11,5,910,-10]],[[2,0,4,933,7],[2,0,4,933,7]],[[2,0,4,944,2],[2,0,4,944,2]],[[1,0,4,964,6],[1,0,4,964,6]],[[2,0,4,950,28],[0,19,6,883,27]]]],
+["EC2023_47",2,15,3,1,"丁亥","唯十又五年，三月既生霸丁亥",[],[[[2,0,9,856,10],[2,0,9,856,10]],[[2,0,9,841,6],[0,-2,9,841,6]],[[2,0,11,820,9],[2,0,11,820,9]],[[0,-14,11,813,-11],[0,-19,11,813,-11]],[[0,-14,11,813,-11],[0,-19,11,813,-11]],[[0,-15,9,839,-12],[0,-20,9,839,-12]]]],
+["EC2023_48",1,15,5,1,"壬午","唯十又五年，五月既生霸壬午",["趞曹"],[[[1,0,5,903,3],[0,17,5,903,32]],[[2,0,5,908,4],[0,-4,5,908,4]],[[1,-1,5,898,2],[0,-6,5,898,2]],[[1,0,5,903,3],[0,17,5,903,32]],[[2,0,5,908,4],[0,-4,5,908,4]],[[0,99,-1,0,0],[0,99,-1,0,0]]]],
+["EC2023_51",1,16,9,1,"甲申","唯王十又六年，九月既生霸甲申",["士山"],[[[2,0,5,902,13],[2,0,5,902,13]],[[2,0,6,888,4],[1,0,5,907,13]],[[2,0,5,897,12],[2,0,5,897,12]],[[2,0,5,902,13],[2,0,5,902,13]],[[1,0,5,907,13],[1,0,5,907,13]],[[0,5,4,947,21],[0,5,6,880,20]]]],
+["EC2023_54",2,18,13,1,"丙戌","唯十又八年，十又三月，既生霸丙戌",["吳虎"],[[[0,-3,9,853,0],[0,-8,9,853,0]],[[0,-5,9,838,-2],[0,-10,9,838,-2]],[[0,-15,9,850,-12],[0,-20,9,850,-12]],[[1,0,11,810,9],[1,0,11,810,9]],[[1,0,11,810,9],[1,0,11,810,9]],[[1,0,9,836,9],[1,0,9,836,9]]]],
+["EC2023_56",1,20,1,2,"甲戌","唯廿年正月，既望甲戌",["益公","走馬休"],[[[1,1,4,938,30],[0,7,4,938,30]],[[2,0,5,903,23],[2,0,5,903,23]],[[2,0,5,893,21],[2,0,5,893,21]],[[0,-12,4,937,6],[0,-9,4,937,6]],[[2,0,5,903,23],[2,0,5,903,23]],[[1,1,4,943,30],[0,-15,4,943,0]]]],
+["EC2023_57",1,22,4,2,"己酉","唯廿又二年，四月既望己酉",["庚嬴"],[[[2,0,4,936,18],[2,0,4,936,18]],[[2,0,4,936,18],[2,0,4,936,18]],[[2,0,4,924,27],[0,4,4,924,27]],[[2,0,4,935,23],[2,0,4,935,23]],[[1,0,4,955,27],[0,-18,4,955,-3]],[[1,0,4,941,18],[1,0,4,941,18]]]],
+["EC2023_58",1,24,8,2,"丁巳","唯廿又四年，八月既望丁巳",[],[[[0,-7,4,934,9],[0,-6,4,934,9]],[[2,0,6,880,23],[2,0,6,880,23]],[[2,0,4,922,19],[2,0,4,922,19]],[[1,-1,6,876,16],[2,0,4,933,15]],[[1,0,4,953,18],[1,0,4,953,18]],[[0,11,6,872,39],[0,16,6,872,39]]]],
+["EC2023_59",1,24,9,2,"庚寅","唯廿又四年，九月既望庚寅",[],[[[0,-4,4,934,13],[0,-2,4,934,13]],[[2,0,6,880,26],[0,-2,4,934,13]],[[2,0,4,922,23],[2,0,4,922,23]],[[2,0,4,933,19],[2,0,4,933,19]],[[1,0,4,953,22],[1,0,4,953,22]],[[0,14,6,872,43],[1,0,4,939,15]]]],
+["EC2023_62",1,26,10,0,"己卯","唯廿又六年，十月初吉己卯",["倗叔"],[[[2,0,4,932,14],[0,6,4,932,14]],[[2,0,4,932,14],[0,-3,6,878,-2]],[[2,0,4,920,24],[0,16,4,920,24]],[[2,0,4,931,20],[0,12,4,931,20]],[[1,0,4,951,23],[0,-8,4,951,-7]],[[1,0,4,937,14],[0,-16,4,937,-15]]]],
+["EC2023_65",1,28,1,1,"丁卯","唯廿又八年，正月既生霸丁卯",[],[[[1,0,4,930,9],[1,0,4,930,9]],[[1,0,4,930,9],[1,0,4,930,9]],[[0,3,4,918,19],[0,4,4,918,19]],[[2,0,4,929,15],[2,0,4,929,15]],[[0,3,4,949,18],[0,3,4,949,18]],[[2,0,4,935,10],[2,0,4,935,10]]]],
+["EC2023_67",1,30,4,0,"甲戌","唯卅年四月，初吉甲戌",["井伯","內史吳","師虎"],[[[1,0,4,928,28],[0,-2,4,928,-1]],[[1,0,4,928,28],[0,-2,4,928,-1]],[[2,0,4,916,9],[1,1,4,916,9]],[[2,0,4,927,5],[2,0,4,927,5]],[[1,0,4,947,8],[1,0,4,947,8]],[[1,0,4,933,1],[1,0,4,933,1]]]],
+["EC2023_68",1,30,4,1,"壬午","唯卅年四月，既生霸壬午",["作冊吳"],[[[2,0,4,928,7],[1,-1,4,928,7]],[[2,0,4,928,7],[1,-1,4,928,7]],[[2,0,4,916,17],[0,2,4,916,17]],[[2,0,4,927,13],[2,0,4,927,13]],[[1,1,4,947,16],[1,1,4,947,16]],[[1,0,4,933,7],[1,0,4,933,9]]]],
+["EC2023_70",2,32,8,0,"辛巳","唯卅又二年，八月初吉辛巳",["大祝追"],[[[2,0,9,839,14],[1,0,11,805,1]],[[1,0,11,794,5],[1,0,11,794,5]],[[2,0,9,836,2],[2,0,9,836,2]],[[2,0,11,796,24],[0,16,11,796,24]],[[2,0,9,846,4],[2,0,9,846,4]],[[2,0,11,796,24],[0,16,11,796,24]]]],
+["EC2023_71a",2,33,1,1,"戊午","正月既生霸戊午",["晉侯蘇"],[[[2,0,11,804,12],[2,0,11,804,12]],[[2,0,11,793,16],[1,1,11,793,16]],[[2,0,9,835,11],[2,0,9,835,11]],[[1,0,11,795,4],[0,19,11,795,34]],[[1,0,9,845,13],[1,0,9,845,13]],[[1,0,11,795,4],[0,19,11,795,34]]]],
+["EC2023_71b",2,33,2,2,"癸卯","唯王卅又三年，二月既望癸卯",["晉侯蘇"],[[[2,0,11,804,27],[0,4,11,804,27]],[[0,3,11,793,31],[0,8,11,793,31]],[[2,0,9,835,27],[0,4,9,835,27]],[[1,0,11,795,19],[1,0,11,795,19]],[[1,0,9,845,29],[1,0,11,795,19]],[[1,0,11,795,19],[1,0,11,795,19]]]],
+["EC2023_71c",2,34,2,3,"壬寅","唯王卅又四年，二月既死霸壬寅",["晉侯蘇"],[[[2,0,11,803,32],[0,-8,9,837,15]],[[0,4,11,792,36],[0,6,11,792,36]],[[2,0,9,834,1],[1,1,9,834,31]],[[0,-6,11,794,-6],[1,0,11,794,24]],[[1,1,9,844,3],[1,0,11,794,24]],[[0,-6,11,794,-6],[1,0,11,794,24]]]],
+["EC2023_71d",2,34,6,0,"戊寅","唯王卅又四年，六月初吉戊寅",["晉侯蘇"],[[[2,0,11,803,9],[1,1,11,803,9]],[[2,0,11,792,14],[0,6,11,792,14]],[[1,0,9,834,9],[1,1,9,834,9]],[[1,0,11,794,1],[1,0,11,794,1]],[[1,0,9,844,11],[1,0,11,794,1]],[[1,0,11,794,1],[1,0,11,794,1]]]],
+["EC2023_75",2,42,5,1,"乙卯","唯卌又二年，五月既生霸乙卯",["史淢","司工散","逨"],[[[1,0,11,795,3],[0,17,11,795,32]],[[1,0,11,784,6],[1,-1,11,784,7]],[[2,0,11,793,15],[2,0,11,793,15]],[[0,-9,11,786,-6],[0,-14,11,786,-6]],[[0,-9,11,786,-6],[0,-14,11,786,-6]],[[0,-9,11,786,-6],[0,-14,11,786,-6]]]],
+["EC2023_76",2,43,6,1,"丁亥","唯卌又三年，六月既生霸丁亥",["史淢","司工散","逨"],[[[1,0,11,794,10],[1,0,11,794,10]],[[1,0,11,783,14],[1,0,11,783,14]],[[0,6,11,792,23],[0,8,11,792,23]],[[1,0,11,785,3],[0,18,11,785,33]],[[1,0,11,785,3],[0,18,11,785,33]],[[1,0,11,785,3],[0,18,11,785,33]]]]
+],
+"edges":[
+["2817","4277",["司馬共"],0],
+["2817","4285",["司馬共"],0],
+["2817","4462",["司馬共"],0],
+["2818","4278",["攸衛牧","省史南","虢旅","𩰬比"],1],
+["2819","10172",["史淢","史黹","宰頵"],1],
+["2819","EC2023_75",["史淢"],0],
+["2819","EC2023_76",["史淢"],0],
+["2821","4303",["史翏","毛叔"],1],
+["2827","4332",["史虢甥","宰引"],1],
+["2827","9731",["史虢甥","宰引"],1],
+["2831","2832",["裘衛"],0],
+["2831","4256",["裘衛"],0],
+["2831","9456",["裘衛"],0],
+["2832","4244",["井伯"],0],
+["2832","4256",["裘衛"],0],
+["2832","4316",["井伯"],0],
+["2832","9456",["伯邑父","定伯","裘衛","𣄴伯"],0],
+["2832","EC2023_67",["井伯"],0],
+["2838","6516",["井叔"],0],
+["4216","4279",["師𬀈"],0],
+["4244","4316",["井伯"],0],
+["4244","EC2023_67",["井伯"],0],
+["4256","9456",["裘衛"],0],
+["4268","4285",["史侁"],0],
+["4268","4462",["史侁"],0],
+["4268","EC2023_56",["益公"],0],
+["4274","4318",["師兌","師龢父"],1],
+["4274","4324",["師龢父"],0],
+["4274","EC2023_33",["師兌"],0],
+["4277","4285",["司馬共"],0],
+["4277","4462",["司馬共"],0],
+["4285","4462",["史侁","司馬共"],0],
+["4296","4297",["毛伯"],1],
+["4316","4343",["內史吳"],0],
+["4316","EC2023_67",["井伯","內史吳","師虎"],0],
+["4318","4324",["師龢父"],0],
+["4318","EC2023_33",["師兌"],0],
+["4332","9731",["史虢甥","宰引"],1],
+["4343","EC2023_67",["內史吳"],0],
+["4462","EC2023_46",["𤼈"],0],
+["9898","EC2023_68",["作冊吳"],0],
+["10172","EC2023_75",["史淢"],0],
+["10172","EC2023_76",["史淢"],0],
+["EC2023_22","EC2023_25",["師酉"],0],
+["EC2023_71a","EC2023_71b",["晉侯蘇"],1],
+["EC2023_71a","EC2023_71c",["晉侯蘇"],1],
+["EC2023_71a","EC2023_71d",["晉侯蘇"],1],
+["EC2023_71b","EC2023_71c",["晉侯蘇"],1],
+["EC2023_71b","EC2023_71d",["晉侯蘇"],1],
+["EC2023_71c","EC2023_71d",["晉侯蘇"],1],
+["EC2023_75","EC2023_76",["史淢","司工散","逨"],1]
+]
+};
+
+    const PERIODS = ['早期', '中期', '晚期'];
+    const YUX = ['初吉', '既生霸', '既望', '既死霸'];
+    const CHRON_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
+    const CURVE_KEYS = Object.keys(DATA.curves);
+    const CURVE_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+    const vesselById = {};
+    DATA.vessels.forEach(function(v) { vesselById[v[0]] = v; });
+
+    function vName(v) { return v[0].indexOf('EC2023_') === 0 ? v[0] : 'BIRD ' + v[0]; }
+    function vPer(v) { return PERIODS[v[1]] || '晚期'; }
+    function vYx(v) { return YUX[v[4]] || '初吉'; }
+    function kLabel(kIdx) { return (kIdx >= 0 && DATA.kings[kIdx]) ? DATA.kings[kIdx][0] : '-'; }
+    function isPass(ev, tol) { return tol === 0 ? ev[0] === 2 : ev[0] >= 1; }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const state = {
+      tab: 'timeline',
+      anchors: {
+        liulihe_m1902_wu_acc: true,
+        liulihe_m1193_wu_acc: false,
+        yinxu_oracle_shang_end: false,
+        qucun_m8_bell_year: true,
+        qucun_lower_boundary_you_end: true
+      },
+      mobileKing: 12,
+      modelA: 0,
+      modelB: 3,
+      yx: 0,
+      tol: 0,
+      filter: 'all',
+      search: '',
+      showAllVessels: false,
+      selectedVessel: '2819',
+      mobileInspectorOpen: false,
+      filtersOpen: false,
+      highlightChron: 'zhang_2023',
+      moonDay: 15,
+      p16Reading: 0,
+      p16Yx: 'wang_shengli',
+      p16Tol: 'strict'
+    };
+
+    // Build connected components from edges once
+    const COMPONENTS = (function() {
+      const adj = {};
+      DATA.edges.forEach(function(e) {
+        if (!adj[e[0]]) adj[e[0]] = [];
+        if (!adj[e[1]]) adj[e[1]] = [];
+        adj[e[0]].push(e[1]);
+        adj[e[1]].push(e[0]);
+      });
+      const seen = {};
+      const comps = [];
+      Object.keys(adj).forEach(function(id) {
+        if (seen[id]) return;
+        const q = [id], comp = [];
+        seen[id] = true;
+        while (q.length) {
+          const cur = q.shift();
+          comp.push(cur);
+          (adj[cur] || []).forEach(function(nb) {
+            if (!seen[nb]) { seen[nb] = true; q.push(nb); }
+          });
+        }
+        comps.push(comp);
+      });
+      comps.sort(function(a, b) { return b.length - a.length; });
+      return comps;
+    })();
+
+    function clusterLabel(comp) {
+      const counts = {};
+      DATA.edges.forEach(function(e) {
+        if (comp.indexOf(e[0]) !== -1 && comp.indexOf(e[1]) !== -1) {
+          e[2].forEach(function(o) { counts[o] = (counts[o] || 0) + 1; });
+        }
+      });
+      const top = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a]; }).slice(0, 2);
+      return top.length ? top.join(' · ') : 'Cluster';
+    }
+
+    // Tab switching
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
+      });
+      ['timeline', 'graph', 'pareto', 'moon'].forEach(function(t) {
+        var sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+      });
+      renderActiveTab();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { setTab(btn.dataset.tab); });
+    });
+
+    function renderActiveTab() {
+      try {
+        if (state.tab === 'timeline') renderTimeline();
+        else if (state.tab === 'graph') renderGraphTab();
+        else if (state.tab === 'pareto') renderParetoTab();
+        else if (state.tab === 'moon') renderMoonTab();
+      } catch (err) {
+        showError(err && err.message ? err.message : String(err));
+      }
+    }
+
+    // ==================== TAB 1: TIMELINE & 14C ====================
+    function initTimelineControls() {
+      var sel = document.getElementById('mobile-king-sel');
+      sel.innerHTML = DATA.kings.map(function(k, i) {
+        return '<option value="' + i + '"' + (i === state.mobileKing ? ' selected' : '') + '>' + k[1] + ' (' + k[0] + ')</option>';
+      }).join('');
+      sel.addEventListener('change', function(e) {
+        state.mobileKing = Number(e.target.value);
+        renderMobileKingCompare();
+      });
+    }
+
+    function renderMobileKingCompare() {
+      var kIdx = state.mobileKing;
+      var k = DATA.kings[kIdx];
+      document.getElementById('mobile-king-cards').innerHTML = DATA.chrons.map(function(ch, ci) {
+        var sp = DATA.reigns[ch.id][String(kIdx)];
+        var txt = sp ? (sp[0] + '–' + sp[1] + ' BCE') : 'Absorbed';
+        var len = sp ? ((sp[0] - sp[1] + 1) + ' yrs') : '—';
+        return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">' +
+          '<div class="flex items-center gap-1.5">' +
+            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + CHRON_COLORS[ci] + '"></span>' +
+            '<span class="font-semibold truncate">' + esc(ch.short) + '</span>' +
+          '</div>' +
+          '<div class="font-mono font-semibold mt-1">' + txt + '</div>' +
+          '<div class="text-[var(--muted-foreground)]">' + len + ' · ' + esc(k[1]) + '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('mobile-c14-pills').innerHTML = CURVE_KEYS.map(function(ck, i) {
+        var cv = DATA.curves[ck];
+        var h = cv.h68[0];
+        return '<span class="px-2 py-1 rounded-md bg-[var(--background)] border border-[var(--card-border)] font-mono">' +
+          '<span class="inline-block w-2 h-2 rounded-full mr-1" style="background:' + CURVE_COLORS[i] + '"></span>' +
+          esc(cv.l.split('(')[0].trim()) + ': ' + h[0] + '–' + h[1] +
+        '</span>';
+      }).join('');
+    }
+
+    function renderAnchorToggles() {
+      var wrap = document.getElementById('anchor-toggles');
+      wrap.innerHTML = CURVE_KEYS.map(function(ck, i) {
+        var cv = DATA.curves[ck];
+        var on = !!state.anchors[ck];
+        var shortL = cv.l.split('(')[0].trim();
+        return '<button type="button" data-ck="' + ck + '" class="min-h-[36px] touch-manipulation px-2.5 py-1 rounded-md border text-xs flex items-center gap-1.5 ' +
+          (on ? 'border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)] font-medium' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]') + '">' +
+          '<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:' + CURVE_COLORS[i] + ';opacity:' + (on ? 1 : 0.35) + '"></span>' +
+          esc(shortL) + '</button>';
+      }).join('');
+      wrap.querySelectorAll('button').forEach(function(b) {
+        b.addEventListener('click', function() {
+          state.anchors[b.dataset.ck] = !state.anchors[b.dataset.ck];
+          renderAnchorToggles();
+          renderTimeline();
+        });
+      });
+    }
+
+    function renderTimeline() {
+      renderMobileKingCompare();
+      var W = 960, H = 370, padL = 122, padR = 20, topC14 = 14, c14H = 82, topRows = 122, rowH = 38;
+      var xOf = function(bce) { return padL + ((1065 - bce) / (1065 - 755)) * (W - padL - padR); };
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full min-w-[680px] h-auto select-none">';
+
+      for (var y = 1050; y >= 775; y -= 25) {
+        var gx = xOf(y);
+        svg += '<line x1="' + gx.toFixed(1) + '" y1="' + topC14 + '" x2="' + gx.toFixed(1) + '" y2="' + (H - 18) + '" stroke="var(--card-border)" stroke-dasharray="3,3" stroke-width="1"/>';
+        svg += '<text x="' + gx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" class="svg-muted">' + y + ' BCE</text>';
+      }
+
+      // 14C density curves
+      svg += '<text x="' + (padL - 8) + '" y="' + (topC14 + 26) + '" text-anchor="end" class="svg-label" style="font-weight:600">IntCal20 14C</text>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (topC14 + 42) + '" text-anchor="end" class="svg-muted">5 Anchors</text>';
+      CURVE_KEYS.forEach(function(ck, i) {
+        if (!state.anchors[ck]) return;
+        var cv = DATA.curves[ck];
+        var pts = cv.p.filter(function(pt) { return pt[0] <= 1065 && pt[0] >= 755; });
+        if (!pts.length) return;
+        var base = topC14 + c14H;
+        var dPath = 'M ' + xOf(pts[0][0]).toFixed(1) + ' ' + base;
+        pts.forEach(function(pt) {
+          dPath += ' L ' + xOf(pt[0]).toFixed(1) + ' ' + (base - pt[1] * (c14H - 10)).toFixed(1);
+        });
+        dPath += ' L ' + xOf(pts[pts.length - 1][0]).toFixed(1) + ' ' + base + ' Z';
+        svg += '<path d="' + dPath + '" fill="' + CURVE_COLORS[i] + '" opacity="0.22" stroke="' + CURVE_COLORS[i] + '" stroke-width="1.6"/>';
+        var mx = xOf(cv.m);
+        if (mx > padL && mx < W - padR) {
+          svg += '<line x1="' + mx.toFixed(1) + '" y1="' + topC14 + '" x2="' + mx.toFixed(1) + '" y2="' + (H - 22) + '" stroke="' + CURVE_COLORS[i] + '" stroke-dasharray="4,2" stroke-width="1.1" opacity="0.65"/>';
+        }
+      });
+
+      // Reference markers
+      [[899, '899 Double Dawn'], [776, '776 Eclipse']].forEach(function(m) {
+        var rx = xOf(m[0]);
+        svg += '<line x1="' + rx.toFixed(1) + '" y1="' + (topRows - 12) + '" x2="' + rx.toFixed(1) + '" y2="' + (H - 20) + '" stroke="var(--warning)" stroke-width="1.2" opacity="0.65"/>';
+        svg += '<text x="' + rx.toFixed(1) + '" y="' + (topRows - 16) + '" text-anchor="middle" style="font-size:12px;fill:var(--warning)">' + m[1] + '</text>';
+      });
+
+      // 6 chronology rows
+      DATA.chrons.forEach(function(ch, rIdx) {
+        var ry = topRows + rIdx * rowH;
+        svg += '<text x="' + (padL - 8) + '" y="' + (ry + 19) + '" text-anchor="end" class="svg-label" style="font-weight:600">' + esc(ch.short) + '</text>';
+        var rMap = DATA.reigns[ch.id];
+        DATA.kings.forEach(function(k, kIdx) {
+          var sp = rMap[String(kIdx)];
+          if (!sp) return;
+          var x1 = xOf(sp[0]), x2 = xOf(sp[1] - 1);
+          var bw = Math.max(4, x2 - x1);
+          var fill = CHRON_COLORS[kIdx % CHRON_COLORS.length];
+          var len = sp[0] - sp[1] + 1;
+          svg += '<g class="node-hit" data-cid="' + ch.id + '" data-kidx="' + kIdx + '">' +
+            '<rect x="' + x1.toFixed(1) + '" y="' + (ry + 3) + '" width="' + bw.toFixed(1) + '" height="24" rx="4" fill="' + fill + '" opacity="' + (kIdx % 2 === 0 ? 0.82 : 0.62) + '" stroke="var(--background)" stroke-width="1"/>' +
+            (bw >= 24 ? '<text x="' + (x1 + bw / 2).toFixed(1) + '" y="' + (ry + 19) + '" text-anchor="middle" style="font-size:12px;fill:var(--primary-foreground);font-weight:600;pointer-events:none">' + k[1].charAt(0) + '</text>' : '') +
+            '<title>' + esc(ch.name) + ' · ' + k[1] + ' (' + k[0] + '): ' + sp[0] + '–' + sp[1] + ' BCE (' + len + ' yrs)</title>' +
+          '</g>';
+        });
+      });
+
+      svg += '</svg>';
+      var wrap = document.getElementById('timeline-svg-wrap');
+      wrap.innerHTML = svg;
+      wrap.querySelectorAll('g[data-cid]').forEach(function(g) {
+        g.addEventListener('click', function() {
+          var cid = g.dataset.cid, kIdx = Number(g.dataset.kidx);
+          var ch = DATA.chrons.filter(function(c) { return c.id === cid; })[0];
+          var sp = DATA.reigns[cid][String(kIdx)];
+          var k = DATA.kings[kIdx];
+          var sm = DATA.sum[cid];
+          document.getElementById('timeline-inspector').innerHTML =
+            '<div><span class="font-semibold">' + esc(ch.name) + ' · ' + k[1] + ' (' + k[0] + ')</span>: ' +
+            '<span class="font-mono">' + sp[0] + '–' + sp[1] + ' BCE (' + (sp[0] - sp[1] + 1) + ' yrs)</span></div>' +
+            '<div class="font-mono text-xs text-[var(--muted-foreground)]">Automaton ' + sm.tot + '/62 (z=' + sm.z + ') · 14C ' + sm.c14.toFixed(2) + ' · Physical ' + sm.phys.toFixed(2) + ' nats</div>';
+        });
+      });
+    }
+
+    // ==================== TAB 2: CONFLICT GRAPH & DIFF ====================
+    function initGraphControls() {
+      var opts = DATA.chrons.map(function(c, i) {
+        return '<option value="' + i + '">' + esc(c.name) + '</option>';
+      }).join('');
+      var selA = document.getElementById('sel-model-a');
+      var selB = document.getElementById('sel-model-b');
+      selA.innerHTML = opts; selA.value = String(state.modelA);
+      selB.innerHTML = opts; selB.value = String(state.modelB);
+
+      selA.addEventListener('change', function(e) { state.modelA = Number(e.target.value); renderGraphTab(); });
+      selB.addEventListener('change', function(e) { state.modelB = Number(e.target.value); renderGraphTab(); });
+      document.getElementById('sel-yx').addEventListener('change', function(e) { state.yx = Number(e.target.value); renderGraphTab(); });
+      document.getElementById('sel-tol').addEventListener('change', function(e) { state.tol = Number(e.target.value); renderGraphTab(); });
+      document.getElementById('sel-filter').addEventListener('change', function(e) { state.filter = e.target.value; state.showAllVessels = false; renderGraphTab(); });
+      document.getElementById('vessel-search').addEventListener('input', function(e) { state.search = e.target.value.trim().toLowerCase(); state.showAllVessels = false; renderGraphTab(); });
+
+      document.getElementById('btn-toggle-filters').addEventListener('click', function() {
+        state.filtersOpen = !state.filtersOpen;
+        var panel = document.getElementById('filter-panel');
+        panel.classList.toggle('hidden', !state.filtersOpen);
+        panel.classList.toggle('grid', state.filtersOpen);
+      });
+
+      document.getElementById('btn-close-mobile-inspector').addEventListener('click', function() {
+        state.mobileInspectorOpen = false;
+        document.getElementById('mobile-inspector-sheet').classList.add('hidden');
+      });
+
+      document.getElementById('btn-show-more').addEventListener('click', function() {
+        state.showAllVessels = !state.showAllVessels;
+        renderGraphTab();
+      });
+    }
+
+    function statusColor(ev, tol) {
+      if (ev[0] === 2) return 'var(--success)';
+      if (ev[0] === 1) return tol === 1 ? 'var(--success)' : 'var(--warning)';
+      return 'var(--error)';
+    }
+
+    function statusBadge(ev, tol) {
+      var pass = isPass(ev, tol);
+      var kn = kLabel(ev[2]);
+      if (pass) {
+        return '<span class="px-1.5 py-0.5 rounded font-mono badge-pass">' +
+          (ev[0] === 2 ? 'PASS' : '±1m/d') + ' ' + kn + '(' + ev[3] + ')</span>';
+      }
+      if (ev[0] === 1 && tol === 0) {
+        return '<span class="px-1.5 py-0.5 rounded font-mono badge-warn">±1m/d ' + kn + '(' + ev[3] + ')</span>';
+      }
+      var dl = ev[1] === 99 ? 'NoYr' : ((ev[1] >= 0 ? '+' : '') + ev[1] + 'd');
+      return '<span class="px-1.5 py-0.5 rounded font-mono badge-fail">UNSAT ' + dl + '</span>';
+    }
+
+    function selectVessel(vid, openMobile) {
+      state.selectedVessel = vid;
+      renderVesselInspector();
+      if (openMobile && window.innerWidth < 1024) {
+        state.mobileInspectorOpen = true;
+        var sheet = document.getElementById('mobile-inspector-sheet');
+        sheet.classList.remove('hidden');
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      renderNetworkHighlights();
+    }
+
+    function renderNetworkHighlights() {
+      document.querySelectorAll('[data-vid-pill]').forEach(function(el) {
+        el.classList.toggle('ring-2', el.dataset.vidPill === state.selectedVessel);
+      });
+    }
+
+    function renderGraphTab() {
+      var mA = state.modelA, mB = state.modelB, yx = state.yx, tol = state.tol;
+      var chA = DATA.chrons[mA], chB = DATA.chrons[mB];
+      document.getElementById('th-model-b').textContent = chB.short;
+      document.getElementById('mobile-filter-summary').textContent =
+        chA.short + ' vs ' + chB.short + ' · ' + (yx === 0 ? 'wang_shengli' : 'sifen') + ' · ' + (tol === 0 ? '0m/0d' : '±1m/±1d');
+
+      var passA = 0, hardUnsatA = 0, diffAB = 0, nonCjPassA = 0;
+      DATA.vessels.forEach(function(v) {
+        var evA = v[8][mA][yx], evB = v[8][mB][yx];
+        var pA = isPass(evA, tol), pB = isPass(evB, tol);
+        if (pA) passA++;
+        if (evA[0] === 0) hardUnsatA++;
+        if (pA !== pB) diffAB++;
+        if (v[4] !== 0 && pA) nonCjPassA++;
+      });
+
+      document.getElementById('graph-kpi-strip').innerHTML = [
+        { l: chA.short + ' Pass', v: passA + '/87 (' + (passA * 100 / 87).toFixed(1) + '%)', s: 'Non-初吉: ' + nonCjPassA + '/48' },
+        { l: chA.short + ' Hard UNSAT', v: String(hardUnsatA), s: 'Fails even ±1m/±1d' },
+        { l: 'A ≠ B Disagreements', v: String(diffAB), s: chA.short + ' vs ' + chB.short },
+        { l: 'Active Mode', v: yx === 0 ? 'wang_shengli' : 'sifen', s: tol === 0 ? 'Strict 0m/0d' : 'Loose ±1m/±1d' }
+      ].map(function(k) {
+        return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">' +
+          '<div class="text-[var(--muted-foreground)] truncate">' + esc(k.l) + '</div>' +
+          '<div class="text-sm sm:text-base font-mono font-semibold mt-0.5">' + esc(k.v) + '</div>' +
+          '<div class="text-xs text-[var(--muted-foreground)] truncate">' + esc(k.s) + '</div>' +
+        '</div>';
+      }).join('');
+
+      // Desktop SVG Prosopography Network
+      var W = 940, H = 250;
+      var cols = 6, cellW = W / cols, cellH = H / 2;
+      var pos = {};
+      COMPONENTS.forEach(function(comp, cIdx) {
+        var col = cIdx % cols, row = Math.floor(cIdx / cols);
+        var cx = col * cellW + cellW / 2;
+        var cy = row * cellH + cellH / 2 + 6;
+        var r = comp.length === 2 ? 30 : Math.min(44, 24 + comp.length * 2.6);
+        comp.forEach(function(vid, i) {
+          var ang = (2 * Math.PI * i) / comp.length - Math.PI / 2;
+          pos[vid] = { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+        });
+      });
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full min-w-[700px] h-auto select-none">';
+      COMPONENTS.forEach(function(comp, cIdx) {
+        var col = cIdx % cols, row = Math.floor(cIdx / cols);
+        var cx = col * cellW + cellW / 2, topY = row * cellH + 14;
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + topY.toFixed(1) + '" text-anchor="middle" class="svg-muted">' + esc(clusterLabel(comp)) + '</text>';
+      });
+
+      DATA.edges.forEach(function(e) {
+        var p1 = pos[e[0]], p2 = pos[e[1]];
+        if (!p1 || !p2) return;
+        svg += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--border)" stroke-width="' + (e[3] ? 2 : 1.2) + '" stroke-dasharray="' + (e[3] ? '' : '3,2') + '"/>';
+      });
+
+      Object.keys(pos).forEach(function(vid) {
+        var v = vesselById[vid];
+        if (!v) return;
+        var pt = pos[vid];
+        var evA = v[8][mA][yx], evB = v[8][mB][yx];
+        var diff = isPass(evA, tol) !== isPass(evB, tol);
+        var col = statusColor(evA, tol);
+        var sel = vid === state.selectedVessel;
+        svg += '<g class="node-hit" data-vid="' + vid + '">' +
+          (diff ? '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="13" fill="none" stroke="var(--primary)" stroke-width="2"/>' : '') +
+          '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (sel ? 10.5 : 8.5) + '" fill="' + col + '" stroke="' + (sel ? 'var(--foreground)' : 'var(--background)') + '" stroke-width="' + (sel ? 2.2 : 1.2) + '"/>' +
+          '<title>' + esc(vName(v)) + ' · Y' + v[2] + ' M' + v[3] + ' ' + vYx(v) + ' ' + v[5] + '</title>' +
+        '</g>';
+      });
+      svg += '</svg>';
+      var netWrap = document.getElementById('network-svg-wrap');
+      netWrap.innerHTML = svg;
+      netWrap.querySelectorAll('g[data-vid]').forEach(function(g) {
+        g.addEventListener('click', function() { selectVessel(g.dataset.vid, false); });
+      });
+
+      // Mobile Connected Official Cluster Cards
+      var mClusters = document.getElementById('mobile-clusters-wrap');
+      mClusters.innerHTML = COMPONENTS.map(function(comp) {
+        var pills = comp.map(function(vid) {
+          var v = vesselById[vid];
+          if (!v) return '';
+          var evA = v[8][mA][yx], evB = v[8][mB][yx];
+          var pass = isPass(evA, tol);
+          var diff = pass !== isPass(evB, tol);
+          var cls = pass ? 'badge-pass' : (evA[0] === 1 && tol === 0 ? 'badge-warn' : 'badge-fail');
+          return '<button type="button" data-vid-pill="' + vid + '" class="min-h-[36px] touch-manipulation px-2 py-1 rounded-md text-xs font-mono ' + cls + (diff ? ' badge-diff' : '') + '">' +
+            esc(vName(v).replace('BIRD ', '#')) + ' Y' + v[2] +
+          '</button>';
+        }).join('');
+        return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">' +
+          '<div class="text-xs font-medium text-[var(--muted-foreground)]">' + esc(clusterLabel(comp)) + ' (' + comp.length + ' vessels)</div>' +
+          '<div class="flex flex-wrap gap-1.5">' + pills + '</div>' +
+        '</div>';
+      }).join('');
+      mClusters.querySelectorAll('button[data-vid-pill]').forEach(function(b) {
+        b.addEventListener('click', function() { selectVessel(b.dataset.vidPill, true); });
+      });
+
+      // Filter vessels
+      var rows = DATA.vessels.filter(function(v) {
+        var evA = v[8][mA][yx], evB = v[8][mB][yx];
+        if (state.filter === 'non_chuji' && v[4] === 0) return false;
+        if (state.filter === 'conflicts' && isPass(evA, tol)) return false;
+        if (state.filter === 'diff' && isPass(evA, tol) === isPass(evB, tol)) return false;
+        if (state.search) {
+          var hay = (vName(v) + ' ' + v[6] + ' ' + v[7].join(' ') + ' ' + vYx(v) + ' ' + v[5]).toLowerCase();
+          if (hay.indexOf(state.search) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('table-count').textContent = '(' + rows.length + ' shown)';
+      var limit = state.showAllVessels ? rows.length : Math.min(15, rows.length);
+      var visible = rows.slice(0, limit);
+
+      var moreBtn = document.getElementById('btn-show-more');
+      if (rows.length > 15) {
+        moreBtn.classList.remove('hidden');
+        moreBtn.textContent = state.showAllVessels ? 'Show fewer (15)' : 'Show all ' + rows.length + ' vessels';
+      } else {
+        moreBtn.classList.add('hidden');
+      }
+
+      // Desktop Table
+      var tbody = document.getElementById('error-table-body');
+      tbody.innerHTML = visible.map(function(v) {
+        var evA = v[8][mA][yx], evB = v[8][mB][yx];
+        var sel = v[0] === state.selectedVessel;
+        return '<tr data-vid="' + v[0] + '" class="cursor-pointer hover:bg-[var(--secondary)] ' + (sel ? 'bg-[var(--secondary)]' : '') + '">' +
+          '<td class="px-2.5 py-2 font-medium whitespace-nowrap">' + esc(vName(v)) +
+            '<div class="text-xs text-[var(--muted-foreground)]">' + esc(v[7].slice(0, 2).join(', ') || vPer(v)) + '</div></td>' +
+          '<td class="px-2 py-2 whitespace-nowrap font-mono">Y' + v[2] + ' M' + v[3] + ' ' + vYx(v) + ' ' + v[5] + '</td>' +
+          '<td class="px-2 py-2 whitespace-nowrap">' + statusBadge(evA, tol) + '</td>' +
+          '<td class="px-2 py-2 whitespace-nowrap">' + statusBadge(evB, tol) + '</td>' +
+        '</tr>';
+      }).join('');
+      tbody.querySelectorAll('tr[data-vid]').forEach(function(tr) {
+        tr.addEventListener('click', function() { selectVessel(tr.dataset.vid, false); });
+      });
+
+      // Mobile Stacked Vessel Cards
+      var mList = document.getElementById('mobile-vessel-list');
+      mList.innerHTML = visible.map(function(v) {
+        var evA = v[8][mA][yx], evB = v[8][mB][yx];
+        return '<button type="button" data-vid="' + v[0] + '" class="w-full text-left p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 touch-manipulation">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-semibold text-xs">' + esc(vName(v)) + ' · ' + vPer(v) + '</span>' +
+            '<span class="font-mono text-xs text-[var(--muted-foreground)]">Y' + v[2] + ' M' + v[3] + ' ' + vYx(v) + ' ' + v[5] + '</span>' +
+          '</div>' +
+          '<div class="text-xs text-[var(--muted-foreground)] truncate">' + esc(v[6]) + '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">' +
+            '<span class="text-[var(--muted-foreground)]">A:</span>' + statusBadge(evA, tol) +
+            '<span class="text-[var(--muted-foreground)] ml-1">B:</span>' + statusBadge(evB, tol) +
+          '</div>' +
+        '</button>';
+      }).join('');
+      mList.querySelectorAll('button[data-vid]').forEach(function(btn) {
+        btn.addEventListener('click', function() { selectVessel(btn.dataset.vid, true); });
+      });
+
+      renderVesselInspector();
+    }
+
+    function buildInspectorHtml(v) {
+      var yx = state.yx, tol = state.tol;
+      var rows = DATA.chrons.map(function(ch, cIdx) {
+        var ev = v[8][cIdx][yx];
+        return '<div class="flex items-center justify-between gap-2 py-1.5 border-b border-[var(--card-border)] last:border-0">' +
+          '<span class="font-medium">' + esc(ch.short) + '</span>' +
+          '<div class="flex items-center gap-1.5 flex-wrap justify-end">' +
+            statusBadge(ev, tol) +
+            (ev[4] > 0 ? '<span class="font-mono text-[var(--muted-foreground)]">d' + ev[4] + '</span>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+      return '<div class="space-y-2">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-sm font-semibold">' + esc(vName(v)) + ' (' + vPer(v) + ')</span>' +
+          '<span class="font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Y' + v[2] + ' M' + v[3] + ' ' + vYx(v) + ' ' + v[5] + '</span>' +
+        '</div>' +
+        '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] font-mono text-xs break-words">' + esc(v[6]) + '</div>' +
+        (v[7].length ? '<div class="text-xs text-[var(--muted-foreground)]"><strong>Officials:</strong> ' + esc(v[7].join(' · ')) + '</div>' : '') +
+        '<div class="pt-1">' + rows + '</div>' +
+      '</div>';
+    }
+
+    function renderVesselInspector() {
+      var v = vesselById[state.selectedVessel];
+      if (!v) return;
+      var html = buildInspectorHtml(v);
+      document.getElementById('vessel-inspector').innerHTML = html;
+      document.getElementById('mobile-inspector-body').innerHTML = html;
+    }
+
+    // ==================== TAB 3: SIGNAL VS NULL & PARETO ====================
+    function renderParetoTab() {
+      // Fluid Null Chart (viewBox 460x225, fits natively on 360px phone)
+      var NW = 460, NH = 225, npL = 96, npR = 18, npT = 18, npB = 28;
+      var nx = function(val) { return npL + ((val - 34) / (58 - 34)) * (NW - npL - npR); };
+      var nsvg = '<svg viewBox="0 0 ' + NW + ' ' + NH + '" class="w-full h-auto select-none">';
+      [36, 40, 44, 48, 52, 56].forEach(function(t) {
+        var x = nx(t);
+        nsvg += '<line x1="' + x.toFixed(1) + '" y1="' + npT + '" x2="' + x.toFixed(1) + '" y2="' + (NH - npB) + '" stroke="var(--card-border)" stroke-dasharray="2,2"/>';
+        nsvg += '<text x="' + x.toFixed(1) + '" y="' + (NH - 8) + '" text-anchor="middle" class="svg-muted">' + t + '</text>';
+      });
+      DATA.chrons.forEach(function(ch, i) {
+        var sm = DATA.sum[ch.id];
+        var y = npT + 18 + i * 28;
+        var xL = nx(sm.nm - sm.ns), xR = nx(sm.nm + sm.ns), xM = nx(sm.nm), xReal = nx(sm.tot);
+        var sig = sm.p < 0.05;
+        nsvg += '<text x="' + (npL - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="svg-label">' + esc(ch.short) + '</text>';
+        nsvg += '<line x1="' + xL.toFixed(1) + '" y1="' + y + '" x2="' + xR.toFixed(1) + '" y2="' + y + '" stroke="var(--muted-foreground)" stroke-width="5" opacity="0.45" stroke-linecap="round"/>';
+        nsvg += '<circle cx="' + xM.toFixed(1) + '" cy="' + y + '" r="3.5" fill="var(--muted-foreground)"/>';
+        nsvg += '<circle cx="' + xReal.toFixed(1) + '" cy="' + y + '" r="6" fill="' + (sig ? 'var(--success)' : 'var(--error)') + '" stroke="var(--background)" stroke-width="1.5"/>';
+        nsvg += '<text x="' + (xReal + (xReal > NW - 52 ? -10 : 10)).toFixed(1) + '" y="' + (y + 4) + '" text-anchor="' + (xReal > NW - 52 ? 'end' : 'start') + '" style="font-size:12px;fill:var(--foreground);font-weight:600">' + sm.tot + '</text>';
+      });
+      nsvg += '</svg>';
+      document.getElementById('null-svg-wrap').innerHTML = nsvg;
+
+      // Fluid Pareto Scatter (viewBox 460x245)
+      var PW = 460, PH = 245, ppL = 56, ppR = 24, ppT = 18, ppB = 34;
+      var px = function(cost) { return ppL + (cost / 10) * (PW - ppL - ppR); };
+      var py = function(phys) { return ppT + ((0 - phys) / 70) * (PH - ppT - ppB); };
+      var psvg = '<svg viewBox="0 0 ' + PW + ' ' + PH + '" class="w-full h-auto select-none">';
+      [-10, -25, -40, -55].forEach(function(v) {
+        var y = py(v);
+        psvg += '<line x1="' + ppL + '" y1="' + y.toFixed(1) + '" x2="' + (PW - ppR) + '" y2="' + y.toFixed(1) + '" stroke="var(--card-border)" stroke-dasharray="2,2"/>';
+        psvg += '<text x="' + (ppL - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" class="svg-muted">' + v + '</text>';
+      });
+      psvg += '<text x="' + ((ppL + PW - ppR) / 2).toFixed(1) + '" y="' + (PH - 6) + '" text-anchor="middle" class="svg-muted">Historiographical / Shiji Rewrite Cost →</text>';
+      psvg += '<text x="' + (ppL + 6) + '" y="' + (ppT + 12) + '" style="font-size:12px;fill:var(--success)">★ Ideal (Top-Left)</text>';
+
+      DATA.chrons.forEach(function(ch, i) {
+        var sm = DATA.sum[ch.id];
+        var x = px(ch.hist_cost), y = py(sm.phys);
+        var sel = ch.id === state.highlightChron;
+        var anchor = ch.hist_cost > 6.5 ? 'end' : 'start';
+        var dx = ch.hist_cost > 6.5 ? -10 : 10;
+        psvg += '<g class="node-hit" data-hcid="' + ch.id + '">' +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (sel ? 9 : 7) + '" fill="' + CHRON_COLORS[i] + '" stroke="' + (sel ? 'var(--foreground)' : 'var(--background)') + '" stroke-width="' + (sel ? 2.5 : 1.5) + '"/>' +
+          '<text x="' + (x + dx).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="' + anchor + '" class="svg-label" style="font-weight:' + (sel ? 700 : 500) + '">' + esc(ch.short) + '</text>' +
+        '</g>';
+      });
+      psvg += '</svg>';
+      var pWrap = document.getElementById('pareto-svg-wrap');
+      pWrap.innerHTML = psvg;
+      pWrap.querySelectorAll('g[data-hcid]').forEach(function(g) {
+        g.addEventListener('click', function() { state.highlightChron = g.dataset.hcid; renderParetoTab(); });
+      });
+
+      // Desktop Ledger Table
+      document.getElementById('ledger-table-body').innerHTML = DATA.chrons.map(function(ch) {
+        var sm = DATA.sum[ch.id];
+        var sel = ch.id === state.highlightChron;
+        return '<tr class="' + (sel ? 'bg-[var(--secondary)]' : '') + '">' +
+          '<td class="px-2.5 py-2 font-medium whitespace-nowrap">' + esc(ch.name) + '</td>' +
+          '<td class="px-2 py-2 text-right font-mono">' + sm.tot + '/62 <span class="text-[var(--muted-foreground)]">(z=' + sm.z + ')</span></td>' +
+          '<td class="px-2 py-2 text-right font-mono">' + (sm.abf >= 0 ? '+' : '') + sm.abf.toFixed(2) + '</td>' +
+          '<td class="px-2 py-2 text-right font-mono">' + sm.c14.toFixed(2) + '</td>' +
+          '<td class="px-2 py-2 text-right font-mono font-semibold">' + sm.phys.toFixed(2) + '</td>' +
+          '<td class="px-2 py-2 text-center font-mono">' + sm.dl + '/' + sm.tl + '</td>' +
+          '<td class="px-2 py-2 text-center font-mono">' + sm.em + '</td>' +
+          '<td class="px-2.5 py-2 text-[var(--muted-foreground)]">' + esc(sm.shiji) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      // Mobile Ledger Cards
+      document.getElementById('ledger-mobile-cards').innerHTML = DATA.chrons.map(function(ch, i) {
+        var sm = DATA.sum[ch.id];
+        var sel = ch.id === state.highlightChron;
+        return '<div class="p-3 rounded-lg bg-[var(--background)] border ' + (sel ? 'border-[var(--primary)]' : 'border-[var(--card-border)]') + ' space-y-1.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-semibold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:' + CHRON_COLORS[i] + '"></span>' + esc(ch.name) + '</span>' +
+            '<span class="font-mono font-semibold">' + sm.phys.toFixed(2) + ' nats</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-1.5 font-mono text-xs text-[var(--muted-foreground)]">' +
+            '<span>Auto: ' + sm.tot + '/62</span>' +
+            '<span>z=' + sm.z + '</span>' +
+            '<span>Leaps: ' + sm.dl + '/' + sm.tl + '</span>' +
+          '</div>' +
+          '<div class="text-xs text-[var(--muted-foreground)]">' + esc(sm.shiji) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ==================== TAB 4: MOON RULER, CHUJI & POST-2016 ====================
+    const MOON_MODELS = [
+      { name: 'Wang Guowei (四分)', segs: [{ a: 1, b: 8, l: '初吉', c: 'var(--chart-1)' }, { a: 8, b: 15, l: '既生霸', c: 'var(--chart-2)' }, { a: 15, b: 23, l: '既望', c: 'var(--chart-3)' }, { a: 23, b: 30, l: '既死霸', c: 'var(--chart-4)' }] },
+      { name: 'Wang Shengli (1998)', segs: [{ a: 1, b: 30, l: '初吉 (Non-lunar)', c: 'var(--chart-5)' }, { a: 3, b: 15, l: '既生霸', c: 'var(--chart-2)' }, { a: 16, b: 29, l: '既望', c: 'var(--chart-3)' }, { a: 29, b: 30, l: '既死霸', c: 'var(--chart-4)' }] },
+      { name: 'Fixed-Point (定点)', segs: [{ a: 1, b: 3, l: '初吉', c: 'var(--chart-1)' }, { a: 3, b: 4, l: '生霸', c: 'var(--chart-2)' }, { a: 15, b: 17, l: '既望', c: 'var(--chart-3)' }, { a: 29, b: 30, l: '死霸', c: 'var(--chart-4)' }] },
+      { name: 'XSZ (2000/2022)', segs: [{ a: 1, b: 10, l: '初吉', c: 'var(--chart-1)' }, { a: 2, b: 15, l: '既生霸', c: 'var(--chart-2)' }, { a: 15, b: 24, l: '既望', c: 'var(--chart-3)' }, { a: 23, b: 30, l: '既死霸', c: 'var(--chart-4)' }] },
+      { name: 'Yin (2022) Diss.', segs: [{ a: 1, b: 4, l: '初吉', c: 'var(--chart-1)' }, { a: 15, b: 17, l: '既生霸', c: 'var(--chart-2)' }, { a: 16, b: 19, l: '既望', c: 'var(--chart-3)' }, { a: 2, b: 4, l: '死霸', c: 'var(--chart-4)' }] }
+    ];
+
+    function initMoonControls() {
+      var slider = document.getElementById('moon-slider');
+      slider.addEventListener('input', function(e) {
+        state.moonDay = Number(e.target.value);
+        renderMoonTab();
+      });
+      document.getElementById('btn-gx').addEventListener('click', function() {
+        state.p16Reading = 0;
+        document.getElementById('btn-gx').className = 'min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono';
+        document.getElementById('btn-gy').className = 'min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono';
+        renderMoonTab();
+      });
+      document.getElementById('btn-gy').addEventListener('click', function() {
+        state.p16Reading = 1;
+        document.getElementById('btn-gy').className = 'min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono';
+        document.getElementById('btn-gx').className = 'min-h-[40px] touch-manipulation px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono';
+        renderMoonTab();
+      });
+      document.getElementById('p16-yx').addEventListener('change', function(e) { state.p16Yx = e.target.value; renderMoonTab(); });
+      document.getElementById('p16-tol').addEventListener('change', function(e) { state.p16Tol = e.target.value; renderMoonTab(); });
+    }
+
+    function renderMoonTab() {
+      document.getElementById('moon-slider').value = String(state.moonDay);
+      var W = 900, H = 220, padL = 152, padR = 16, topY = 28, rowH = 34;
+      var dayW = (W - padL - padR) / 30;
+      var xDay = function(d) { return padL + (d - 1) * dayW; };
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full min-w-[640px] h-auto select-none">';
+      for (var d = 1; d <= 30; d++) {
+        var x = xDay(d);
+        var sel = d === state.moonDay;
+        if (sel) {
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + (topY - 22) + '" width="' + dayW.toFixed(1) + '" height="' + (H - topY + 14) + '" fill="var(--primary)" opacity="0.16"/>';
+        }
+        svg += '<g class="node-hit" data-mday="' + d + '">' +
+          '<rect x="' + x.toFixed(1) + '" y="' + (topY - 22) + '" width="' + dayW.toFixed(1) + '" height="22" fill="transparent"/>' +
+          '<text x="' + (x + dayW / 2).toFixed(1) + '" y="' + (topY - 7) + '" text-anchor="middle" style="font-size:12px;fill:' + (sel ? 'var(--primary)' : 'var(--muted-foreground)') + ';font-weight:' + (sel ? 700 : 400) + '">' + d + '</text></g>';
+      }
+      MOON_MODELS.forEach(function(m, rIdx) {
+        var y = topY + 6 + rIdx * rowH;
+        svg += '<text x="' + (padL - 8) + '" y="' + (y + 17) + '" text-anchor="end" class="svg-label" style="font-weight:600">' + esc(m.name) + '</text>';
+        svg += '<rect x="' + padL + '" y="' + (y + 2) + '" width="' + (W - padL - padR) + '" height="22" rx="4" fill="var(--background)" stroke="var(--card-border)"/>';
+        m.segs.forEach(function(sg) {
+          var sx = xDay(sg.a), sw = (sg.b - sg.a + 1) * dayW;
+          svg += '<rect x="' + sx.toFixed(1) + '" y="' + (y + 2) + '" width="' + sw.toFixed(1) + '" height="22" rx="3" fill="' + sg.c + '" opacity="0.78" stroke="var(--background)" stroke-width="1"/>';
+          if (sw >= 44) {
+            svg += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (y + 17) + '" text-anchor="middle" style="font-size:12px;fill:var(--primary-foreground);font-weight:600;pointer-events:none">' + esc(sg.l) + '</text>';
+          }
+        });
+      });
+      svg += '</svg>';
+      var mWrap = document.getElementById('moon-svg-wrap');
+      mWrap.innerHTML = svg;
+      mWrap.querySelectorAll('g[data-mday]').forEach(function(g) {
+        g.addEventListener('click', function() { state.moonDay = Number(g.dataset.mday); renderMoonTab(); });
+      });
+
+      var day = state.moonDay;
+      var landmark = day === 1 ? '朔 (New Moon)' : (day === 3 ? '朏 (1st Crescent)' : (day === 15 || day === 16 ? '望 (Full Moon)' : (day >= 29 ? '晦 (Dark Moon)' : 'Lunation Day')));
+      document.getElementById('moon-day-badge').textContent = 'Day ' + day + ' · ' + landmark;
+      document.getElementById('moon-day-detail').innerHTML = MOON_MODELS.map(function(m) {
+        var hits = m.segs.filter(function(s) { return day >= s.a && day <= s.b; }).map(function(s) { return s.l; });
+        return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">' +
+          '<div class="text-[var(--muted-foreground)] font-medium">' + esc(m.name) + '</div>' +
+          '<div class="font-mono font-semibold mt-0.5">' + (hits.length ? esc(hits.join(' / ')) : 'Unassigned / Gap') + '</div>' +
+        '</div>';
+      }).join('');
+
+      // Fluid Chuji N=39 excess-over-null chart (viewBox 440x215)
+      var CW = 440, CH = 215, cpL = 96, cpR = 20, cpT = 18, cpB = 26;
+      var cxOf = function(v) { return cpL + ((v - (-4)) / 9) * (CW - cpL - cpR); };
+      var cx0 = cxOf(0);
+      var csvg = '<svg viewBox="0 0 ' + CW + ' ' + CH + '" class="w-full h-auto select-none">';
+      csvg += '<line x1="' + cx0.toFixed(1) + '" y1="' + cpT + '" x2="' + cx0.toFixed(1) + '" y2="' + (CH - cpB) + '" stroke="var(--foreground)" stroke-width="1"/>';
+      [-2, 0, 2, 4].forEach(function(v) {
+        csvg += '<text x="' + cxOf(v).toFixed(1) + '" y="' + (CH - 8) + '" text-anchor="middle" class="svg-muted">' + (v >= 0 ? '+' : '') + v + '</text>';
+      });
+      DATA.chrons.forEach(function(ch, i) {
+        var sm = DATA.sum[ch.id];
+        var y = cpT + 14 + i * 28;
+        csvg += '<text x="' + (cpL - 8) + '" y="' + (y + 11) + '" text-anchor="end" class="svg-label">' + esc(ch.short) + '</text>';
+        var xi = cxOf(sm.cj_ie), xe = cxOf(sm.cj_ee);
+        csvg += '<rect x="' + Math.min(cx0, xi).toFixed(1) + '" y="' + y + '" width="' + Math.max(2, Math.abs(xi - cx0)).toFixed(1) + '" height="9" rx="2" fill="var(--chart-2)" opacity="0.85"><title>' + esc(ch.short) + ' included: ' + sm.cj_i + '/39</title></rect>';
+        csvg += '<rect x="' + Math.min(cx0, xe).toFixed(1) + '" y="' + (y + 11) + '" width="' + Math.max(2, Math.abs(xe - cx0)).toFixed(1) + '" height="9" rx="2" fill="var(--chart-5)" opacity="0.85"><title>' + esc(ch.short) + ' excluded: ' + sm.cj_e + '/39</title></rect>';
+      });
+      csvg += '<rect x="' + (CW - 150) + '" y="4" width="10" height="8" fill="var(--chart-2)"/><text x="' + (CW - 136) + '" y="12" class="svg-muted">Included</text>';
+      csvg += '<rect x="' + (CW - 78) + '" y="4" width="10" height="8" fill="var(--chart-5)"/><text x="' + (CW - 64) + '" y="12" class="svg-muted">Excluded</text>';
+      csvg += '</svg>';
+      document.getElementById('chuji-svg-wrap').innerHTML = csvg;
+
+      // Post-2016 Paleography Table + Mobile Cards
+      var fmtH = function(arr) {
+        return (arr && arr.length)
+          ? '<span class="font-mono" style="color:var(--success)">' + esc(arr.join(', ')) + '</span>'
+          : '<span class="font-mono font-semibold" style="color:var(--error)">UNSAT</span>';
+      };
+
+      document.getElementById('p16-table-body').innerHTML = DATA.chrons.map(function(ch) {
+        var row = DATA.p16[ch.id][state.p16Yx][state.p16Tol];
+        var m = row[state.p16Reading];
+        var c2 = row[2];
+        var c3 = row[3];
+        var broadCnt = (m.length ? 1 : 0) + (row[4] > 0 ? 1 : 0) + (c3.length ? 1 : 0);
+        return '<tr>' +
+          '<td class="px-2 py-1.5 font-medium">' + esc(ch.short) + '</td>' +
+          '<td class="px-2 py-1.5">' + fmtH(m) + '</td>' +
+          '<td class="px-2 py-1.5">' + fmtH(c2) + '</td>' +
+          '<td class="px-2 py-1.5">' + fmtH(c3) + '</td>' +
+          '<td class="px-2 py-1.5 text-right font-mono font-semibold">' + broadCnt + '/3</td>' +
+        '</tr>';
+      }).join('');
+
+      document.getElementById('p16-mobile-cards').innerHTML = DATA.chrons.map(function(ch) {
+        var row = DATA.p16[ch.id][state.p16Yx][state.p16Tol];
+        var m = row[state.p16Reading], c2 = row[2], c3 = row[3];
+        var broadCnt = (m.length ? 1 : 0) + (row[4] > 0 ? 1 : 0) + (c3.length ? 1 : 0);
+        return '<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">' +
+          '<div class="flex items-center justify-between"><span class="font-semibold">' + esc(ch.short) + '</span><span class="font-mono font-semibold">Broad ' + broadCnt + '/3</span></div>' +
+          '<div class="flex flex-wrap gap-x-3 gap-y-1 text-xs">' +
+            '<span>免簋: ' + fmtH(m) + '</span>' +
+            '<span>陈盨: ' + fmtH(c2) + '</span>' +
+            '<span>乘盨: ' + fmtH(c3) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Live themechange listener
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('zc-theme'); } catch (e) {}
+      var dark = saved ? (saved === 'dark') : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+      var tbtn = document.getElementById('btn-theme-toggle');
+      function syncBtn() {
+        if (!tbtn) return;
+        tbtn.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+      }
+      syncBtn();
+      if (tbtn) {
+        tbtn.addEventListener('click', function() {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('zc-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncBtn();
+          window.dispatchEvent(new Event('themechange'));
+        });
+      }
+    })();
+
+    window.addEventListener('themechange', renderActiveTab);
+
+    // Initialize safely
+    try {
+      initTimelineControls();
+      renderAnchorToggles();
+      initGraphControls();
+      initMoonControls();
+      renderTimeline();
+    } catch (err) {
+      showError(err && err.message ? err.message : String(err));
+    }
+  </script>
+</body>
+</html>

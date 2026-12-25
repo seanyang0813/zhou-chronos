@@ -1,0 +1,2129 @@
+{
+  "generated_at_utc": "2026-12-24T07:50:12.086237+00:00",
+  "elapsed_seconds": 15.41,
+  "n_non_chuji": 48,
+  "n_prosopography_edges": 19,
+  "published_strict_scores": {
+    "wang_shengli": {
+      "zhang_2023": {
+        "label": "Zhang (2023)",
+        "metrics": {
+          "sat": 31,
+          "total": 48,
+          "pct": 64.58,
+          "null_expected": 20.23,
+          "excess": 10.77,
+          "z_analytical": 3.39,
+          "astro_log_bf": -16.211,
+          "c14_log_lik": -21.999,
+          "joint_score": -38.21,
+          "wu_acc_bce": 1046,
+          "you_end_bce": 780,
+          "bell_year_bce": 804,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.223,
+            "liulihe_m1193_wu_acc": -4.237,
+            "yinxu_oracle_shang_end": -4.517,
+            "qucun_m8_bell_year": -3.942,
+            "qucun_lower_boundary_you_end": -5.081
+          }
+        }
+      },
+      "shaughnessy_1991": {
+        "label": "Shaughnessy (1991)",
+        "metrics": {
+          "sat": 21,
+          "total": 48,
+          "pct": 43.75,
+          "null_expected": 19.98,
+          "excess": 1.02,
+          "z_analytical": 0.34,
+          "astro_log_bf": -56.328,
+          "c14_log_lik": -22.722,
+          "joint_score": -79.05,
+          "wu_acc_bce": 1045,
+          "you_end_bce": 771,
+          "bell_year_bce": 795,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.111,
+            "liulihe_m1193_wu_acc": -4.213,
+            "yinxu_oracle_shang_end": -4.505,
+            "qucun_m8_bell_year": -5.515,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      },
+      "xsz_2000": {
+        "label": "XSZ (2000)",
+        "metrics": {
+          "sat": 15,
+          "total": 48,
+          "pct": 31.25,
+          "null_expected": 19.93,
+          "excess": -4.93,
+          "z_analytical": -1.57,
+          "astro_log_bf": -75.688,
+          "c14_log_lik": -23.438,
+          "joint_score": -99.125,
+          "wu_acc_bce": 1046,
+          "you_end_bce": 771,
+          "bell_year_bce": 845,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.223,
+            "liulihe_m1193_wu_acc": -4.237,
+            "yinxu_oracle_shang_end": -4.517,
+            "qucun_m8_bell_year": -6.082,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      },
+      "yin_2022": {
+        "label": "Yin (2022) Bamboo",
+        "metrics": {
+          "sat": 11,
+          "total": 48,
+          "pct": 22.92,
+          "null_expected": 16.27,
+          "excess": -5.27,
+          "z_analytical": -1.72,
+          "astro_log_bf": -86.408,
+          "c14_log_lik": -23.506,
+          "joint_score": -109.914,
+          "wu_acc_bce": 1050,
+          "you_end_bce": 771,
+          "bell_year_bce": 795,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.687,
+            "liulihe_m1193_wu_acc": -4.348,
+            "yinxu_oracle_shang_end": -4.577,
+            "qucun_m8_bell_year": -5.515,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      }
+    },
+    "sifen": {
+      "zhang_2023": {
+        "label": "Zhang (2023)",
+        "metrics": {
+          "sat": 18,
+          "total": 48,
+          "pct": 37.5,
+          "null_expected": 14.35,
+          "excess": 3.65,
+          "z_analytical": 1.2,
+          "astro_log_bf": -60.6,
+          "c14_log_lik": -21.999,
+          "joint_score": -82.6,
+          "wu_acc_bce": 1046,
+          "you_end_bce": 780,
+          "bell_year_bce": 804,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.223,
+            "liulihe_m1193_wu_acc": -4.237,
+            "yinxu_oracle_shang_end": -4.517,
+            "qucun_m8_bell_year": -3.942,
+            "qucun_lower_boundary_you_end": -5.081
+          }
+        }
+      },
+      "shaughnessy_1991": {
+        "label": "Shaughnessy (1991)",
+        "metrics": {
+          "sat": 20,
+          "total": 48,
+          "pct": 41.67,
+          "null_expected": 14.53,
+          "excess": 5.47,
+          "z_analytical": 1.84,
+          "astro_log_bf": -53.481,
+          "c14_log_lik": -22.722,
+          "joint_score": -76.203,
+          "wu_acc_bce": 1045,
+          "you_end_bce": 771,
+          "bell_year_bce": 795,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.111,
+            "liulihe_m1193_wu_acc": -4.213,
+            "yinxu_oracle_shang_end": -4.505,
+            "qucun_m8_bell_year": -5.515,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      },
+      "xsz_2000": {
+        "label": "XSZ (2000)",
+        "metrics": {
+          "sat": 12,
+          "total": 48,
+          "pct": 25.0,
+          "null_expected": 14.67,
+          "excess": -2.67,
+          "z_analytical": -0.87,
+          "astro_log_bf": -84.101,
+          "c14_log_lik": -23.438,
+          "joint_score": -107.538,
+          "wu_acc_bce": 1046,
+          "you_end_bce": 771,
+          "bell_year_bce": 845,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.223,
+            "liulihe_m1193_wu_acc": -4.237,
+            "yinxu_oracle_shang_end": -4.517,
+            "qucun_m8_bell_year": -6.082,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      },
+      "yin_2022": {
+        "label": "Yin (2022) Bamboo",
+        "metrics": {
+          "sat": 11,
+          "total": 48,
+          "pct": 22.92,
+          "null_expected": 12.7,
+          "excess": -1.7,
+          "z_analytical": -0.58,
+          "astro_log_bf": -89.422,
+          "c14_log_lik": -23.506,
+          "joint_score": -112.929,
+          "wu_acc_bce": 1050,
+          "you_end_bce": 771,
+          "bell_year_bce": 795,
+          "c14_components": {
+            "liulihe_m1902_wu_acc": -4.687,
+            "liulihe_m1193_wu_acc": -4.348,
+            "yinxu_oracle_shang_end": -4.577,
+            "qucun_m8_bell_year": -5.515,
+            "qucun_lower_boundary_you_end": -4.379
+          }
+        }
+      }
+    }
+  },
+  "mode_c4_wang_shengli": {
+    "C4a_shiji_full": {
+      "variant": "C4a_shiji_full",
+      "label": "C4a (Lock All Shiji: 899/841/827/771)",
+      "yuexiang_model": "wang_shengli",
+      "c14_weight": 1.0,
+      "objective": 6.939,
+      "reigns": {
+        "0": [
+          1036,
+          1032
+        ],
+        "1": [
+          1032,
+          1014
+        ],
+        "2": [
+          1013,
+          998
+        ],
+        "3": [
+          997,
+          968
+        ],
+        "4": [
+          967,
+          923
+        ],
+        "5": [
+          923,
+          899
+        ],
+        "6": [
+          899,
+          892
+        ],
+        "7": [
+          892,
+          889
+        ],
+        "8": [
+          888,
+          878
+        ],
+        "9": [
+          878,
+          841
+        ],
+        "10": [
+          841,
+          828
+        ],
+        "11": [
+          827,
+          782
+        ],
+        "12": [
+          781,
+          771
+        ]
+      },
+      "metrics": {
+        "sat": 30,
+        "total": 48,
+        "pct": 62.5,
+        "null_expected": 21.25,
+        "excess": 8.75,
+        "z_analytical": 2.69,
+        "astro_log_bf": -22.961,
+        "c14_log_lik": -23.061,
+        "joint_score": -46.023,
+        "wu_acc_bce": 1036,
+        "you_end_bce": 771,
+        "bell_year_bce": 846,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -3.855,
+          "liulihe_m1193_wu_acc": -4.065,
+          "yinxu_oracle_shang_end": -4.467,
+          "qucun_m8_bell_year": -6.296,
+          "qucun_lower_boundary_you_end": -4.379
+        }
+      }
+    },
+    "C4b_keep_771_free_mid": {
+      "variant": "C4b_keep_771_free_mid",
+      "label": "C4b (Keep You=781–771, Free Mid/Li)",
+      "yuexiang_model": "wang_shengli",
+      "c14_weight": 1.0,
+      "objective": 10.217,
+      "reigns": {
+        "0": [
+          1036,
+          1035
+        ],
+        "1": [
+          1034,
+          1008
+        ],
+        "2": [
+          1008,
+          987
+        ],
+        "3": [
+          987,
+          957
+        ],
+        "4": [
+          957,
+          922
+        ],
+        "5": [
+          922,
+          903
+        ],
+        "6": [
+          903,
+          878
+        ],
+        "7": [
+          877,
+          865
+        ],
+        "8": [
+          864,
+          855
+        ],
+        "9": [
+          855,
+          825
+        ],
+        "10": null,
+        "11": [
+          825,
+          782
+        ],
+        "12": [
+          781,
+          771
+        ]
+      },
+      "metrics": {
+        "sat": 33,
+        "total": 48,
+        "pct": 68.75,
+        "null_expected": 22.25,
+        "excess": 10.75,
+        "z_analytical": 3.43,
+        "astro_log_bf": -18.66,
+        "c14_log_lik": -22.783,
+        "joint_score": -41.443,
+        "wu_acc_bce": 1036,
+        "you_end_bce": 771,
+        "bell_year_bce": 793,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -3.855,
+          "liulihe_m1193_wu_acc": -4.065,
+          "yinxu_oracle_shang_end": -4.467,
+          "qucun_m8_bell_year": -6.018,
+          "qucun_lower_boundary_you_end": -4.379
+        }
+      }
+    },
+    "C4c_free_you_keep_899": {
+      "variant": "C4c_free_you_keep_899",
+      "label": "C4c (Keep Yi_I=899, Free You/Xuan)",
+      "yuexiang_model": "wang_shengli",
+      "c14_weight": 1.0,
+      "objective": 14.622,
+      "reigns": {
+        "0": [
+          1045,
+          1044
+        ],
+        "1": [
+          1043,
+          1013
+        ],
+        "2": [
+          1012,
+          995
+        ],
+        "3": [
+          995,
+          971
+        ],
+        "4": [
+          970,
+          923
+        ],
+        "5": [
+          922,
+          900
+        ],
+        "6": [
+          899,
+          872
+        ],
+        "7": [
+          872,
+          865
+        ],
+        "8": [
+          864,
+          847
+        ],
+        "9": [
+          847,
+          831
+        ],
+        "10": null,
+        "11": [
+          831,
+          788
+        ],
+        "12": [
+          788,
+          778
+        ]
+      },
+      "metrics": {
+        "sat": 37,
+        "total": 48,
+        "pct": 77.08,
+        "null_expected": 21.1,
+        "excess": 15.9,
+        "z_analytical": 5.07,
+        "astro_log_bf": -0.546,
+        "c14_log_lik": -22.378,
+        "joint_score": -22.923,
+        "wu_acc_bce": 1045,
+        "you_end_bce": 778,
+        "bell_year_bce": 799,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -4.111,
+          "liulihe_m1193_wu_acc": -4.213,
+          "yinxu_oracle_shang_end": -4.505,
+          "qucun_m8_bell_year": -4.682,
+          "qucun_lower_boundary_you_end": -4.867
+        }
+      }
+    },
+    "C4d_unanchored": {
+      "variant": "C4d_unanchored",
+      "label": "C4d (Unanchored: Strict Astro + 14C)",
+      "yuexiang_model": "wang_shengli",
+      "c14_weight": 1.0,
+      "objective": 14.655,
+      "reigns": {
+        "0": [
+          1036,
+          1033
+        ],
+        "1": [
+          1033,
+          1000
+        ],
+        "2": [
+          999,
+          980
+        ],
+        "3": [
+          979,
+          946
+        ],
+        "4": [
+          945,
+          913
+        ],
+        "5": [
+          912,
+          892
+        ],
+        "6": [
+          892,
+          885
+        ],
+        "7": [
+          884,
+          875
+        ],
+        "8": [
+          875,
+          867
+        ],
+        "9": [
+          867,
+          834
+        ],
+        "10": null,
+        "11": [
+          834,
+          790
+        ],
+        "12": [
+          789,
+          779
+        ]
+      },
+      "metrics": {
+        "sat": 36,
+        "total": 48,
+        "pct": 75.0,
+        "null_expected": 20.53,
+        "excess": 15.47,
+        "z_analytical": 4.94,
+        "astro_log_bf": -1.118,
+        "c14_log_lik": -21.345,
+        "joint_score": -22.464,
+        "wu_acc_bce": 1036,
+        "you_end_bce": 779,
+        "bell_year_bce": 835,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -3.855,
+          "liulihe_m1193_wu_acc": -4.065,
+          "yinxu_oracle_shang_end": -4.467,
+          "qucun_m8_bell_year": -3.989,
+          "qucun_lower_boundary_you_end": -4.97
+        }
+      }
+    }
+  },
+  "mode_c4_sifen": {
+    "C4a_shiji_full": {
+      "variant": "C4a_shiji_full",
+      "label": "C4a (Lock All Shiji: 899/841/827/771)",
+      "yuexiang_model": "sifen",
+      "c14_weight": 1.0,
+      "objective": 2.72,
+      "reigns": {
+        "0": [
+          1036,
+          1035
+        ],
+        "1": [
+          1034,
+          1003
+        ],
+        "2": [
+          1002,
+          978
+        ],
+        "3": [
+          977,
+          957
+        ],
+        "4": [
+          956,
+          918
+        ],
+        "5": [
+          917,
+          900
+        ],
+        "6": [
+          899,
+          873
+        ],
+        "7": [
+          873,
+          866
+        ],
+        "8": [
+          865,
+          856
+        ],
+        "9": [
+          855,
+          842
+        ],
+        "10": [
+          841,
+          828
+        ],
+        "11": [
+          827,
+          782
+        ],
+        "12": [
+          781,
+          771
+        ]
+      },
+      "metrics": {
+        "sat": 25,
+        "total": 48,
+        "pct": 52.08,
+        "null_expected": 13.87,
+        "excess": 11.13,
+        "z_analytical": 3.77,
+        "astro_log_bf": -37.161,
+        "c14_log_lik": -22.28,
+        "joint_score": -59.442,
+        "wu_acc_bce": 1036,
+        "you_end_bce": 771,
+        "bell_year_bce": 795,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -3.855,
+          "liulihe_m1193_wu_acc": -4.065,
+          "yinxu_oracle_shang_end": -4.467,
+          "qucun_m8_bell_year": -5.515,
+          "qucun_lower_boundary_you_end": -4.379
+        }
+      }
+    },
+    "C4d_unanchored": {
+      "variant": "C4d_unanchored",
+      "label": "C4d (Unanchored: Strict Astro + 14C)",
+      "yuexiang_model": "sifen",
+      "c14_weight": 1.0,
+      "objective": 12.226,
+      "reigns": {
+        "0": [
+          1036,
+          1027
+        ],
+        "1": [
+          1027,
+          1004
+        ],
+        "2": [
+          1004,
+          988
+        ],
+        "3": [
+          987,
+          956
+        ],
+        "4": [
+          956,
+          923
+        ],
+        "5": [
+          922,
+          898
+        ],
+        "6": [
+          897,
+          874
+        ],
+        "7": [
+          873,
+          861
+        ],
+        "8": [
+          861,
+          858
+        ],
+        "9": [
+          857,
+          835
+        ],
+        "10": null,
+        "11": [
+          834,
+          792
+        ],
+        "12": [
+          791,
+          781
+        ]
+      },
+      "metrics": {
+        "sat": 34,
+        "total": 48,
+        "pct": 70.83,
+        "null_expected": 14.83,
+        "excess": 19.17,
+        "z_analytical": 6.25,
+        "astro_log_bf": -0.429,
+        "c14_log_lik": -21.774,
+        "joint_score": -22.203,
+        "wu_acc_bce": 1036,
+        "you_end_bce": 781,
+        "bell_year_bce": 802,
+        "c14_components": {
+          "liulihe_m1902_wu_acc": -3.855,
+          "liulihe_m1193_wu_acc": -4.065,
+          "yinxu_oracle_shang_end": -4.467,
+          "qucun_m8_bell_year": -4.187,
+          "qucun_lower_boundary_you_end": -5.2
+        }
+      }
+    }
+  },
+  "monte_carlo_null_n15": {
+    "C4a_shiji_full__wang_shengli": {
+      "variant": "C4a_shiji_full",
+      "yuexiang_model": "wang_shengli",
+      "n_trials": 15,
+      "real_sat": 30,
+      "total": 48,
+      "null_sats": [
+        27,
+        25,
+        26,
+        29,
+        29,
+        30,
+        28,
+        28,
+        29,
+        29,
+        28,
+        29,
+        30,
+        29,
+        29
+      ],
+      "null_mean": 28.33,
+      "null_sd": 1.4,
+      "z_score": 1.19,
+      "p_value": 0.1875
+    },
+    "C4b_keep_771_free_mid__wang_shengli": {
+      "variant": "C4b_keep_771_free_mid",
+      "yuexiang_model": "wang_shengli",
+      "n_trials": 15,
+      "real_sat": 33,
+      "total": 48,
+      "null_sats": [
+        29,
+        29,
+        33,
+        30,
+        30,
+        30,
+        28,
+        27,
+        30,
+        30,
+        29,
+        29,
+        32,
+        32,
+        29
+      ],
+      "null_mean": 29.8,
+      "null_sd": 1.57,
+      "z_score": 2.04,
+      "p_value": 0.125
+    },
+    "C4d_unanchored__wang_shengli": {
+      "variant": "C4d_unanchored",
+      "yuexiang_model": "wang_shengli",
+      "n_trials": 15,
+      "real_sat": 36,
+      "total": 48,
+      "null_sats": [
+        31,
+        33,
+        33,
+        31,
+        32,
+        31,
+        31,
+        29,
+        31,
+        31,
+        31,
+        28,
+        29,
+        32,
+        30
+      ],
+      "null_mean": 30.87,
+      "null_sd": 1.41,
+      "z_score": 3.65,
+      "p_value": 0.0625
+    },
+    "C4d_unanchored__sifen": {
+      "variant": "C4d_unanchored",
+      "yuexiang_model": "sifen",
+      "n_trials": 15,
+      "real_sat": 34,
+      "total": 48,
+      "null_sats": [
+        24,
+        23,
+        25,
+        26,
+        25,
+        27,
+        24,
+        24,
+        25,
+        25,
+        23,
+        25,
+        24,
+        28,
+        25
+      ],
+      "null_mean": 24.87,
+      "null_sd": 1.36,
+      "z_score": 6.74,
+      "p_value": 0.0625
+    }
+  },
+  "cv_5fold_wang_shengli": {
+    "n_folds": 5,
+    "fold_sizes": [
+      10,
+      10,
+      10,
+      9,
+      9
+    ],
+    "folds": [
+      [
+        "10172",
+        "2815",
+        "2819",
+        "4214",
+        "4342",
+        "EC2023_08",
+        "EC2023_51",
+        "EC2023_59",
+        "EC2023_75",
+        "EC2023_76"
+      ],
+      [
+        "2821",
+        "2827",
+        "4251",
+        "4303",
+        "4332",
+        "4438",
+        "9731",
+        "EC2023_20",
+        "EC2023_54",
+        "EC2023_65"
+      ],
+      [
+        "2831",
+        "4216",
+        "4256",
+        "4279",
+        "4287",
+        "4462",
+        "9456",
+        "EC2023_22",
+        "EC2023_56",
+        "EC2023_68"
+      ],
+      [
+        "10166",
+        "2838",
+        "4244",
+        "4298",
+        "4316",
+        "4343",
+        "60",
+        "EC2023_47",
+        "EC2023_57"
+      ],
+      [
+        "10174",
+        "2839",
+        "4312",
+        "9725",
+        "EC2023_48",
+        "EC2023_58",
+        "EC2023_71a",
+        "EC2023_71b",
+        "EC2023_71c"
+      ]
+    ],
+    "cross_fold_edges": 0,
+    "models": {
+      "zhang_2023": {
+        "label": "Zhang (2023)",
+        "kind": "published_fixed",
+        "oof_sat": 31,
+        "total": 48,
+        "oof_pct": 64.58,
+        "oof_null_expected": 20.24,
+        "oof_excess": 10.76,
+        "oof_astro_log_bf": -16.211,
+        "fold_sats": [
+          6,
+          7,
+          7,
+          6,
+          5
+        ]
+      },
+      "shaughnessy_1991": {
+        "label": "Shaughnessy (1991)",
+        "kind": "published_fixed",
+        "oof_sat": 21,
+        "total": 48,
+        "oof_pct": 43.75,
+        "oof_null_expected": 19.99,
+        "oof_excess": 1.01,
+        "oof_astro_log_bf": -56.329,
+        "fold_sats": [
+          4,
+          2,
+          7,
+          6,
+          2
+        ]
+      },
+      "xsz_2000": {
+        "label": "XSZ (2000)",
+        "kind": "published_fixed",
+        "oof_sat": 15,
+        "total": 48,
+        "oof_pct": 31.25,
+        "oof_null_expected": 19.93,
+        "oof_excess": -4.93,
+        "oof_astro_log_bf": -75.688,
+        "fold_sats": [
+          3,
+          2,
+          4,
+          4,
+          2
+        ]
+      },
+      "yin_2022": {
+        "label": "Yin (2022) Bamboo",
+        "kind": "published_fixed",
+        "oof_sat": 11,
+        "total": 48,
+        "oof_pct": 22.92,
+        "oof_null_expected": 16.26,
+        "oof_excess": -5.26,
+        "oof_astro_log_bf": -86.408,
+        "fold_sats": [
+          1,
+          2,
+          5,
+          1,
+          2
+        ]
+      },
+      "C4a_shiji_full": {
+        "label": "C4a (Lock All Shiji: 899/841/827/771)",
+        "kind": "mode_c4_trained",
+        "oof_sat": 16,
+        "total": 48,
+        "oof_pct": 33.33,
+        "oof_null_expected": 20.97,
+        "oof_excess": -4.97,
+        "oof_astro_log_bf": -73.707,
+        "fold_sats": [
+          3,
+          2,
+          4,
+          6,
+          1
+        ]
+      },
+      "C4b_keep_771_free_mid": {
+        "label": "C4b (Keep You=781–771, Free Mid/Li)",
+        "kind": "mode_c4_trained",
+        "oof_sat": 21,
+        "total": 48,
+        "oof_pct": 43.75,
+        "oof_null_expected": 20.76,
+        "oof_excess": 0.24,
+        "oof_astro_log_bf": -54.754,
+        "fold_sats": [
+          6,
+          4,
+          6,
+          3,
+          2
+        ]
+      },
+      "C4d_unanchored": {
+        "label": "C4d (Unanchored: Strict Astro + 14C)",
+        "kind": "mode_c4_trained",
+        "oof_sat": 20,
+        "total": 48,
+        "oof_pct": 41.67,
+        "oof_null_expected": 20.44,
+        "oof_excess": -0.44,
+        "oof_astro_log_bf": -54.428,
+        "fold_sats": [
+          4,
+          2,
+          5,
+          5,
+          4
+        ]
+      }
+    }
+  },
+  "post2016_holdout_c4": {
+    "C4a_shiji_full": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Li(860)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Li(860)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Gong(920)",
+              "Yi_II(885)",
+              "Li(875)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1014)",
+              "Zhao(979)",
+              "Li(860)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Li(860)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Zhao(979)",
+              "Mu(949)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(949)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(915)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(964)",
+              "Gong(920)",
+              "Yi_I(896)",
+              "Xiao(889)",
+              "Yi_II(885)",
+              "Li(875)",
+              "Xuan(824)",
+              "You(778)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Li(860)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Li(860)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Yi_II(885)",
+              "Li(875)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1014)",
+              "Zhao(979)",
+              "Li(860)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Li(860)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Mu(949)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(949)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(915)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Gong(920)",
+              "Xiao(889)",
+              "Yi_II(885)",
+              "Li(875)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    },
+    "C4b_keep_771_free_mid": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Yi_I(885)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Yi_I(885)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Cheng(1016)",
+              "Kang(990)",
+              "Zhao(969)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Xuan(817)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Xuan(817)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(954)",
+              "Gong(919)",
+              "Xiao(874)",
+              "Li(852)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1016)",
+              "Kang(990)",
+              "Zhao(969)",
+              "Yi_I(885)",
+              "Xuan(807)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Yi_I(885)",
+              "Xuan(807)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Cheng(1016)",
+              "Kang(990)",
+              "Zhao(969)",
+              "Mu(939)",
+              "Gong(904)",
+              "Li(837)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(939)",
+              "Gong(904)",
+              "Li(837)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(914)",
+              "Yi_I(895)",
+              "Xiao(869)",
+              "Li(847)",
+              "Xuan(817)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Li(847)",
+              "Xuan(817)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(954)",
+              "Gong(919)",
+              "Yi_I(900)",
+              "Xiao(874)",
+              "Yi_II(861)",
+              "Li(852)",
+              "Xuan(822)",
+              "You(778)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Yi_I(885)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Yi_I(885)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Cheng(1016)",
+              "Kang(990)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Yi_I(895)",
+              "Xuan(817)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Xuan(817)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Xiao(874)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Yi_I(885)",
+              "Xuan(807)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Yi_I(885)",
+              "Xuan(807)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Cheng(1016)",
+              "Kang(990)",
+              "Zhao(969)",
+              "Mu(939)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(939)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(914)",
+              "Yi_I(895)",
+              "Xiao(869)",
+              "Li(847)",
+              "Xuan(817)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Li(847)",
+              "Xuan(817)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Yi_I(900)",
+              "Xiao(874)",
+              "Xuan(822)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    },
+    "C4c_free_you_keep_899": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Mu(952)",
+              "Yi_I(881)",
+              "Xuan(813)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(952)",
+              "Yi_I(881)",
+              "Xuan(813)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(967)",
+              "Gong(919)",
+              "Xuan(828)",
+              "You(785)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1025)",
+              "Mu(952)",
+              "Yi_I(881)",
+              "Xuan(813)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(952)",
+              "Yi_I(881)",
+              "Xuan(813)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Gong(904)",
+              "Yi_I(881)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Gong(904)",
+              "Yi_I(881)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Mu(962)",
+              "Gong(914)",
+              "You(780)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(967)",
+              "Gong(919)",
+              "Yi_I(896)",
+              "Xiao(869)",
+              "Yi_II(861)",
+              "Li(844)",
+              "Xuan(828)",
+              "You(785)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Mu(952)",
+              "Xuan(813)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(952)",
+              "Xuan(813)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(967)",
+              "Xuan(828)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1025)",
+              "Mu(952)",
+              "Xuan(813)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(952)",
+              "Xuan(813)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Yi_I(881)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Yi_I(881)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Mu(962)",
+              "Gong(914)",
+              "Xuan(823)",
+              "You(780)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Xuan(823)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(967)",
+              "Xiao(869)",
+              "Li(844)",
+              "Xuan(828)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    },
+    "C4d_unanchored": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Xuan(816)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(816)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "You(781)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(942)",
+              "Gong(909)",
+              "Li(864)",
+              "Xuan(831)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1015)",
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Kang(981)",
+              "Zhao(961)",
+              "Xuan(816)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(816)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(904)",
+              "Yi_II(867)",
+              "Xuan(826)",
+              "You(781)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Xuan(826)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(942)",
+              "Gong(909)",
+              "Yi_I(889)",
+              "Xiao(881)",
+              "Yi_II(872)",
+              "Li(864)",
+              "Xuan(831)",
+              "You(786)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "You(781)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(942)",
+              "Li(864)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1015)",
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(927)",
+              "Li(849)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(904)",
+              "Li(859)",
+              "You(781)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Li(859)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(942)",
+              "Yi_I(889)",
+              "Li(864)",
+              "You(786)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    },
+    "zhang_2023": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1024)",
+              "Zhao(973)",
+              "Xuan(818)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(818)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Li(852)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Li(852)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)",
+              "Yi_II(873)",
+              "Li(862)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Li(862)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(954)",
+              "Xiao(884)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1024)",
+              "Zhao(973)",
+              "Xuan(818)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(818)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Kang(992)",
+              "Mu(939)",
+              "Li(852)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(939)",
+              "Li(852)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)",
+              "Yi_II(873)",
+              "Li(862)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Li(862)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(954)",
+              "Gong(914)",
+              "Yi_I(896)",
+              "Xiao(884)",
+              "Yi_II(878)",
+              "Li(867)",
+              "Xuan(833)",
+              "You(787)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Zhao(973)",
+              "Xuan(818)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(818)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Yi_II(873)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [],
+            "broad_sat": false
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 2,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Zhao(973)",
+              "Xuan(818)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(818)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Mu(939)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(939)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)",
+              "Yi_II(873)",
+              "Xuan(828)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [
+              "Xuan(828)"
+            ],
+            "prosopo_sat": true
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Xiao(884)",
+              "Xuan(833)",
+              "You(787)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    },
+    "shaughnessy_1991": {
+      "wang_shengli__strict_0m0d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1024)",
+              "Mu(938)",
+              "Yi_I(881)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(938)",
+              "Yi_I(881)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Zhao(959)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Yi_II(862)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "wang_shengli__std_1m1d": {
+        "broad3_sat": 3,
+        "li_xuan_non_chuji2_sat": 1,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [
+              "Cheng(1024)",
+              "Zhao(959)",
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Zhao(959)",
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Mu(953)",
+              "Gong(914)",
+              "Yi_I(896)",
+              "Xiao(869)",
+              "Yi_II(862)",
+              "Li(854)",
+              "Xuan(824)",
+              "You(778)"
+            ],
+            "broad_sat": true
+          }
+        }
+      },
+      "sifen__strict_0m0d": {
+        "broad3_sat": 0,
+        "li_xuan_non_chuji2_sat": 0,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Zhao(959)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [],
+            "broad_sat": false
+          }
+        }
+      },
+      "sifen__std_1m1d": {
+        "broad3_sat": 2,
+        "li_xuan_non_chuji2_sat": 0,
+        "per_vessel": {
+          "POST2016_01a": {
+            "broad_hits": [],
+            "broad_sat": false,
+            "mid_late_hits": [],
+            "mid_late_sat": false
+          },
+          "POST2016_01b": {
+            "broad_hits": [
+              "Zhao(959)",
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "broad_sat": true,
+            "mid_late_hits": [
+              "Mu(938)",
+              "Yi_I(881)",
+              "Xuan(809)"
+            ],
+            "mid_late_sat": true
+          },
+          "POST2016_02": {
+            "broad_hits": [
+              "Gong(909)"
+            ],
+            "broad_sat": true,
+            "prosopo_hits": [],
+            "prosopo_sat": false
+          },
+          "POST2016_03": {
+            "broad_hits": [
+              "Xiao(869)",
+              "Li(854)"
+            ],
+            "broad_sat": true
+          }
+        }
+      }
+    }
+  }
+}

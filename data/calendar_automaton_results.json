@@ -1,0 +1,776 @@
+{
+  "generated_at_utc": "2026-12-24T07:57:35.004437+00:00",
+  "elapsed_seconds": 294.55,
+  "channel_counts": {
+    "ch1_non_chuji": 48,
+    "ch2_yuexiang_free": 14,
+    "ch3_chuji": 39
+  },
+  "yuexiang_free_inventory": [
+    {
+      "vessel_id": "4197",
+      "name": "He Wan gui (𪠁盌簋, #78)",
+      "year_int": 1,
+      "month_int": 3,
+      "ganzhi_day": "丙寅",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4279",
+      "name": "1st yr Shi Shi gui (元年師𬀈簋, #79b)",
+      "year_int": 1,
+      "month_int": 4,
+      "ganzhi_day": "甲寅",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4297",
+      "name": "Qian gui (𨝍簋, #81b)",
+      "year_int": 2,
+      "month_int": 1,
+      "ganzhi_day": "丁亥",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4229",
+      "name": "Scribe Song gui/ding (史頌簋/鼎, #83)",
+      "year_int": 3,
+      "month_int": 5,
+      "ganzhi_day": "丁巳",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "9726",
+      "name": "3rd yr Xing hu (三年𤼈壺, #84)",
+      "year_int": 3,
+      "month_int": 9,
+      "ganzhi_day": "丁巳",
+      "period": "中期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4292",
+      "name": "5th yr Diaosheng gui (五年琱生簋, #85)",
+      "year_int": 5,
+      "month_int": 1,
+      "ganzhi_day": "己丑",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "6014",
+      "name": "He zun (何尊, #86)",
+      "year_int": 5,
+      "month_int": 4,
+      "ganzhi_day": "丙戌",
+      "period": "早期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4293",
+      "name": "6th yr Diaosheng gui (六年琱生簋, #89)",
+      "year_int": 6,
+      "month_int": 4,
+      "ganzhi_day": "甲子",
+      "period": "晚期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "2830",
+      "name": "Shi Zai ding (師𩛥鼎, #91)",
+      "year_int": 8,
+      "month_int": 1,
+      "ganzhi_day": "丁卯",
+      "period": "中期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4331",
+      "name": "Guai Bo gui (乖伯簋, #92)",
+      "year_int": 9,
+      "month_int": 9,
+      "ganzhi_day": "甲寅",
+      "period": "中期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "4208",
+      "name": "Duan gui (段簋, #95)",
+      "year_int": 14,
+      "month_int": 11,
+      "ganzhi_day": "丁卯",
+      "period": "中期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "9895",
+      "name": "Zuoce Zhe fangyi (作冊折方彝, #100)",
+      "year_int": 19,
+      "month_int": 5,
+      "ganzhi_day": "戊子",
+      "period": "早期",
+      "source": "BIRD_DB"
+    },
+    {
+      "vessel_id": "EC2023_82",
+      "name": "Xing ding (𤼈鼎, #82, JC 2742)",
+      "year_int": 3,
+      "month_int": 4,
+      "ganzhi_day": "庚午",
+      "period": "中期",
+      "source": "EarlyChina2023_AppA"
+    },
+    {
+      "vessel_id": "EC2023_97",
+      "name": "Cheng zhong (成鐘, #97, SZ 15264)",
+      "year_int": 16,
+      "month_int": 9,
+      "ganzhi_day": "丁亥",
+      "period": "晚期",
+      "source": "EarlyChina2023_AppA"
+    }
+  ],
+  "automaton_ch12": {
+    "zhang_2023": {
+      "label": "Zhang (2023)",
+      "wang_shengli": {
+        "ch1_sat": 40,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 54,
+        "ch12_total": 62,
+        "ch1_log_bf": 11.926,
+        "ch2_log_bf": 2.392,
+        "ch2_null_expected": 11.52,
+        "ch12_log_bf": 14.317,
+        "n_leap_years": 98,
+        "n_double_leaps": 2,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          824,
+          907
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 15,
+        "bell_year_bce": 804
+      },
+      "sifen": {
+        "ch1_sat": 27,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 41,
+        "ch12_total": 62,
+        "ch1_log_bf": -27.145,
+        "ch2_log_bf": 1.714,
+        "ch2_null_expected": 12.1,
+        "ch12_log_bf": -25.43,
+        "n_leap_years": 98,
+        "n_double_leaps": 2,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          824,
+          867
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 16,
+        "bell_year_bce": 804
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 31.05,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 45.05,
+        "ch12_null_sd": 1.96,
+        "ch12_z": 4.57,
+        "ch12_p": 0.0476
+      }
+    },
+    "shaughnessy_1991": {
+      "label": "Shaughnessy (1991)",
+      "wang_shengli": {
+        "ch1_sat": 31,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 45,
+        "ch12_total": 62,
+        "ch1_log_bf": -16.262,
+        "ch2_log_bf": 1.121,
+        "ch2_null_expected": 12.62,
+        "ch12_log_bf": -15.141,
+        "n_leap_years": 101,
+        "n_double_leaps": 1,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          907
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 17,
+        "bell_year_bce": 795
+      },
+      "sifen": {
+        "ch1_sat": 27,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 41,
+        "ch12_total": 62,
+        "ch1_log_bf": -24.716,
+        "ch2_log_bf": 1.365,
+        "ch2_null_expected": 12.4,
+        "ch12_log_bf": -23.351,
+        "n_leap_years": 101,
+        "n_double_leaps": 1,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          810
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 17,
+        "bell_year_bce": null
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 28.45,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 42.45,
+        "ch12_null_sd": 2.31,
+        "ch12_z": 1.11,
+        "ch12_p": 0.2857
+      }
+    },
+    "xsz_2000": {
+      "label": "XSZ (2000/2022)",
+      "wang_shengli": {
+        "ch1_sat": 31,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 45,
+        "ch12_total": 62,
+        "ch1_log_bf": -21.295,
+        "ch2_log_bf": 1.684,
+        "ch2_null_expected": 12.15,
+        "ch12_log_bf": -19.611,
+        "n_leap_years": 101,
+        "n_double_leaps": 0,
+        "n_triple_leaps": 0,
+        "double_leap_years": [],
+        "triple_leap_years": [],
+        "non_zi_years": 21,
+        "bell_year_bce": 845
+      },
+      "sifen": {
+        "ch1_sat": 29,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 43,
+        "ch12_total": 62,
+        "ch1_log_bf": -19.178,
+        "ch2_log_bf": 1.753,
+        "ch2_null_expected": 12.08,
+        "ch12_log_bf": -17.425,
+        "n_leap_years": 101,
+        "n_double_leaps": 3,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          796,
+          810,
+          884
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 22,
+        "bell_year_bce": null
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 31.4,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 45.4,
+        "ch12_null_sd": 2.35,
+        "ch12_z": -0.17,
+        "ch12_p": 0.7143
+      }
+    },
+    "yin_2022": {
+      "label": "Yin (2022) Bamboo",
+      "wang_shengli": {
+        "ch1_sat": 24,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 38,
+        "ch12_total": 62,
+        "ch1_log_bf": -40.756,
+        "ch2_log_bf": 1.206,
+        "ch2_null_expected": 12.52,
+        "ch12_log_bf": -39.549,
+        "n_leap_years": 103,
+        "n_double_leaps": 1,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          934
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 23,
+        "bell_year_bce": 795
+      },
+      "sifen": {
+        "ch1_sat": 22,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 36,
+        "ch12_total": 62,
+        "ch1_log_bf": -44.802,
+        "ch2_log_bf": 1.63,
+        "ch2_null_expected": 12.25,
+        "ch12_log_bf": -43.171,
+        "n_leap_years": 103,
+        "n_double_leaps": 2,
+        "n_triple_leaps": 0,
+        "double_leap_years": [
+          796,
+          934
+        ],
+        "triple_leap_years": [],
+        "non_zi_years": 23,
+        "bell_year_bce": null
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 26.35,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 40.35,
+        "ch12_null_sd": 3.12,
+        "ch12_z": -0.75,
+        "ch12_p": 0.9048
+      }
+    },
+    "C4b_keep_771_free_mid": {
+      "label": "Mode C4b (Keep 781–771)",
+      "wang_shengli": {
+        "ch1_sat": 37,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 51,
+        "ch12_total": 62,
+        "ch1_log_bf": -2.363,
+        "ch2_log_bf": 1.39,
+        "ch2_null_expected": 12.43,
+        "ch12_log_bf": -0.973,
+        "n_leap_years": 98,
+        "n_double_leaps": 0,
+        "n_triple_leaps": 0,
+        "double_leap_years": [],
+        "triple_leap_years": [],
+        "non_zi_years": 8,
+        "bell_year_bce": 793
+      },
+      "sifen": {
+        "ch1_sat": 29,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 43,
+        "ch12_total": 62,
+        "ch1_log_bf": -21.111,
+        "ch2_log_bf": 1.39,
+        "ch2_null_expected": 12.43,
+        "ch12_log_bf": -19.721,
+        "n_leap_years": 98,
+        "n_double_leaps": 0,
+        "n_triple_leaps": 0,
+        "double_leap_years": [],
+        "triple_leap_years": [],
+        "non_zi_years": 8,
+        "bell_year_bce": null
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 29.95,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 43.95,
+        "ch12_null_sd": 1.93,
+        "ch12_z": 3.65,
+        "ch12_p": 0.0476
+      }
+    },
+    "C4d_unanchored": {
+      "label": "Mode C4d (Unanchored)",
+      "wang_shengli": {
+        "ch1_sat": 37,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 51,
+        "ch12_total": 62,
+        "ch1_log_bf": 3.003,
+        "ch2_log_bf": 2.041,
+        "ch2_null_expected": 11.8,
+        "ch12_log_bf": 5.044,
+        "n_leap_years": 95,
+        "n_double_leaps": 0,
+        "n_triple_leaps": 0,
+        "double_leap_years": [],
+        "triple_leap_years": [],
+        "non_zi_years": 6,
+        "bell_year_bce": 835
+      },
+      "sifen": {
+        "ch1_sat": 30,
+        "ch1_total": 48,
+        "ch2_sat": 14,
+        "ch2_total": 14,
+        "ch3_sat": 0,
+        "ch3_total": 39,
+        "ch12_sat": 44,
+        "ch12_total": 62,
+        "ch1_log_bf": -17.667,
+        "ch2_log_bf": 2.188,
+        "ch2_null_expected": 11.68,
+        "ch12_log_bf": -15.479,
+        "n_leap_years": 95,
+        "n_double_leaps": 0,
+        "n_triple_leaps": 0,
+        "double_leap_years": [],
+        "triple_leap_years": [],
+        "non_zi_years": 9,
+        "bell_year_bce": 835
+      },
+      "mc_null_n20": {
+        "n_trials": 20,
+        "ch1_null_mean": 30.3,
+        "ch2_null_mean": 14.0,
+        "ch12_null_mean": 44.3,
+        "ch12_null_sd": 2.36,
+        "ch12_z": 2.83,
+        "ch12_p": 0.0476
+      }
+    }
+  },
+  "ch2_yuexiang_free": {
+    "zhang_2023": {
+      "label": "Zhang (2023)",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 11.52,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 2.392
+    },
+    "shaughnessy_1991": {
+      "label": "Shaughnessy (1991)",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 12.62,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 1.121
+    },
+    "xsz_2000": {
+      "label": "XSZ (2000/2022)",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 12.15,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 1.684
+    },
+    "yin_2022": {
+      "label": "Yin (2022) Bamboo",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 12.52,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 1.206
+    },
+    "C4b_keep_771_free_mid": {
+      "label": "Mode C4b (Keep 781–771)",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 12.43,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 1.39
+    },
+    "C4d_unanchored": {
+      "label": "Mode C4d (Unanchored)",
+      "standalone_sat": 14,
+      "joint_with_ch1_sat": 14,
+      "total": 14,
+      "null_expected_on_ch12_cal": 11.8,
+      "mc_null_mean_joint": 14.0,
+      "ch2_log_bf": 2.041
+    }
+  },
+  "chuji_rule_test": {
+    "zhang_2023": {
+      "label": "Zhang (2023)",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 35,
+        "included_null_expected": 31.52,
+        "included_excess": 3.48,
+        "included_mc_mean": 31.9,
+        "excluded_sat": 35,
+        "excluded_null_expected": 32.1,
+        "excluded_excess": 2.9,
+        "excluded_mc_mean": 31.6
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 38,
+        "included_ch12_sat": 54,
+        "included_double_leaps": 2,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 39,
+        "excluded_ch12_sat": 52,
+        "excluded_double_leaps": 2,
+        "excluded_triple_leaps": 0
+      }
+    },
+    "shaughnessy_1991": {
+      "label": "Shaughnessy (1991)",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 32,
+        "included_null_expected": 31.95,
+        "included_excess": 0.05,
+        "included_mc_mean": 32.4,
+        "excluded_sat": 34,
+        "excluded_null_expected": 32.27,
+        "excluded_excess": 1.73,
+        "excluded_mc_mean": 31.9
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 38,
+        "included_ch12_sat": 45,
+        "included_double_leaps": 1,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 38,
+        "excluded_ch12_sat": 45,
+        "excluded_double_leaps": 2,
+        "excluded_triple_leaps": 0
+      }
+    },
+    "xsz_2000": {
+      "label": "XSZ (2000/2022)",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 33,
+        "included_null_expected": 32.2,
+        "included_excess": 0.8,
+        "included_mc_mean": 32.45,
+        "excluded_sat": 34,
+        "excluded_null_expected": 32.57,
+        "excluded_excess": 1.43,
+        "excluded_mc_mean": 32.45
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 38,
+        "included_ch12_sat": 45,
+        "included_double_leaps": 2,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 38,
+        "excluded_ch12_sat": 45,
+        "excluded_double_leaps": 0,
+        "excluded_triple_leaps": 0
+      }
+    },
+    "yin_2022": {
+      "label": "Yin (2022) Bamboo",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 30,
+        "included_null_expected": 31.28,
+        "included_excess": -1.28,
+        "included_mc_mean": 31.4,
+        "excluded_sat": 34,
+        "excluded_null_expected": 31.57,
+        "excluded_excess": 2.43,
+        "excluded_mc_mean": 31.6
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 39,
+        "included_ch12_sat": 38,
+        "included_double_leaps": 1,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 39,
+        "excluded_ch12_sat": 38,
+        "excluded_double_leaps": 5,
+        "excluded_triple_leaps": 1
+      }
+    },
+    "C4b_keep_771_free_mid": {
+      "label": "Mode C4b (Keep 781–771)",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 31,
+        "included_null_expected": 31.98,
+        "included_excess": -0.98,
+        "included_mc_mean": 32.15,
+        "excluded_sat": 34,
+        "excluded_null_expected": 32.33,
+        "excluded_excess": 1.67,
+        "excluded_mc_mean": 32.4
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 37,
+        "included_ch12_sat": 51,
+        "included_double_leaps": 2,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 38,
+        "excluded_ch12_sat": 50,
+        "excluded_double_leaps": 0,
+        "excluded_triple_leaps": 0
+      }
+    },
+    "C4d_unanchored": {
+      "label": "Mode C4d (Unanchored)",
+      "n_chuji": 39,
+      "fixed_calendar": {
+        "included_sat": 33,
+        "included_null_expected": 29.65,
+        "included_excess": 3.35,
+        "included_mc_mean": 29.85,
+        "excluded_sat": 28,
+        "excluded_null_expected": 30.05,
+        "excluded_excess": -2.05,
+        "excluded_mc_mean": 29.4
+      },
+      "joint_automaton": {
+        "included_ch3_sat": 38,
+        "included_ch12_sat": 51,
+        "included_double_leaps": 0,
+        "included_triple_leaps": 0,
+        "excluded_ch3_sat": 37,
+        "excluded_ch12_sat": 51,
+        "excluded_double_leaps": 1,
+        "excluded_triple_leaps": 0
+      }
+    }
+  },
+  "separated_ledger": {
+    "zhang_2023": {
+      "label": "Zhang (2023)",
+      "calendar_dof": "Single-Yuan, suishou ∈ {Hai,Zi,Chou}",
+      "bronze_emendations": 0,
+      "shiji_rewrites": "High: shifts Xuan/You +9y (790–780), rewrites 6 state chronicles (Lu/Qi/Wei/Qin/Jin/Zheng), inserts 7y interregnum, emends Shiyue 十月→七月",
+      "ch12_sat": 54,
+      "ch12_total": 62,
+      "automaton_log_bf": 14.317,
+      "c14_log_lik": -21.999,
+      "total_physical_score": -7.682,
+      "double_leaps_ch12": 2,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 2,
+      "triple_leaps_with_chuji_excl": 0
+    },
+    "shaughnessy_1991": {
+      "label": "Shaughnessy (1991)",
+      "calendar_dof": "Single-Yuan (Dual-Yuan δ∈{0,2} in Dual variant)",
+      "bronze_emendations": 0,
+      "shiji_rewrites": "Low: preserves 841/827/781–771 BCE, 776 BCE Shijing eclipse, and 899 BCE Double Dawn; moves conquest 1y to 1045 BCE",
+      "ch12_sat": 45,
+      "ch12_total": 62,
+      "automaton_log_bf": -15.141,
+      "c14_log_lik": -22.722,
+      "total_physical_score": -37.863,
+      "double_leaps_ch12": 1,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 2,
+      "triple_leaps_with_chuji_excl": 0
+    },
+    "xsz_2000": {
+      "label": "XSZ (2000/2022)",
+      "calendar_dof": "Single-Yuan, ad hoc Jianzheng/intercalation",
+      "bronze_emendations": 7,
+      "shiji_rewrites": "Low (preserves 841/827/781–771 & 899 BCE), but XSZ 2022 Table 2-9 self-reports 7 bronze ganzhi/year emendations + 5 pre-shuo dates; puts M8 at 845 BCE",
+      "ch12_sat": 45,
+      "ch12_total": 62,
+      "automaton_log_bf": -19.611,
+      "c14_log_lik": -23.438,
+      "total_physical_score": -43.049,
+      "double_leaps_ch12": 0,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 0,
+      "triple_leaps_with_chuji_excl": 0
+    },
+    "yin_2022": {
+      "label": "Yin (2022) Bamboo",
+      "calendar_dof": "5-Jianzheng per-vessel switching {-1..+3}",
+      "bronze_emendations": 2,
+      "shiji_rewrites": "Medium: follows Current Bamboo Annals (1050 BCE conquest, absorbs Gonghe into Li 26y); drops ~40 bronzes, relegates 7 to Ch.5, emends 2 ganzhi",
+      "ch12_sat": 38,
+      "ch12_total": 62,
+      "automaton_log_bf": -39.549,
+      "c14_log_lik": -23.506,
+      "total_physical_score": -63.055,
+      "double_leaps_ch12": 1,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 5,
+      "triple_leaps_with_chuji_excl": 1
+    },
+    "C4b_keep_771_free_mid": {
+      "label": "Mode C4b (Keep 781–771)",
+      "calendar_dof": "Data-fitted (10 free reign bounds on N=48)",
+      "bronze_emendations": 0,
+      "shiji_rewrites": "Moderate: preserves You=781–771 & 776 eclipse, absorbs Gonghe into Li, frees Yi_I (drops 899 BCE Double Dawn)",
+      "ch12_sat": 51,
+      "ch12_total": 62,
+      "automaton_log_bf": -0.973,
+      "c14_log_lik": -22.783,
+      "total_physical_score": -23.756,
+      "double_leaps_ch12": 0,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 0,
+      "triple_leaps_with_chuji_excl": 0
+    },
+    "C4d_unanchored": {
+      "label": "Mode C4d (Unanchored)",
+      "calendar_dof": "Data-fitted (12 free reign bounds on N=48)",
+      "bronze_emendations": 0,
+      "shiji_rewrites": "High: shifts You/Xuan earlier (~790–780), absorbs Gonghe, frees Yi_I (same late-Zhou Shiji chronicle cost as Zhang 2023)",
+      "ch12_sat": 51,
+      "ch12_total": 62,
+      "automaton_log_bf": 5.044,
+      "c14_log_lik": -21.345,
+      "total_physical_score": -16.301,
+      "double_leaps_ch12": 0,
+      "triple_leaps_ch12": 0,
+      "double_leaps_with_chuji_excl": 1,
+      "triple_leaps_with_chuji_excl": 0
+    }
+  }
+}
